@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --accent: #4f46e5;
-  --muted: #f4f4f5;
-  --border: #e4e4e7;
+  --background: #fffaf3;
+  --foreground: #4a2f22;
+  --accent: #f0704a;
+  --muted: #fdecd9;
+  --border: #f6d9bd;
 }
 
 @theme inline {
@@ -20,11 +20,11 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    --accent: #818cf8;
-    --muted: #18181b;
-    --border: #27272a;
+    --background: #201611;
+    --foreground: #fbe9d9;
+    --accent: #ff8a65;
+    --muted: #2c1e17;
+    --border: #3d2a20;
   }
 }
 
