@@ -1,23 +1,5 @@
-const projects = [
-  {
-    name: "실시간 관제 대시보드",
-    description:
-      "SSE 기반 실시간 데이터 반영과 지도 렌더링 최적화를 적용한 관제 시스템. (상세 내용 추후 작성)",
-    tags: ["Next.js", "SSE", "Mapbox"],
-  },
-  {
-    name: "사내 운영 도구",
-    description:
-      "렌더링 성능 개선을 통해 체감 속도를 크게 단축한 내부 운영 앱. (상세 내용 추후 작성)",
-    tags: ["React", "React Query"],
-  },
-  {
-    name: "도메인 분리 아키텍처",
-    description:
-      "기능 단위 폴더 구조와 의존성 규칙으로 변경 영향 범위를 통제한 프로젝트. (상세 내용 추후 작성)",
-    tags: ["Architecture", "ESLint"],
-  },
-];
+import Link from "next/link";
+import { projects } from "@/data/projects";
 
 export default function Projects() {
   return (
@@ -29,14 +11,15 @@ export default function Projects() {
         </p>
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
-            <article
-              key={project.name}
-              className="flex flex-col rounded-xl border border-border bg-background p-6"
+            <Link
+              key={project.slug}
+              href={`/projects/${project.slug}`}
+              className="group flex flex-col rounded-xl border border-border bg-background p-6 transition hover:border-accent"
             >
               <div className="h-32 rounded-lg bg-gradient-to-br from-accent/20 to-accent/5" />
               <h3 className="mt-4 text-lg font-semibold">{project.name}</h3>
               <p className="mt-2 flex-1 text-sm text-foreground/70">
-                {project.description}
+                {project.summary}
               </p>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {project.tags.map((tag) => (
@@ -48,7 +31,10 @@ export default function Projects() {
                   </li>
                 ))}
               </ul>
-            </article>
+              <span className="mt-4 text-sm font-medium text-accent">
+                자세히 보기 →
+              </span>
+            </Link>
           ))}
         </div>
       </div>
