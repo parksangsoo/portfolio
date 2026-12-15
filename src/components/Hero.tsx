@@ -10,20 +10,6 @@ export default function Hero() {
         <br />
         프론트엔드 개발자 <span className="text-accent">박상수</span>입니다.
       </h1>
-      <div className="flex gap-4 pt-2">
-        <a
-          href="#projects"
-          className="rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white transition hover:opacity-90"
-        >
-          프로젝트 보기
-        </a>
-        <a
-          href="#contact"
-          className="rounded-full border border-border px-5 py-2.5 text-sm font-medium transition hover:bg-muted"
-        >
-          연락하기
-        </a>
-      </div>
     </section>
   );
 }
