@@ -1,5 +1,4 @@
 const links = [
-  { href: "#about", label: "소개" },
   { href: "#skills", label: "기술 스택" },
   { href: "#projects", label: "프로젝트" },
   { href: "#contact", label: "연락처" },
