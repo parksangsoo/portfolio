@@ -11,8 +11,8 @@ const contacts = [
   },
   {
     label: "LinkedIn",
-    value: "linkedin.com/in/username",
-    href: "https://linkedin.com",
+    value: "linkedin.com/in/sangsoo-park",
+    href: "https://www.linkedin.com/in/sangsoo-park-1a9338418/",
   },
 ];
 
