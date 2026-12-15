@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
@@ -34,43 +35,93 @@ export default async function ProjectDetailPage({
             {project.name}
           </h1>
           <p className="mt-2 text-sm text-foreground/60">
-            {project.period} · {project.role}
+            {project.period} · {project.teamSize}
           </p>
 
           <ul className="mt-4 flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
+            {project.techStack.map((tech) => (
               <li
-                key={tag}
+                key={tech}
                 className="rounded-full bg-muted px-2.5 py-1 text-xs text-foreground/70"
               >
-                {tag}
+                {tech}
               </li>
             ))}
           </ul>
 
-          <div className="mt-10 space-y-10">
-            <div>
-              <h2 className="text-sm font-mono text-accent">이슈</h2>
-              <p className="mt-3 text-foreground/80">{project.issue}</p>
-            </div>
+          <p className="mt-6 whitespace-pre-line text-foreground/80">
+            {project.intro}
+          </p>
 
-            <div>
-              <h2 className="text-sm font-mono text-accent">해결</h2>
-              <ol className="mt-3 list-decimal space-y-2 pl-5 text-foreground/80">
-                {project.solution.map((step, index) => (
-                  <li key={index}>{step}</li>
-                ))}
-              </ol>
+          {project.screenshots.length > 0 && (
+            <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {project.screenshots.map((shot, index) =>
+                shot.src ? (
+                  <figure key={index}>
+                    <Image
+                      src={shot.src}
+                      alt={shot.caption}
+                      width={640}
+                      height={400}
+                      className="w-full rounded-lg border border-border object-cover"
+                    />
+                    <figcaption className="mt-2 text-xs text-foreground/60">
+                      {shot.caption}
+                    </figcaption>
+                  </figure>
+                ) : (
+                  <figure key={index}>
+                    <div className="flex aspect-video items-center justify-center rounded-lg border border-dashed border-border bg-muted text-xs text-foreground/40">
+                      스크린샷 자리
+                    </div>
+                    <figcaption className="mt-2 text-xs text-foreground/60">
+                      {shot.caption}
+                    </figcaption>
+                  </figure>
+                ),
+              )}
             </div>
+          )}
 
-            <div>
-              <h2 className="text-sm font-mono text-accent">성과</h2>
-              <ul className="mt-3 list-disc space-y-2 pl-5 text-foreground/80">
-                {project.result.map((item, index) => (
-                  <li key={index}>{item}</li>
-                ))}
-              </ul>
-            </div>
+          <div className="mt-12 space-y-8">
+            <h2 className="text-sm font-mono text-accent">주요 구현 내용</h2>
+            {project.highlights.map((highlight, index) => (
+              <div
+                key={index}
+                className="rounded-xl border border-border p-6"
+              >
+                <h3 className="text-lg font-semibold">
+                  {index + 1}. {highlight.title}
+                </h3>
+                <dl className="mt-4 space-y-3 text-sm">
+                  <div>
+                    <dt className="font-medium text-foreground/60">문제</dt>
+                    <dd className="mt-1 text-foreground/80">
+                      {highlight.problem}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-medium text-foreground/60">해결</dt>
+                    <dd className="mt-1 text-foreground/80">
+                      {highlight.solution}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-medium text-foreground/60">결과</dt>
+                    <dd className="mt-1 text-foreground/80">
+                      {highlight.result}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-12">
+            <h2 className="text-sm font-mono text-accent">
+              회고 / 아쉬웠던 점
+            </h2>
+            <p className="mt-3 text-foreground/80">{project.retrospective}</p>
           </div>
         </section>
       </main>

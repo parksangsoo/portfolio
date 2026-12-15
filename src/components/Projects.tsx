@@ -18,11 +18,11 @@ export default function Projects() {
             >
               <div className="h-32 rounded-lg bg-gradient-to-br from-accent/20 to-accent/5" />
               <h3 className="mt-4 text-lg font-semibold">{project.name}</h3>
-              <p className="mt-2 flex-1 text-sm text-foreground/70">
-                {project.summary}
+              <p className="mt-2 flex-1 whitespace-pre-line text-sm text-foreground/70">
+                {project.intro.split("\n")[0]}
               </p>
               <ul className="mt-4 flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
+                {project.techStack.map((tag) => (
                   <li
                     key={tag}
                     className="rounded-full bg-muted px-2.5 py-1 text-xs text-foreground/70"
