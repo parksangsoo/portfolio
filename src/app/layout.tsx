@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Frontend developer portfolio",
+  title: "박상수 포트폴리오",
+  description: "프론트엔드 개발자 박상수의 포트폴리오",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

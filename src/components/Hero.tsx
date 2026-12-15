@@ -8,7 +8,7 @@ export default function Hero() {
       <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
         실시간 데이터와 성능 개선에 집중하는
         <br />
-        프론트엔드 개발자 <span className="text-accent">OOO</span>입니다.
+        프론트엔드 개발자 <span className="text-accent">박상수</span>입니다.
       </h1>
       <p className="max-w-2xl text-lg text-foreground/75">
         관제 대시보드부터 사내 운영 도구까지, 아키텍처 설계와 렌더링 성능

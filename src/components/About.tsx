@@ -1,6 +1,6 @@
 const stats = [
-  { label: "실무 경력", value: "N년" },
-  { label: "참여 프로젝트", value: "N건" },
+  { label: "실무 경력", value: "4년 3개월" },
+  { label: "참여 프로젝트", value: "3건" },
   { label: "주 사용 스택", value: "React/Next.js" },
 ];
 
