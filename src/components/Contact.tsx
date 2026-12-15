@@ -1,7 +1,19 @@
 const contacts = [
-  { label: "Email", value: "example@email.com", href: "mailto:example@email.com" },
-  { label: "GitHub", value: "github.com/username", href: "https://github.com" },
-  { label: "LinkedIn", value: "linkedin.com/in/username", href: "https://linkedin.com" },
+  {
+    label: "Email",
+    value: "park_ss0728@naver.com",
+    href: "mailto:park_ss0728@naver.com",
+  },
+  {
+    label: "GitHub",
+    value: "github.com/parksangsoo",
+    href: "https://github.com/parksangsoo",
+  },
+  {
+    label: "LinkedIn",
+    value: "linkedin.com/in/username",
+    href: "https://linkedin.com",
+  },
 ];
 
 export default function Contact() {
