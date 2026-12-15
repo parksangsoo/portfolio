@@ -88,7 +88,7 @@ export default async function ProjectDetailPage({
             {project.highlights.map((highlight, index) => (
               <div
                 key={index}
-                className="rounded-xl border border-border p-6"
+                className="rounded-xl border border-border bg-background p-6"
               >
                 <h3 className="text-lg font-semibold">
                   {index + 1}. {highlight.title}

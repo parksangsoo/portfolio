@@ -20,10 +20,6 @@ export default function HeroBackground() {
           <stop offset="0%" stopColor="#141b36" />
           <stop offset="100%" stopColor="#0b0f20" />
         </linearGradient>
-        <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#0b1026" stopOpacity="0" />
-          <stop offset="100%" stopColor="#0b1026" stopOpacity="1" />
-        </linearGradient>
       </defs>
 
       <rect width="1600" height="900" fill="url(#sky)" />
@@ -106,8 +102,6 @@ export default function HeroBackground() {
         <rect x="1230" y="340" width="16" height="4" fill="#fef3dc" opacity="0.5" />
         <rect x="1225" y="352" width="26" height="3" fill="#fef3dc" opacity="0.35" />
       </g>
-
-      <rect y="760" width="1600" height="140" fill="url(#fade)" />
     </svg>
   );
 }

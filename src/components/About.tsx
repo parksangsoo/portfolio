@@ -6,7 +6,7 @@ const stats = [
 
 export default function About() {
   return (
-    <section id="about" className="border-t border-border bg-muted/50">
+    <section id="about" className="border-t border-border">
       <div className="mx-auto max-w-5xl px-6 py-20">
         <h2 className="text-sm font-mono text-accent">소개</h2>
         <p className="mt-3 max-w-2xl text-2xl font-semibold tracking-tight">

@@ -24,7 +24,7 @@ export default function Skills() {
         {skillGroups.map((group) => (
           <div
             key={group.title}
-            className="rounded-xl border border-border p-6"
+            className="rounded-xl border border-border bg-background p-6"
           >
             <h3 className="text-sm font-semibold text-foreground/60">
               {group.title}

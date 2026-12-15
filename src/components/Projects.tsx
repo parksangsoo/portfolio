@@ -3,7 +3,7 @@ import { projects } from "@/data/projects";
 
 export default function Projects() {
   return (
-    <section id="projects" className="border-t border-border bg-muted/50">
+    <section id="projects" className="border-t border-border">
       <div className="mx-auto max-w-5xl px-6 py-20">
         <h2 className="text-sm font-mono text-accent">프로젝트</h2>
         <p className="mt-3 text-2xl font-semibold tracking-tight">
