@@ -10,10 +10,6 @@ export default function Hero() {
         <br />
         프론트엔드 개발자 <span className="text-accent">박상수</span>입니다.
       </h1>
-      <p className="max-w-2xl text-lg text-foreground/75">
-        관제 대시보드부터 사내 운영 도구까지, 아키텍처 설계와 렌더링 성능
-        최적화로 실제 운영 환경에서 체감되는 변화를 만드는 데 집중합니다.
-      </p>
       <div className="flex gap-4 pt-2">
         <a
           href="#projects"
