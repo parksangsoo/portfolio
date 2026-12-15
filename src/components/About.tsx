@@ -1,9 +1,3 @@
-const stats = [
-  { label: "실무 경력", value: "4년 3개월" },
-  { label: "참여 프로젝트", value: "3건" },
-  { label: "주 사용 스택", value: "React/Next.js" },
-];
-
 export default function About() {
   return (
     <section id="about" className="border-t border-border">
@@ -14,21 +8,11 @@ export default function About() {
           만드는 개발자입니다.
         </p>
         <p className="mt-4 max-w-2xl text-foreground/70">
-          (자기소개 내용은 추후 이력서 기반으로 채울 예정입니다. 실시간
-          데이터 처리, 아키텍처 설계, 렌더링·상태 관리 최적화 경험을
+          React·Next.js를 주로 사용하며 4년 3개월간 3개의 프로젝트에
+          참여했습니다. (자기소개 내용은 추후 이력서 기반으로 채울 예정입니다.
+          실시간 데이터 처리, 아키텍처 설계, 렌더링·상태 관리 최적화 경험을
           중심으로 작성됩니다.)
         </p>
-        <dl className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="rounded-xl border border-border bg-background p-6"
-            >
-              <dt className="text-sm text-foreground/60">{stat.label}</dt>
-              <dd className="mt-1 text-2xl font-bold">{stat.value}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );
