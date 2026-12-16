@@ -8,6 +8,10 @@ const skillGroups = [
     items: ["Zustand", "React Query", "Recoil", "SSE"],
   },
   {
+    title: "지도 / 시각화",
+    items: ["Mapbox GL", "deck.gl", "h3-js"],
+  },
+  {
     title: "Tooling",
     items: ["ESLint", "Jest", "Husky", "Git"],
   },
@@ -20,7 +24,7 @@ export default function Skills() {
       <p className="mt-3 text-2xl font-semibold tracking-tight">
         사용해본 기술들
       </p>
-      <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
+      <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {skillGroups.map((group) => (
           <div
             key={group.title}
