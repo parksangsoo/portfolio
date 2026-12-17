@@ -151,7 +151,11 @@ export const projects: Project[] = [
     teamSize: "여러 명이 함께한 팀의 프론트엔드 개발자로 참여",
     intro:
       "전 세계 약 1,000개 선사가 이용하며, 수백~수천 척의 선박을 추적하는 위성통신 관제 콘솔임\n선박에 설치된 위성 통신 장비(Starlink·Intelsat·Inmarsat)의 연결 상태를 실시간 지도 위에 핑 손실률·지연시간·장애물 비율 같은 통신 품질 지표와 함께 보여줌",
-    screenshots: [{ src: "", caption: "(스크린샷 — 추후 작성)" }],
+    screenshots: [
+      { src: "/screenshots/tellink-map.png", caption: "선박 현황 지도 — 위성 통신 상태(Online/Offline)별 선박 위치 (샘플 데이터로 구동)" },
+      { src: "/screenshots/tellink-search.png", caption: "선박 검색 — 선박명으로 검색 (샘플 데이터로 구동)" },
+      { src: "/screenshots/tellink-track.png", caption: "선박 상세와 항적 — 선택한 선박의 통신 정보와 항적 군집 표시 (샘플 데이터로 구동)" },
+    ],
     highlights: [
       {
         title: "줌 조작 중 항적 군집·육각형 재계산 제거",
