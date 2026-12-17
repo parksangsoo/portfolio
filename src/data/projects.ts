@@ -39,8 +39,10 @@ export const projects: Project[] = [
     intro:
       "실시간으로 차량 위치와 돌발 상황(SOS·사고 등)을 보여주는 관제 대시보드입니다.\nNext.js와 Mapbox 기반 지도 위에 실시간 데이터를 반영하고, 기능 영역별로 코드를 분리해 유지보수하기 쉽게 만들었습니다.",
     screenshots: [
-      { src: "", caption: "(스크린샷 — 추후 작성)" },
-      { src: "", caption: "(스크린샷 — 추후 작성)" },
+      { src: "/screenshots/bims-main.png", caption: "상황판 메인 — 운행 지표, 실시간 차량 위치, 돌발·SOS 알림, 자산 모니터링 (샘플 데이터로 구동)" },
+      { src: "/screenshots/bims-route.png", caption: "노선 상세 — 정류장별 차량 위치 (샘플 데이터로 구동)" },
+      { src: "/screenshots/bims-event.png", caption: "돌발 상세 — 발생 정보와 코멘트 (샘플 데이터로 구동)" },
+      { src: "/screenshots/bims-asset.png", caption: "차량 상세 — 단말 통신·전원 상태 (샘플 데이터로 구동)" },
     ],
     highlights: [
       {

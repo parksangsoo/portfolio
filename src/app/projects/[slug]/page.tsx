@@ -61,9 +61,9 @@ export default async function ProjectDetailPage({
                     <Image
                       src={shot.src}
                       alt={shot.caption}
-                      width={640}
-                      height={400}
-                      className="w-full rounded-lg border border-border object-cover"
+                      width={1600}
+                      height={900}
+                      className="h-auto w-full rounded-lg border border-border"
                     />
                     <figcaption className="mt-2 text-xs text-foreground/60">
                       {shot.caption}
