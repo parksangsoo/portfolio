@@ -93,7 +93,11 @@ export const projects: Project[] = [
     teamSize: "여러 명이 함께한 팀 소속 (아래 항목은 본인이 직접 작업)",
     intro:
       "전국 약 1만 개 사업장이 이용하는 식자재 주문·관리 웹 서비스임\n본사·식재업체·푸드서비스·브랜드 매장·마트 등 여러 유형의 사업장에 발주, 재고, 매출 현황 등 운영에 필요한 기능을 제공함",
-    screenshots: [{ src: "", caption: "(스크린샷 — 추후 작성)" }],
+    screenshots: [
+      { src: "/screenshots/foodist-order.png", caption: "일반 발주 — 업장·창고·입고 예정일, 발주 가능 금액, 상품별 EA/BOX 수량 입력 (웹 레이아웃으로 재구성한 화면, 샘플 데이터)" },
+      { src: "/screenshots/foodist-cart.png", caption: "장바구니 — 발주할 상품과 최종 금액 확인 (웹 레이아웃으로 재구성한 화면, 샘플 데이터)" },
+      { src: "/screenshots/foodist-history.png", caption: "발주 내역 — 기간별 조회와 상태 확인 (웹 레이아웃으로 재구성한 화면, 샘플 데이터)" },
+    ],
     highlights: [
       {
         title: "메뉴 진입 속도 개선",
