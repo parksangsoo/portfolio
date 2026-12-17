@@ -121,7 +121,7 @@ export default async function ProjectDetailPage({
             <h2 className="text-sm font-mono text-accent">
               회고 / 아쉬웠던 점
             </h2>
-            <p className="mt-3 whitespace-pre-line text-foreground/80">
+            <p className="mt-3 whitespace-pre-wrap text-foreground/80">
               {project.retrospective}
             </p>
           </div>
