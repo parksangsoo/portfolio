@@ -10,47 +10,50 @@ export default function Projects() {
           진행한 프로젝트
         </p>
 
-        <ul className="mt-6 flex flex-wrap gap-3 text-sm">
-          {projects.map((project) => (
-            <li key={project.slug}>
-              <a
-                href={`#${project.slug}`}
-                className="rounded-full border border-border px-3 py-1 text-foreground/70 transition hover:border-accent hover:text-accent"
-              >
-                {project.name}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-12 space-y-24">
+        <div className="mt-10 space-y-4">
           {projects.map((project) => {
             const [main, ...rest] = project.screenshots.filter((s) => s.src);
             return (
-              <article
+              <details
                 key={project.slug}
                 id={project.slug}
-                className="scroll-mt-24"
+                className="group/p scroll-mt-24 rounded-2xl border border-border bg-background open:border-accent/50"
               >
-                <h3 className="text-3xl font-bold tracking-tight">
-                  {project.name}
-                </h3>
-                <p className="mt-2 text-sm text-foreground/60">
-                  {project.period} · {project.teamSize}
-                </p>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {project.techStack.map((tech) => (
-                    <li
-                      key={tech}
-                      className="rounded-full bg-muted px-2.5 py-1 text-xs text-foreground/70"
-                    >
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-6 whitespace-pre-line text-foreground/80">
-                  {project.intro}
-                </p>
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 p-6 [&::-webkit-details-marker]:hidden">
+                  <div>
+                    <h3 className="text-2xl font-bold tracking-tight">
+                      {project.name}
+                    </h3>
+                    <p className="mt-1 text-sm text-foreground/60">
+                      {project.period} · {project.teamSize}
+                    </p>
+                    <p className="mt-3 text-sm text-foreground/80">
+                      {project.intro.split("\n")[0]}
+                    </p>
+                    <ul className="mt-4 flex flex-wrap gap-2">
+                      {project.techStack.map((tech) => (
+                        <li
+                          key={tech}
+                          className="rounded-full bg-muted px-2.5 py-1 text-xs text-foreground/70"
+                        >
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <span className="shrink-0 pt-1 text-sm text-foreground/50 group-open/p:hidden">
+                    펼치기 ▾
+                  </span>
+                  <span className="hidden shrink-0 pt-1 text-sm text-accent group-open/p:inline">
+                    접기 ▴
+                  </span>
+                </summary>
+                <div className="border-t border-border px-6 pb-8 pt-2">
+                {project.intro.split("\n").slice(1).join("\n").trim() && (
+                  <p className="mt-6 whitespace-pre-line text-foreground/80">
+                    {project.intro.split("\n").slice(1).join("\n").trim()}
+                  </p>
+                )}
 
                 {main && (
                   <figure className="mt-8">
@@ -147,7 +150,8 @@ export default function Projects() {
                     </details>
                   </div>
                 </div>
-              </article>
+                </div>
+              </details>
             );
           })}
         </div>

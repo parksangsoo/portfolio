@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   async redirects() {
     return [
-      { source: "/projects/:slug", destination: "/#:slug", permanent: false },
+      { source: "/projects/:slug", destination: "/#projects", permanent: false },
     ];
   },
   partialPrefetching: true,
