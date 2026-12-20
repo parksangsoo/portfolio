@@ -39,10 +39,9 @@ export const projects: Project[] = [
     intro:
       "실시간으로 차량 위치와 돌발 상황(SOS·사고 등)을 보여주는 관제 대시보드입니다.\nNext.js와 Mapbox 기반 지도 위에 실시간 데이터를 반영하고, 기능 영역별로 코드를 분리해 유지보수하기 쉽게 만들었습니다.",
     screenshots: [
-      { src: "/screenshots/bims-main.png", caption: "상황판 메인 — 운행 지표, 실시간 차량 위치, 돌발·SOS 알림, 자산 모니터링 (샘플 데이터로 구동)" },
-      { src: "/screenshots/bims-route.png", caption: "노선 상세 — 정류장별 차량 위치 (샘플 데이터로 구동)" },
-      { src: "/screenshots/bims-event.png", caption: "돌발 상세 — 발생 정보와 코멘트 (샘플 데이터로 구동)" },
-      { src: "/screenshots/bims-asset.png", caption: "차량 상세 — 단말 통신·전원 상태 (샘플 데이터로 구동)" },
+      { src: "/screenshots/bims-1.png", caption: "실시간 관제 — 운행 지표, 노선·차량 위치, 실시간 이벤트, 장비 상태 (기능을 일반화해 새로 디자인한 화면, 샘플 데이터)" },
+      { src: "/screenshots/bims-2.png", caption: "노선 관리 — 정류장별 도착 예정과 운행 차량 현황 (기능을 일반화해 새로 디자인한 화면, 샘플 데이터)" },
+      { src: "/screenshots/bims-3.png", caption: "이벤트 관리 — 이벤트 목록, 위치, 처리 이력 (기능을 일반화해 새로 디자인한 화면, 샘플 데이터)" },
     ],
     highlights: [
       {
@@ -94,9 +93,9 @@ export const projects: Project[] = [
     intro:
       "전국 약 1만 개 사업장이 이용하는 식자재 주문·관리 웹 서비스임\n본사·식재업체·푸드서비스·브랜드 매장·마트 등 여러 유형의 사업장에 발주, 재고, 매출 현황 등 운영에 필요한 기능을 제공함",
     screenshots: [
-      { src: "/screenshots/foodist-order.png", caption: "일반 발주 — 업장·창고·입고 예정일, 발주 가능 금액, 상품별 EA/BOX 수량 입력 (웹 레이아웃으로 재구성한 화면, 샘플 데이터)" },
-      { src: "/screenshots/foodist-cart.png", caption: "장바구니 — 발주할 상품과 최종 금액 확인 (웹 레이아웃으로 재구성한 화면, 샘플 데이터)" },
-      { src: "/screenshots/foodist-history.png", caption: "발주 내역 — 기간별 조회와 상태 확인 (웹 레이아웃으로 재구성한 화면, 샘플 데이터)" },
+      { src: "/screenshots/foodist-1.png", caption: "상품 주문 — 카테고리별 상품 선택과 주문서 합계 (기능을 일반화해 새로 디자인한 화면, 샘플 데이터)" },
+      { src: "/screenshots/foodist-2.png", caption: "주문 확인 — 배송 정보, 주문 상품, 결제 예정 금액 (기능을 일반화해 새로 디자인한 화면, 샘플 데이터)" },
+      { src: "/screenshots/foodist-3.png", caption: "주문 현황 — 접수·준비·배송·도착 단계별 보드 (기능을 일반화해 새로 디자인한 화면, 샘플 데이터)" },
     ],
     highlights: [
       {
@@ -147,9 +146,9 @@ export const projects: Project[] = [
     intro:
       "전 세계 약 1,000개 선사가 이용하며, 수백~수천 척의 선박을 추적하는 위성통신 관제 콘솔임\n선박에 설치된 위성 통신 장비(Starlink·Intelsat·Inmarsat)의 연결 상태를 실시간 지도 위에 핑 손실률·지연시간·장애물 비율 같은 통신 품질 지표와 함께 보여줌",
     screenshots: [
-      { src: "/screenshots/tellink-map.png", caption: "선박 현황 지도 — 위성 통신 상태(Online/Offline)별 선박 위치 (샘플 데이터로 구동)" },
-      { src: "/screenshots/tellink-search.png", caption: "선박 검색 — 선박명으로 검색 (샘플 데이터로 구동)" },
-      { src: "/screenshots/tellink-track.png", caption: "선박 상세와 항적 — 선택한 선박의 통신 정보와 항적 군집 표시 (샘플 데이터로 구동)" },
+      { src: "/screenshots/tellink-1.png", caption: "선박 현황 — 통신 상태별 선박 위치와 목록 (기능을 일반화해 새로 디자인한 화면, 샘플 데이터)" },
+      { src: "/screenshots/tellink-2.png", caption: "선박 상세와 항적 — 수신 포인트를 군집으로 묶어 표시 (기능을 일반화해 새로 디자인한 화면, 샘플 데이터)" },
+      { src: "/screenshots/tellink-3.png", caption: "통신 상태 현황 — 선박별 신호·가동률·지연 (기능을 일반화해 새로 디자인한 화면, 샘플 데이터)" },
     ],
     highlights: [
       {
