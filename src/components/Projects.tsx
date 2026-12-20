@@ -92,24 +92,16 @@ export default function Projects() {
                   <h4 className="text-sm font-mono text-accent">
                     주요 구현 내용
                   </h4>
-                  <div className="mt-4 space-y-3">
-                    {project.highlights.map((highlight, index) => (
-                      <details
-                        key={index}
-                        className="group rounded-xl border border-border bg-background open:border-accent/50"
+                  <div className="mt-4 space-y-6">
+                    {project.highlights.map((highlight) => (
+                      <div
+                        key={highlight.title}
+                        className="rounded-xl border border-border bg-background p-6"
                       >
-                        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
-                          <h5 className="text-base font-semibold">
-                            {index + 1}. {highlight.title}
-                          </h5>
-                          <span className="shrink-0 text-xs text-foreground/50 group-open:hidden">
-                            펼치기 ▾
-                          </span>
-                          <span className="hidden shrink-0 text-xs text-accent group-open:inline">
-                            접기 ▴
-                          </span>
-                        </summary>
-                        <dl className="space-y-3 border-t border-border px-5 pb-5 pt-4 text-sm">
+                        <h5 className="text-lg font-semibold">
+                          {highlight.title}
+                        </h5>
+                        <dl className="mt-4 space-y-3 text-sm">
                           <div>
                             <dt className="font-medium text-foreground/60">문제</dt>
                             <dd className="mt-1 text-foreground/80">
@@ -129,26 +121,18 @@ export default function Projects() {
                             </dd>
                           </div>
                         </dl>
-                      </details>
+                      </div>
                     ))}
-
-                    <details className="group rounded-xl border border-border bg-background open:border-accent/50">
-                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
-                        <h5 className="text-base font-semibold">
-                          회고 / 아쉬웠던 점
-                        </h5>
-                        <span className="shrink-0 text-xs text-foreground/50 group-open:hidden">
-                          펼치기 ▾
-                        </span>
-                        <span className="hidden shrink-0 text-xs text-accent group-open:inline">
-                          접기 ▴
-                        </span>
-                      </summary>
-                      <p className="whitespace-pre-wrap border-t border-border px-5 pb-5 pt-4 text-sm text-foreground/80">
-                        {project.retrospective}
-                      </p>
-                    </details>
                   </div>
+                </div>
+
+                <div className="mt-10">
+                  <h4 className="text-sm font-mono text-accent">
+                    회고 / 아쉬웠던 점
+                  </h4>
+                  <p className="mt-3 whitespace-pre-wrap text-foreground/80">
+                    {project.retrospective}
+                  </p>
                 </div>
                 </div>
               </details>
