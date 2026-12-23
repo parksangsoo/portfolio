@@ -37,7 +37,7 @@ export const projects: Project[] = [
     period: "2025.10 ~ 2026.10 (2026.04 구축 완료 후 운영)",
     teamSize: "프론트엔드 1인 (백엔드 개발자 일부 화면 협업)",
     intro:
-      "실시간으로 차량 위치와 돌발 상황(SOS·사고 등)을 보여주는 관제 대시보드입니다.\nNext.js와 Mapbox 기반 지도 위에 실시간 데이터를 반영하고, 기능 영역별로 코드를 분리해 유지보수하기 쉽게 만들었습니다.",
+      "실시간으로 차량 위치와 돌발 상황(SOS·사고 등)을 보여주는 관제 대시보드입니다.",
     screenshots: [
       { src: "/screenshots/bims-1.png", caption: "실시간 관제 — 운행 지표, 노선·차량 위치, 실시간 이벤트, 장비 상태" },
       { src: "/screenshots/bims-2.png", caption: "노선 관리 — 정류장별 도착 예정과 운행 차량 현황" },
