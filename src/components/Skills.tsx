@@ -1,11 +1,11 @@
 const skillGroups = [
   {
     title: "Frontend",
-    items: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+    items: ["React", "Next.js", "TypeScript", "Mantine", "Tailwind CSS"],
   },
   {
     title: "State / Data",
-    items: ["Zustand", "React Query", "Recoil", "SSE"],
+    items: ["Zustand", "TanStack Query", "Recoil", "SSE"],
   },
   {
     title: "지도 / 시각화",
@@ -13,7 +13,7 @@ const skillGroups = [
   },
   {
     title: "Tooling",
-    items: ["ESLint", "Jest", "Husky", "Git"],
+    items: ["ESLint", "Jest", "React Testing Library", "Husky", "Docker", "Jenkins", "Sentry", "Git"],
   },
 ];
 
