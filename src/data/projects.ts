@@ -91,7 +91,7 @@ export const projects: Project[] = [
     period: "2022.02 ~ 2025.05",
     teamSize: "여러 명이 함께한 팀 소속 (아래 항목은 본인이 직접 작업)",
     intro:
-      "전국 약 1만 개 사업장이 이용하는 식자재 주문·관리 웹 서비스임\n본사·식재업체·푸드서비스·브랜드 매장·마트 등 여러 유형의 사업장에 발주, 재고, 매출 현황 등 운영에 필요한 기능을 제공함",
+      "전국 약 1만 개 사업장이 이용하는 식자재 주문·관리 웹 서비스임",
     screenshots: [
       { src: "/screenshots/foodist-1.png", caption: "상품 주문 — 카테고리별 상품 선택과 주문서 합계" },
       { src: "/screenshots/foodist-2.png", caption: "주문 확인 — 배송 정보, 주문 상품, 결제 예정 금액" },
@@ -144,7 +144,7 @@ export const projects: Project[] = [
     period: "2023.02 ~ 2025.04",
     teamSize: "여러 명이 함께한 팀의 프론트엔드 개발자로 참여",
     intro:
-      "전 세계 약 1,000개 선사가 이용하며, 수백~수천 척의 선박을 추적하는 위성통신 관제 콘솔임\n선박에 설치된 위성 통신 장비(Starlink·Intelsat·Inmarsat)의 연결 상태를 실시간 지도 위에 핑 손실률·지연시간·장애물 비율 같은 통신 품질 지표와 함께 보여줌",
+      "전 세계 약 1,000개 선사가 이용하며, 수백~수천 척의 선박을 추적하는 위성통신 관제 콘솔임",
     screenshots: [
       { src: "/screenshots/tellink-1.png", caption: "선박 현황 — 통신 상태별 선박 위치와 목록" },
       { src: "/screenshots/tellink-2.png", caption: "선박 상세와 항적 — 수신 포인트를 군집으로 묶어 표시" },
