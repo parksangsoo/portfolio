@@ -110,7 +110,7 @@ export default function Projects() {
                           </div>
                           <div>
                             <dt className="font-medium text-foreground/60">해결</dt>
-                            <dd className="mt-1 text-foreground/80">
+                            <dd className="mt-1 whitespace-pre-line text-foreground/80">
                               {highlight.solution}
                             </dd>
                           </div>
