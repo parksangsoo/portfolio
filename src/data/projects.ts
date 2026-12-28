@@ -75,6 +75,9 @@ export type Screenshot = {
   caption: string;
 };
 
+/** real: 실제 서비스 화면 캡처, example: 일반화해 다시 그린 예시 화면 */
+export type ScreenKind = "real" | "example";
+
 export type RetroNode = {
   text: string;
   children?: RetroNode[];
@@ -93,6 +96,7 @@ export type Project = {
   role: string;
   intro: string;
   stats: Fact[];
+  screenKind: ScreenKind;
   screenshots: Screenshot[];
   highlights: Highlight[];
   retrospective: RetroNode[];
@@ -125,21 +129,27 @@ export const projects: Project[] = [
       { value: "6초 → 2초", label: "지도 조작 후 안정화" },
       { value: "28곳 → 0", label: "도메인 간 직접 참조" },
     ],
+    screenKind: "real",
     screenshots: [
       {
-        src: "/screenshots/fleet-1.png",
+        src: "/screenshots/fleet-overview.png",
         name: "실시간 관제",
-        caption: "운행 지표, 노선·차량 위치, 실시간 이벤트, 장비 상태",
+        caption: "운행 지표, 노선·정류장 목록, 돌발·SOS 위치, 장비 상태",
       },
       {
-        src: "/screenshots/fleet-2.png",
-        name: "노선 관리",
-        caption: "정류장별 도착 예정과 운행 차량 현황",
+        src: "/screenshots/fleet-route.png",
+        name: "노선 상세",
+        caption: "노선의 정류장 순서와 운행 중인 차량 위치",
       },
       {
-        src: "/screenshots/fleet-3.png",
-        name: "이벤트 관리",
-        caption: "이벤트 목록, 위치, 처리 이력",
+        src: "/screenshots/fleet-incident.png",
+        name: "돌발 상황 상세",
+        caption: "발생 위치, 내용, 처리 상태, 코멘트",
+      },
+      {
+        src: "/screenshots/fleet-device.png",
+        name: "차량 단말기 상태",
+        caption: "통신·전원 상태와 최종 수집 시각",
       },
     ],
     highlights: [
@@ -222,7 +232,7 @@ export const projects: Project[] = [
           },
         ],
         conditions:
-          "운행 차량 약 205대 조건에서 같은 드래그·줌 동작을 Chrome Performance로 여러 차례 측정함. 위 화면 예시의 차량 수는 샘플 데이터라 측정 조건과 다름",
+          "운행 차량 약 205대 조건에서 같은 드래그·줌 동작을 Chrome Performance로 여러 차례 측정함. 위 화면의 차량 수는 샘플 데이터라 측정 조건과 다름",
         demo: "map-frames",
       },
       {
@@ -483,6 +493,7 @@ export const projects: Project[] = [
       { value: "10초 → 1.5초", label: "업장·납품 예정일 선택 반응" },
       { value: "4만 건 일치", label: "금액 계산 분리 전후 비교" },
     ],
+    screenKind: "example",
     screenshots: [
       {
         src: "/screenshots/order-1.png",
@@ -787,21 +798,22 @@ export const projects: Project[] = [
       { value: "100회 → 0회", label: "마우스 이동 시 페이지 리렌더링" },
       { value: "6회 → 1회", label: "재진입 후 중복 API 호출" },
     ],
+    screenKind: "real",
     screenshots: [
       {
-        src: "/screenshots/vessel-1.png",
+        src: "/screenshots/vessel-overview.png",
         name: "선박 현황",
-        caption: "통신 상태별 선박 위치와 목록",
+        caption: "통신 상태별 선박 위치와 온라인·오프라인 집계",
       },
       {
-        src: "/screenshots/vessel-2.png",
+        src: "/screenshots/vessel-search.png",
+        name: "선박 검색",
+        caption: "선박·회사 이름 검색과 결과 목록",
+      },
+      {
+        src: "/screenshots/vessel-track.png",
         name: "선박 상세와 항적",
-        caption: "수신 포인트를 군집으로 묶어 표시",
-      },
-      {
-        src: "/screenshots/vessel-3.png",
-        name: "통신 상태 현황",
-        caption: "선박별 신호·가동률·지연",
+        caption: "선박 통신 정보와 위치 추적 이력",
       },
     ],
     highlights: [

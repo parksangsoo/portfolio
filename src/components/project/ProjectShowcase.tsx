@@ -114,7 +114,11 @@ export default function ProjectShowcase({ project }: { project: Project }) {
       <div className="mt-14">
         <SubHeading>주요 화면</SubHeading>
         <div data-reveal className="mt-6">
-          <ScreenGallery screens={project.screenshots} projectName={project.name} />
+          <ScreenGallery
+            screens={project.screenshots}
+            projectName={project.name}
+            kind={project.screenKind}
+          />
         </div>
       </div>
 

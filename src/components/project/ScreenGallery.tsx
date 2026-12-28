@@ -3,18 +3,34 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Close, Expand } from "@/components/ui/icons";
-import type { Screenshot } from "@/data/projects";
+import type { ScreenKind, Screenshot } from "@/data/projects";
 
 type Props = {
   screens: Screenshot[];
   projectName: string;
+  kind: ScreenKind;
+};
+
+/** 화면 종류별 표기. 실제 화면과 다시 그린 예시 화면을 구분해 보여 준다. */
+const KIND_TEXT: Record<ScreenKind, { label: string; note: string }> = {
+  real: {
+    label: "실제 화면",
+    note: "실제 서비스 화면이며, 화면 속 이름과 수치는 샘플 데이터임",
+  },
+  example: {
+    label: "화면 예시",
+    note: "기능을 일반화해 다시 그린 예시 화면이며, 화면 속 이름과 수치는 샘플 데이터임",
+  },
 };
 
 /** 주요 화면 보기. 오른쪽 목록으로 화면을 바꾸고, 화면을 누르면 크게 본다. */
-export default function ScreenGallery({ screens, projectName }: Props) {
+export default function ScreenGallery({ screens, projectName, kind }: Props) {
   const [active, setActive] = useState(0);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const current = screens[active];
+  const { label, note } = KIND_TEXT[kind];
+  // 화면이 4장이면 좁은 화면에서 두 줄로 나눠 썸네일이 너무 작아지지 않게 한다
+  const thumbColumns = screens.length === 4 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3";
 
   const move = (step: number) =>
     setActive((index) => (index + step + screens.length) % screens.length);
@@ -34,7 +50,7 @@ export default function ScreenGallery({ screens, projectName }: Props) {
             {current.caption}
           </figcaption>
           <span className="shrink-0 rounded-full border border-(--pa)/40 bg-(--pa)/10 px-2.5 py-0.5 text-[11px] font-medium text-(--pa)">
-            화면 예시
+            {label}
           </span>
         </div>
 
@@ -48,7 +64,7 @@ export default function ScreenGallery({ screens, projectName }: Props) {
             <Image
               key={screen.src}
               src={screen.src}
-              alt={index === active ? `${projectName} ${screen.name} 화면 예시` : ""}
+              alt={index === active ? `${projectName} ${screen.name} ${label}` : ""}
               fill
               quality={90}
               sizes="(min-width: 1152px) 830px, (min-width: 1024px) 72vw, 100vw"
@@ -65,7 +81,7 @@ export default function ScreenGallery({ screens, projectName }: Props) {
       </figure>
 
       <div className="flex flex-col gap-3 lg:col-span-3">
-        <ul className="grid grid-cols-3 gap-2 lg:grid-cols-1 lg:gap-3">
+        <ul className={`grid gap-2 lg:grid-cols-1 lg:gap-3 ${thumbColumns}`}>
           {screens.map((screen, index) => {
             const selected = index === active;
             return (
@@ -103,7 +119,7 @@ export default function ScreenGallery({ screens, projectName }: Props) {
           })}
         </ul>
         <p className="rounded-xl border border-dashed border-line px-3.5 py-3 text-[11px] leading-relaxed text-fg/45">
-          기능을 일반화해 다시 그린 예시 화면이며, 화면 속 이름과 수치는 샘플 데이터임
+          {note}
         </p>
       </div>
 
@@ -157,7 +173,7 @@ export default function ScreenGallery({ screens, projectName }: Props) {
           </div>
           <Image
             src={current.src}
-            alt={`${projectName} ${current.name} 화면 예시`}
+            alt={`${projectName} ${current.name} ${label}`}
             width={1600}
             height={900}
             quality={90}
