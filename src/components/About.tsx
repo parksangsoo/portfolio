@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { projects } from "@/data/projects";
-import { aboutParagraphs, workSteps } from "@/data/site";
+import { aboutParagraphs } from "@/data/site";
 
 const AXIS_START_YEAR = 2022;
 const AXIS_YEARS = [2022, 2023, 2024, 2025, 2026];
@@ -109,26 +109,6 @@ export default function About() {
             </ul>
           </div>
         </div>
-      </div>
-
-      <div className="mt-6">
-        <h3 className="sr-only">일하는 방식</h3>
-        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {workSteps.map((step, index) => (
-            <li
-              key={step.title}
-              data-reveal
-              className="card spot p-6"
-              style={{ "--d": `${index * 80}ms` } as CSSProperties}
-            >
-              <p className="font-mono text-xs text-accent">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-              <p className="mt-4 font-semibold">{step.title}</p>
-              <p className="mt-2.5 text-sm leading-relaxed text-fg/78">{step.body}</p>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   );
