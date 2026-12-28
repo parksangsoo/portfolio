@@ -95,22 +95,6 @@ export default function ProjectShowcase({ project }: { project: Project }) {
         </dl>
       </header>
 
-      <ul className="mt-9 grid gap-3 sm:grid-cols-3">
-        {project.stats.map((stat, index) => (
-          <li
-            key={stat.label}
-            data-reveal
-            className="card spot flex items-baseline justify-between gap-4 px-5 py-4 sm:block sm:px-6 sm:py-5"
-            style={{ "--d": `${index * 90}ms` } as CSSProperties}
-          >
-            <p className="shrink-0 text-xl font-extrabold tracking-[-0.02em] text-(--pa) [text-shadow:0_0_26px_color-mix(in_oklab,var(--pa)_24%,transparent)] sm:text-2xl">
-              {stat.value}
-            </p>
-            <p className="text-right text-[13px] text-fg/78 sm:mt-1.5 sm:text-left sm:text-sm">{stat.label}</p>
-          </li>
-        ))}
-      </ul>
-
       <div className="mt-14">
         <SubHeading>주요 화면</SubHeading>
         <div data-reveal className="mt-6">

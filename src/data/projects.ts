@@ -14,11 +14,6 @@ export type Compare = {
   note?: string;
 };
 
-export type Fact = {
-  value: string;
-  label: string;
-};
-
 /** 항목의 성격 (탭에 표시) */
 export type HighlightKind = "실시간" | "성능" | "구조" | "품질" | "기능" | "운영";
 
@@ -68,7 +63,6 @@ export type Project = {
   periodNote?: string;
   role: string;
   intro: string;
-  stats: Fact[];
   screenKind: ScreenKind;
   screenshots: Screenshot[];
   highlights: Highlight[];
@@ -97,11 +91,6 @@ export const projects: Project[] = [
     role: "서비스 구조 설계와 도메인 구현·검증, 빌드·배포 자동화를 맡음. 백엔드 개발자가 일부 화면 개발에 참여함",
     intro:
       "실시간으로 차량 위치와 돌발 상황(SOS·사고 등)을 보여주는 관제 대시보드. 실시간 관제 상황판·현장 장비 제어·통합 관리자 3개 웹 서비스로 구성됨",
-    stats: [
-      { value: "1초 이내", label: "SOS·돌발 이벤트 수신" },
-      { value: "6초 → 2초", label: "지도 조작 후 안정화" },
-      { value: "28곳 → 0", label: "도메인 간 직접 참조" },
-    ],
     screenKind: "real",
     screenshots: [
       {
@@ -427,11 +416,6 @@ export const projects: Project[] = [
     role: "3명이 초기 구축에 참여했고 이후에는 단독으로 운영함. 초기 구축 때는 발주 화면과 버튼·입력·선택 등 공통 UI 컴포넌트 개발에 참여함",
     intro:
       "전국 약 1만 개 사업장이 이용하는 식자재 주문·관리 웹 서비스. 식자재 주문부터 입고 관리까지 처리함",
-    stats: [
-      { value: "10초 → 3초", label: "식자재 메뉴 진입" },
-      { value: "10초 → 1.5초", label: "업장·납품 예정일 선택 반응" },
-      { value: "4만 건 일치", label: "금액 계산 분리 전후 비교" },
-    ],
     screenKind: "example",
     screenshots: [
       {
@@ -716,11 +700,6 @@ export const projects: Project[] = [
     role: "여러 명이 함께한 팀의 프론트엔드 개발자로 참여해 지도의 항적·위성 서비스 표시, 모니터링 화면, 다국어를 개발하고, 지도 페이지의 성능 문제를 원인 분석부터 수정까지 직접 수행함",
     intro:
       "전 세계 약 1,000개 선사가 이용하며, 수백~수천 척의 선박을 추적하는 위성통신 관제 콘솔. 선박에 설치된 위성 통신 장비의 연결 상태를 지도 위에 통신 품질 지표와 함께 보여주며, 선사는 선박별 통신 상태와 항적, 데이터 사용량을 이 콘솔에서 확인함",
-    stats: [
-      { value: "60회 → 5회", label: "확대 한 번의 군집 계산" },
-      { value: "100회 → 0회", label: "마우스 이동 시 페이지 리렌더링" },
-      { value: "6회 → 1회", label: "재진입 후 중복 API 호출" },
-    ],
     screenKind: "real",
     screenshots: [
       {
