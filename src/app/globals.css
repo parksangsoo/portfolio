@@ -6,8 +6,6 @@
   --page: #f6f8fc;
   /* 카드·메뉴처럼 바탕 위에 올라온 면 */
   --surface: #ffffff;
-  /* 지도·데모처럼 안쪽으로 들어간 화면의 바탕 */
-  --board: #edf1f8;
   /* 글자: 검정 대신 짙은 남색 */
   --fg: #0f1730;
   --line: color-mix(in srgb, var(--fg) 10%, transparent);
@@ -17,9 +15,8 @@
   --fleet: #1d59d6;
   --fresh: #0d7339;
   --sea: #0a6b80;
-  /* 노랑은 밝아야 주황과 구분되므로, 면·점에 쓰는 색과 글자·가는 선에 쓰는 색을 나눔 */
+  /* 노랑: 면·점·그라데이션에만 씀. 흰 바탕에서 글자로 쓰기에는 옅음 */
   --accent-2: #e58a00;
-  --accent-2-ink: #a04f08;
   /* 강조색으로 칠한 면 위의 글자 */
   --on-accent: #ffffff;
   /* 큰 제목·버튼·진행 막대의 그라데이션 */
@@ -37,9 +34,7 @@
   --map-water-2: #b2d6ee;
   --route-2: #7c5cff;
   --route-3: #4f6df5;
-  /* 데모의 위성 지도 */
-  --sat-water: #9fc9de;
-  --sat-land: #a9cf9f;
+
   --sans:
     "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -49,12 +44,10 @@
 @theme inline {
   --color-page: var(--page);
   --color-surface: var(--surface);
-  --color-board: var(--board);
   --color-fg: var(--fg);
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-2: var(--accent-2);
-  --color-accent-2-ink: var(--accent-2-ink);
   --color-on-accent: var(--on-accent);
   --color-fleet: var(--fleet);
   --color-fresh: var(--fresh);
@@ -68,7 +61,6 @@
   --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
   --animate-panel-in: panel-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-scroll-cue: scroll-cue 2.2s cubic-bezier(0.6, 0, 0.3, 1) infinite;
-  --animate-signal: signal 2.4s cubic-bezier(0.5, 0, 0.3, 1) infinite;
 
   @keyframes rise {
     from {
@@ -118,24 +110,6 @@
     60%,
     100% {
       transform: translateY(100%);
-    }
-  }
-  @keyframes signal {
-    0% {
-      left: 0%;
-      opacity: 0;
-    }
-    12% {
-      opacity: 1;
-    }
-    70% {
-      left: 100%;
-      opacity: 1;
-    }
-    85%,
-    100% {
-      left: 100%;
-      opacity: 0;
     }
   }
 }
@@ -422,46 +396,6 @@ body {
 [data-active="true"] .map-label {
   opacity: 1;
   transform: none;
-}
-
-/* ───────────── 데모 ───────────── */
-/* 기다리는 시간만큼 채워지는 막대 (시간은 style로 지정) */
-.demo-fill {
-  transform-origin: left center;
-  animation: demo-fill linear both;
-}
-@keyframes demo-fill {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-/* 요청이 한 번 일어났음을 알리는 점 */
-.demo-pulse {
-  animation: demo-pulse 0.6s ease-out both;
-}
-@keyframes demo-pulse {
-  from {
-    transform: scale(1);
-    opacity: 1;
-  }
-  to {
-    transform: scale(3.2);
-    opacity: 0;
-  }
-}
-/* 선이 처음부터 끝까지 그려짐 (pathLength="1"인 선에 사용) */
-.demo-draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: demo-draw 1.3s ease-out forwards;
-}
-@keyframes demo-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
 }
 
 /* 크게 보기 창 */

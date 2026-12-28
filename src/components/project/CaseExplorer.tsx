@@ -9,7 +9,6 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import DemoSlot from "@/components/demo/DemoSlot";
 import { ArrowRight, Gauge, Screen } from "@/components/ui/icons";
 import type { Compare, Fact, Highlight } from "@/data/projects";
 
@@ -297,20 +296,11 @@ export default function CaseExplorer({ highlights }: { highlights: Highlight[] }
               </p>
             )}
 
-            <dl className="mt-7">
+            <dl className="mt-7 space-y-7">
               <Row label="문제" tone="bg-accent/12 text-accent">
                 <p className="leading-[1.8] text-fg/91">{item.problem}</p>
               </Row>
-            </dl>
 
-            {/* 데모는 열려 있는 탭에서만 만든다 */}
-            {item.demo && item.id === activeId && (
-              <div className="mt-7">
-                <DemoSlot demo={item.demo} />
-              </div>
-            )}
-
-            <dl className="mt-7 space-y-7">
               <Row label="해결" tone="bg-fg/8 text-fg/88">
                 <ol className="space-y-3.5">
                   {item.solution.map((step, index) => (
