@@ -37,6 +37,19 @@ const demos: Record<DemoKey, Entry> = {
   mouse: { Demo: dynamic(() => import("./MouseDemo")), height: [632, 523] },
   timer: { Demo: dynamic(() => import("./TimerDemo")), height: [622, 478] },
   dateline: { Demo: dynamic(() => import("./DatelineDemo")), height: [476, 525] },
+  domain: { Demo: dynamic(() => import("./DomainDemo")), height: [511, 634] },
+  pipeline: { Demo: dynamic(() => import("./PipelineDemo")), height: [433, 322] },
+  cadence: { Demo: dynamic(() => import("./CadenceDemo")), height: [622, 539] },
+  session: { Demo: dynamic(() => import("./SessionDemo")), height: [588, 355] },
+  pricing: { Demo: dynamic(() => import("./PricingDemo")), height: [706, 452] },
+  "set-lookup": { Demo: dynamic(() => import("./SetLookupDemo")), height: [437, 319] },
+  deadline: { Demo: dynamic(() => import("./DeadlineDemo")), height: [515, 404] },
+  "min-amount": { Demo: dynamic(() => import("./MinAmountDemo")), height: [535, 321] },
+  warehouse: { Demo: dynamic(() => import("./WarehouseDemo")), height: [678, 409] },
+  "hex-layers": { Demo: dynamic(() => import("./HexLayersDemo")), height: [626, 454] },
+  avg: { Demo: dynamic(() => import("./AvgDemo")), height: [525, 364] },
+  i18n: { Demo: dynamic(() => import("./I18nDemo")), height: [520, 395] },
+  eez: { Demo: dynamic(() => import("./EezDemo")), height: [488, 556] },
 };
 
 /** 스크롤로 지나치기만 하는 경우에는 불러오지 않도록, 이만큼 머물러야 불러온다 */

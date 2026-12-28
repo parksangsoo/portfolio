@@ -391,6 +391,20 @@ body {
     transform: scaleX(1);
   }
 }
+/* 요청이 한 번 일어났음을 알리는 점 */
+.demo-pulse {
+  animation: demo-pulse 0.6s ease-out both;
+}
+@keyframes demo-pulse {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
 /* 선이 처음부터 끝까지 그려짐 (pathLength="1"인 선에 사용) */
 .demo-draw {
   stroke-dasharray: 1;

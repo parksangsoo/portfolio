@@ -3,15 +3,28 @@ export type ProjectSlug = "fleet" | "order" | "vessel";
 export type DemoKey =
   | "sse"
   | "map-frames"
+  | "domain"
+  | "pipeline"
   | "state-sync"
   | "list-reuse"
+  | "cadence"
+  | "session"
   | "subscribe-hook"
   | "subscribe-values"
+  | "pricing"
   | "qty"
+  | "set-lookup"
+  | "deadline"
+  | "min-amount"
+  | "warehouse"
   | "zoom"
   | "mouse"
   | "timer"
-  | "dateline";
+  | "dateline"
+  | "hex-layers"
+  | "avg"
+  | "i18n"
+  | "eez";
 
 /** 개선 전후를 비교하는 수치 */
 export type Compare = {
@@ -248,6 +261,7 @@ export const projects: Project[] = [
           },
         ],
         conditions: "12개 도메인의 import를 직접 검색해 센 값이며, 이후 위반은 ESLint 에러로 확인함",
+        demo: "domain",
       },
       {
         id: "fleet-ai",
@@ -267,6 +281,7 @@ export const projects: Project[] = [
           { value: "3단계 자동 검사", label: "타입 검사 · 린트 · 테스트" },
           { value: "3일 → 1일", label: "화면 하나 개발 기간(체감)" },
         ],
+        demo: "pipeline",
       },
       {
         id: "fleet-state",
@@ -339,6 +354,7 @@ export const projects: Project[] = [
           { value: "1분", label: "운행 지표" },
           { value: "30분", label: "노선·정류장 재확인" },
         ],
+        demo: "cadence",
       },
       {
         id: "fleet-session",
@@ -360,6 +376,7 @@ export const projects: Project[] = [
           { value: "사용자 정보만 유지", label: "계정 전환 시 나머지 캐시는 초기화" },
           { value: "4개", label: "테스트 케이스" },
         ],
+        demo: "session",
       },
     ],
     retrospective: [
@@ -575,6 +592,7 @@ export const projects: Project[] = [
           { value: "4만 건", label: "기존 코드와 계산 결과 비교, 모두 일치" },
           { value: "4개 화면", label: "수량 입력 공통 컴포넌트 사용" },
         ],
+        demo: "pricing",
       },
       {
         id: "order-qty",
@@ -633,6 +651,7 @@ export const projects: Project[] = [
         ],
         conditions:
           "상품과 즐겨찾기 수는 측정용으로 정한 값이며, 집합을 만드는 시간을 포함하고 확인 결과가 기존과 같음을 함께 확인함",
+        demo: "set-lookup",
       },
       {
         id: "order-deadline",
@@ -655,6 +674,7 @@ export const projects: Project[] = [
           { value: "서버 시각", label: "마감 판정 기준" },
           { value: "조작 시점", label: "납품 불가일 확인 시점" },
         ],
+        demo: "deadline",
       },
       {
         id: "order-minamount",
@@ -672,6 +692,7 @@ export const projects: Project[] = [
         ],
         result:
           "창고 설정에 맞는 기준으로 발주 저장 단계에서 걸러지고, 사용자는 얼마가 모자란지 바로 확인할 수 있게 됨",
+        demo: "min-amount",
       },
       {
         id: "order-warehouse",
@@ -687,6 +708,7 @@ export const projects: Project[] = [
           "마감 기준은 발주 가능 여부를 좌우하므로, 지정된 권한이 있는 내부 사용자에게만 메뉴가 보이게 함",
         ],
         result: "창고별 마감 기준을 서비스 안에서 직접 확인하고 수정할 수 있게 됨",
+        demo: "warehouse",
       },
     ],
     retrospective: [
@@ -909,6 +931,7 @@ export const projects: Project[] = [
           "레이어를 지울 때는 있는지 먼저 확인해, 이미 지워진 레이어를 다시 지우려는 경우를 막음",
         ],
         result: "지도 모드를 바꿔도 육각형 구역이 사라지지 않고 유지됨",
+        demo: "hex-layers",
       },
       {
         id: "vessel-avg",
@@ -924,6 +947,7 @@ export const projects: Project[] = [
           "합계·내려받기·올리기 평균 세 값에 같은 기준을 적용함",
         ],
         result: "서비스를 하나만 선택해도 그 서비스를 쓰는 선박 기준의 평균이 표시됨",
+        demo: "avg",
       },
       {
         id: "vessel-i18n",
@@ -941,6 +965,7 @@ export const projects: Project[] = [
         ],
         result:
           "한국어·영어·일본어 세 언어를 지원하고, 어느 기기에서 로그인해도 계정에 저장한 언어로 화면이 열림",
+        demo: "i18n",
       },
       {
         id: "vessel-eez",
@@ -957,6 +982,7 @@ export const projects: Project[] = [
           "안내 문구는 한국어·영어·일본어 번역에 함께 추가함",
         ],
         result: "한 지도에서 선박 위치와 국가별 해상 경계를 함께 확인할 수 있게 됨",
+        demo: "eez",
       },
     ],
     retrospective: [
