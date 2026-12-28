@@ -1,50 +1,114 @@
-const skillGroups = [
-  {
-    title: "Frontend",
-    items: ["React", "Next.js", "TypeScript", "Mantine", "Tailwind CSS"],
-  },
-  {
-    title: "State / Data",
-    items: ["Zustand", "TanStack Query", "Recoil", "SSE"],
-  },
-  {
-    title: "지도 / 시각화",
-    items: ["Mapbox GL", "deck.gl", "h3-js"],
-  },
-  {
-    title: "Tooling",
-    items: ["ESLint", "Jest", "React Testing Library", "Husky", "Docker", "Jenkins", "Sentry", "Git"],
-  },
-];
+import type { CSSProperties } from "react";
+import SectionHeading from "@/components/ui/SectionHeading";
+import { projects } from "@/data/projects";
+import { skillGroups, toolGroups } from "@/data/site";
 
 export default function Skills() {
   return (
-    <section id="skills" className="mx-auto max-w-5xl px-6 py-20">
-      <h2 className="text-sm font-mono text-accent">기술 스택</h2>
-      <p className="mt-3 text-2xl font-semibold tracking-tight">
-        사용해본 기술들
-      </p>
-      <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {skillGroups.map((group) => (
-          <div
-            key={group.title}
-            className="rounded-xl border border-border bg-background p-6"
-          >
-            <h3 className="text-sm font-semibold text-foreground/60">
-              {group.title}
-            </h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {group.items.map((item) => (
-                <li
-                  key={item}
-                  className="rounded-full bg-muted px-3 py-1 text-sm"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
+    <section id="skills" className="mx-auto w-full max-w-6xl px-5 py-24 sm:px-8 sm:py-28">
+      <SectionHeading
+        eyebrow="Skills"
+        label="기술 스택"
+        title={
+          <>
+            어떤 기술을 <span className="text-grad">어디에</span> 썼는지
+          </>
+        }
+        description="프로젝트별로 실제 사용한 기술을 표시했습니다."
+      />
+
+      <div className="mt-12 grid gap-6 lg:grid-cols-12">
+        <div data-reveal className="card overflow-hidden lg:col-span-8">
+          <table className="w-full border-collapse text-sm">
+            <thead>
+              <tr className="border-b border-line">
+                <th scope="col" className="px-5 py-4 text-left text-xs font-medium text-fg/45 sm:px-7">
+                  기술
+                </th>
+                {projects.map((project) => (
+                  <th
+                    key={project.slug}
+                    scope="col"
+                    className="w-[22%] px-2 py-4 text-center text-xs font-semibold sm:text-[13px]"
+                    style={{ color: project.accent }}
+                  >
+                    {project.shortName}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            {skillGroups.map((group) => (
+              <tbody key={group.title}>
+                <tr>
+                  <th
+                    scope="colgroup"
+                    colSpan={projects.length + 1}
+                    className="bg-white/[0.025] px-5 py-2 text-left text-[11px] font-medium tracking-wider text-fg/45 sm:px-7"
+                  >
+                    {group.title}
+                  </th>
+                </tr>
+                {group.items.map((item) => (
+                  <tr key={item.label} className="border-t border-line/60 transition-colors hover:bg-white/[0.03]">
+                    <th scope="row" className="px-5 py-3 text-left font-medium text-fg/90 sm:px-7">
+                      {item.label}
+                    </th>
+                    {projects.map((project) => {
+                      const used = project.techStack.some((tech) => item.names.includes(tech));
+                      return (
+                        <td key={project.slug} className="px-2 py-3 text-center">
+                          {used ? (
+                            <span
+                              className="inline-block size-2.5 rounded-full bg-(--pa) shadow-[0_0_10px_var(--pa)]"
+                              style={{ "--pa": project.accent } as CSSProperties}
+                            >
+                              <span className="sr-only">사용</span>
+                            </span>
+                          ) : (
+                            <span className="inline-block h-px w-2.5 bg-fg/15" aria-hidden="true" />
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            ))}
+          </table>
+        </div>
+
+        <div className="flex flex-col gap-4 lg:col-span-4">
+          <div data-reveal className="card spot divide-y divide-line">
+            {toolGroups.map((group) => (
+              <div key={group.title} className="p-6">
+                <h3 className="text-sm font-semibold text-fg/60">{group.title}</h3>
+                <ul className="mt-3.5 flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <li
+                      key={item}
+                      className="rounded-full border border-line bg-white/[0.03] px-3 py-1 text-sm text-fg/85"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-        ))}
+
+          <div
+            data-reveal
+            className="card spot flex-1 p-6"
+            style={{ "--d": "120ms" } as CSSProperties}
+          >
+            <h3 className="text-sm font-semibold text-accent">이 포트폴리오</h3>
+            <p className="mt-3 text-sm leading-relaxed text-fg/70">
+              Next.js·React·TypeScript·Tailwind CSS로 만들었습니다. 첫 화면의 지도는
+              이미지가 아니라 SVG 애니메이션이고, 스크롤 등장 효과와 숫자 카운트는 React
+              상태 없이 처리해 스크롤 중 리렌더링이 없습니다.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

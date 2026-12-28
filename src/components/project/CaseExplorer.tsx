@@ -1,0 +1,257 @@
+"use client";
+
+import {
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
+import { Gauge } from "@/components/ui/icons";
+import type { Compare, Fact, Highlight } from "@/data/projects";
+
+function subscribeHash(onChange: () => void) {
+  window.addEventListener("hashchange", onChange);
+  return () => window.removeEventListener("hashchange", onChange);
+}
+const readHash = () => window.location.hash;
+const readServerHash = () => "";
+
+function BarRow({
+  tag,
+  text,
+  ratio,
+  muted,
+}: {
+  tag: string;
+  text: string;
+  ratio: number;
+  muted?: boolean;
+}) {
+  return (
+    <div className="flex items-center gap-3">
+      <span className="w-4 shrink-0 text-[11px] text-fg/45">{tag}</span>
+      <div className="h-2 flex-1 rounded-full bg-white/5">
+        {ratio > 0 && (
+          <div
+            className={`bar-fill h-full rounded-full ${
+              muted ? "bg-fg/25" : "bg-(--pa) shadow-[0_0_12px_var(--pa)]"
+            }`}
+            style={
+              {
+                "--w": Math.max(ratio, 0.02),
+                "--d": muted ? "0ms" : "200ms",
+              } as CSSProperties
+            }
+          />
+        )}
+      </div>
+      <span
+        className={`w-[5.25rem] shrink-0 text-right text-sm font-semibold tabular-nums ${
+          muted ? "text-fg/55" : "text-(--pa)"
+        }`}
+      >
+        {text}
+      </span>
+    </div>
+  );
+}
+
+function CompareBars({ compares }: { compares: Compare[] }) {
+  return (
+    <div className={`grid gap-3 ${compares.length > 1 ? "sm:grid-cols-2" : ""}`}>
+      {compares.map((compare) => {
+        const max = Math.max(compare.before, compare.after) || 1;
+        return (
+          <div key={compare.label} className="rounded-xl border border-line bg-ink/45 p-4">
+            <div className="flex items-start justify-between gap-3">
+              <p className="text-[13px] leading-snug font-medium text-fg/80">{compare.label}</p>
+              {compare.delta && (
+                <span className="shrink-0 rounded-full bg-(--pa)/12 px-2 py-0.5 text-[11px] font-semibold text-(--pa)">
+                  {compare.delta}
+                </span>
+              )}
+            </div>
+            <div className="mt-3.5 space-y-2.5">
+              <BarRow tag="전" text={compare.beforeText} ratio={compare.before / max} muted />
+              <BarRow tag="후" text={compare.afterText} ratio={compare.after / max} />
+            </div>
+            {compare.note && (
+              <p className="mt-3 text-xs leading-relaxed text-fg/50">{compare.note}</p>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function FactTiles({ facts }: { facts: Fact[] }) {
+  return (
+    <ul className="grid gap-3 sm:grid-cols-2">
+      {facts.map((fact) => (
+        <li key={fact.label} className="rounded-xl border border-line bg-ink/45 p-4">
+          <p className="text-xl font-bold tracking-tight text-(--pa)">{fact.value}</p>
+          <p className="mt-1 text-[13px] leading-snug text-fg/60">{fact.label}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Row({ label, tone, children }: { label: string; tone: string; children: ReactNode }) {
+  return (
+    <div className="sm:grid sm:grid-cols-[4.25rem_1fr] sm:gap-5">
+      <dt>
+        <span
+          className={`inline-block rounded-md px-2.5 py-1 text-xs font-semibold ${tone}`}
+        >
+          {label}
+        </span>
+      </dt>
+      <dd className="mt-3 sm:mt-0">{children}</dd>
+    </div>
+  );
+}
+
+/** 프로젝트의 구현 내용을 탭으로 넘겨 보는 영역. 주소의 #id로 특정 탭을 바로 열 수 있다. */
+export default function CaseExplorer({ highlights }: { highlights: Highlight[] }) {
+  const hash = useSyncExternalStore(subscribeHash, readHash, readServerHash);
+  const [activeId, setActiveId] = useState(highlights[0].id);
+  const [seenHash, setSeenHash] = useState("");
+
+  // 주소의 #id가 바뀌면 해당 탭을 연다 (렌더링 중 상태 보정)
+  if (hash !== seenHash) {
+    setSeenHash(hash);
+    const target = highlights.find((item) => `#${item.id}` === hash);
+    if (target) setActiveId(target.id);
+  }
+
+  const select = (id: string) => {
+    setActiveId(id);
+    // 이 영역의 탭을 가리키던 #id는 지워, 같은 링크를 다시 눌러도 동작하게 한다
+    const current = window.location.hash;
+    if (highlights.some((item) => `#${item.id}` === current)) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    }
+  };
+
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const index = highlights.findIndex((item) => item.id === activeId);
+    let next = index;
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") next = (index + 1) % highlights.length;
+    else if (event.key === "ArrowUp" || event.key === "ArrowLeft")
+      next = (index - 1 + highlights.length) % highlights.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = highlights.length - 1;
+    else return;
+    event.preventDefault();
+    const id = highlights[next].id;
+    select(id);
+    document.getElementById(id)?.focus();
+  };
+
+  return (
+    <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
+      <div
+        role="tablist"
+        aria-label="구현 내용"
+        aria-orientation="vertical"
+        onKeyDown={onKeyDown}
+        className="no-scrollbar print-hidden -mx-5 flex gap-2.5 overflow-x-auto px-5 sm:-mx-8 sm:px-8 lg:sticky lg:top-24 lg:col-span-4 lg:mx-0 lg:flex-col lg:self-start lg:overflow-visible lg:px-0"
+      >
+        {highlights.map((item, index) => {
+          const active = item.id === activeId;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              id={item.id}
+              aria-selected={active}
+              aria-controls={`${item.id}-panel`}
+              tabIndex={active ? 0 : -1}
+              onClick={() => select(item.id)}
+              className={`w-[13.5rem] shrink-0 rounded-2xl border px-4 py-3.5 text-left transition duration-300 lg:w-full ${
+                active
+                  ? "border-(--pa)/55 bg-(--pa)/10 shadow-[0_18px_50px_-28px_var(--pa)]"
+                  : "border-line bg-white/[0.02] hover:border-fg/25 hover:bg-white/[0.04]"
+              }`}
+            >
+              <span className="flex items-center gap-2.5 font-mono text-[11px] text-fg/45">
+                {String(index + 1).padStart(2, "0")}
+                <span className={`h-px flex-1 ${active ? "bg-(--pa)/50" : "bg-line"}`} />
+              </span>
+              <span className="mt-2.5 block text-[15px] leading-snug font-semibold">{item.tab}</span>
+              <span
+                className={`mt-1.5 block text-xs font-medium ${active ? "text-(--pa)" : "text-fg/50"}`}
+              >
+                {item.chip}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="lg:col-span-8">
+        {highlights.map((item) => (
+          <div
+            key={item.id}
+            role="tabpanel"
+            id={`${item.id}-panel`}
+            aria-labelledby={item.id}
+            hidden={item.id !== activeId}
+            className="card animate-panel-in p-6 sm:p-8 print:mb-6 print:break-inside-avoid"
+          >
+            <h4 className="text-xl leading-snug font-bold tracking-[-0.01em] sm:text-2xl">
+              {item.title}
+            </h4>
+
+            <dl className="mt-7 space-y-7">
+              <Row label="문제" tone="bg-accent/12 text-accent">
+                <p className="leading-[1.8] text-fg/80">{item.problem}</p>
+              </Row>
+
+              <Row label="해결" tone="bg-white/8 text-fg/75">
+                <ol className="space-y-3.5">
+                  {item.solution.map((step, index) => (
+                    <li key={step} className="flex gap-3.5">
+                      <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border border-(--pa)/45 font-mono text-[11px] font-semibold text-(--pa)">
+                        {index + 1}
+                      </span>
+                      <p className="leading-[1.8] text-fg/80">{step}</p>
+                    </li>
+                  ))}
+                </ol>
+              </Row>
+
+              <Row label="결과" tone="bg-(--pa)/15 text-(--pa)">
+                <p className="leading-[1.8] font-medium text-fg">{item.result}</p>
+                {item.compares && (
+                  <div className="mt-5">
+                    <CompareBars compares={item.compares} />
+                  </div>
+                )}
+                {item.facts && (
+                  <div className="mt-5">
+                    <FactTiles facts={item.facts} />
+                  </div>
+                )}
+                {item.conditions && (
+                  <p className="mt-4 flex gap-2 text-xs leading-relaxed text-fg/55">
+                    <Gauge className="mt-0.5 size-3.5 shrink-0 text-fg/40" />
+                    <span>
+                      <span className="mr-1.5 font-semibold text-fg/75">측정 조건</span>
+                      {item.conditions}
+                    </span>
+                  </p>
+                )}
+              </Row>
+            </dl>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
