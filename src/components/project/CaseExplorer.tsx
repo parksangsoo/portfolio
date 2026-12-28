@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { ArrowRight, Gauge, Screen } from "@/components/ui/icons";
-import type { Compare, Fact, Highlight } from "@/data/projects";
+import type { Compare, Highlight } from "@/data/projects";
 
 function subscribeHash(onChange: () => void) {
   window.addEventListener("hashchange", onChange);
@@ -85,19 +85,6 @@ function CompareBars({ compares }: { compares: Compare[] }) {
         );
       })}
     </div>
-  );
-}
-
-function FactTiles({ facts }: { facts: Fact[] }) {
-  return (
-    <ul className="grid gap-3 sm:grid-cols-2">
-      {facts.map((fact) => (
-        <li key={fact.label} className="rounded-xl border border-line bg-page/70 p-4">
-          <p className="text-xl font-bold tracking-tight text-(--pa)">{fact.value}</p>
-          <p className="mt-1 text-[13px] leading-snug text-fg/78">{fact.label}</p>
-        </li>
-      ))}
-    </ul>
   );
 }
 
@@ -319,11 +306,6 @@ export default function CaseExplorer({ highlights }: { highlights: Highlight[] }
                 {item.compares && (
                   <div className="mt-5">
                     <CompareBars compares={item.compares} />
-                  </div>
-                )}
-                {item.facts && (
-                  <div className="mt-5">
-                    <FactTiles facts={item.facts} />
                   </div>
                 )}
                 {item.conditions && (

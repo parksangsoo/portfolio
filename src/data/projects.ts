@@ -36,7 +36,6 @@ export type Highlight = {
   solution: string[];
   result: string;
   compares?: Compare[];
-  facts?: Fact[];
   /** 측정 조건 */
   conditions?: string;
 };
@@ -146,10 +145,6 @@ export const projects: Project[] = [
         ],
         result:
           "서버에서 이벤트가 발생한 뒤 1초 이내에 상황판에서 수신했고, 네트워크 끊김·서버 재시작 후에도 목록이 서버와 일치함을 확인함",
-        facts: [
-          { value: "1초 이내", label: "서버 발생 → 상황판 수신" },
-          { value: "목록 일치", label: "끊김·서버 재시작 후 서버와 대조" },
-        ],
         conditions:
           "진행 중 SOS·돌발 약 50건 조건에서 이벤트를 15회 발생시켜 서버 발생 시각과 상황판 수신 시각을 비교함",
       },
@@ -258,10 +253,6 @@ export const projects: Project[] = [
         ],
         result:
           "모든 검사를 통과해야만 커밋되는 구조 덕분에 품질을 유지하면서도, 화면 하나(목록·상세·지도)를 개발하는 데 걸리던 기간이 체감상 3일에서 1일로 줄어듦",
-        facts: [
-          { value: "3단계 자동 검사", label: "타입 검사 · 린트 · 테스트" },
-          { value: "3일 → 1일", label: "화면 하나 개발 기간(체감)" },
-        ],
       },
       {
         id: "fleet-state",
@@ -281,10 +272,6 @@ export const projects: Project[] = [
         ],
         result:
           "목록과 상세가 같은 데이터를 보게 되어 서로 다른 내용이 표시되는 경우가 구조적으로 생기지 않고, 전역 상태에 두는 선택 정보는 ID 하나로 줄어듦",
-        facts: [
-          { value: "캐시 한 곳", label: "서버 데이터를 두는 위치" },
-          { value: "ID 하나", label: "전역 상태에 두는 선택 정보" },
-        ],
       },
       {
         id: "fleet-list",
@@ -303,10 +290,6 @@ export const projects: Project[] = [
         ],
         result:
           "한 건이 추가되거나 바뀌면 그 카드만 다시 그려지고, 같은 내용의 목록이 다시 와도 화면은 그대로 유지됨",
-        facts: [
-          { value: "ID 기준 비교", label: "순서가 바뀌어도 같은 항목은 재사용" },
-          { value: "6개", label: "테스트 케이스" },
-        ],
       },
       {
         id: "fleet-policy",
@@ -326,12 +309,6 @@ export const projects: Project[] = [
         ],
         result:
           "데이터마다 필요한 만큼만 요청하게 되어, 거의 바뀌지 않는 데이터의 반복 조회와 그에 따른 지도 다시 그리기가 일어나지 않음",
-        facts: [
-          { value: "발생 즉시", label: "SOS·돌발·장비 장애" },
-          { value: "1초", label: "차량 위치" },
-          { value: "1분", label: "운행 지표" },
-          { value: "30분", label: "노선·정류장 재확인" },
-        ],
       },
       {
         id: "fleet-session",
@@ -349,10 +326,6 @@ export const projects: Project[] = [
         ],
         result:
           "계정이 바뀌면 이전 기관의 데이터가 화면에 남지 않아, 긴 캐시 주기를 유지하면서도 기관 간 데이터가 섞이지 않음",
-        facts: [
-          { value: "사용자 정보만 유지", label: "계정 전환 시 나머지 캐시는 초기화" },
-          { value: "4개", label: "테스트 케이스" },
-        ],
       },
     ],
     retrospective: [
@@ -563,10 +536,6 @@ export const projects: Project[] = [
         ],
         result:
           "금액 계산 규칙을 한 곳으로 모으고 수량 입력 화면을 4개 화면이 쓰는 공통 컴포넌트로 만들어, 여러 개발자가 수정해도 고칠 곳이 한 곳이라 기준이 어긋나지 않게 함",
-        facts: [
-          { value: "4만 건", label: "기존 코드와 계산 결과 비교, 모두 일치" },
-          { value: "4개 화면", label: "수량 입력 공통 컴포넌트 사용" },
-        ],
       },
       {
         id: "order-qty",
@@ -642,10 +611,6 @@ export const projects: Project[] = [
         ],
         result:
           "마감이 지났거나 납품할 수 없는 날의 발주는 저장 전에 안내와 함께 차단되고, 기기 시각이 틀리거나 화면을 오래 켜 둔 경우에도 서버 기준으로 같은 판정이 나옴",
-        facts: [
-          { value: "서버 시각", label: "마감 판정 기준" },
-          { value: "조작 시점", label: "납품 불가일 확인 시점" },
-        ],
       },
       {
         id: "order-minamount",
