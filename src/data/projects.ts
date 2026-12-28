@@ -3,14 +3,15 @@ export type ProjectSlug = "fleet" | "order" | "vessel";
 export type DemoKey =
   | "sse"
   | "map-frames"
-  | "domain"
-  | "ai-pipeline"
+  | "state-sync"
+  | "list-reuse"
   | "subscribe-hook"
   | "subscribe-values"
-  | "pricing"
+  | "qty"
   | "zoom"
   | "mouse"
-  | "timer";
+  | "timer"
+  | "dateline";
 
 /** 개선 전후를 비교하는 수치 */
 export type Compare = {
@@ -247,7 +248,6 @@ export const projects: Project[] = [
           },
         ],
         conditions: "12개 도메인의 import를 직접 검색해 센 값이며, 이후 위반은 ESLint 에러로 확인함",
-        demo: "domain",
       },
       {
         id: "fleet-ai",
@@ -267,7 +267,6 @@ export const projects: Project[] = [
           { value: "3단계 자동 검사", label: "타입 검사 · 린트 · 테스트" },
           { value: "3일 → 1일", label: "화면 하나 개발 기간(체감)" },
         ],
-        demo: "ai-pipeline",
       },
       {
         id: "fleet-state",
@@ -291,6 +290,7 @@ export const projects: Project[] = [
           { value: "캐시 한 곳", label: "서버 데이터를 두는 위치" },
           { value: "ID 하나", label: "전역 상태에 두는 선택 정보" },
         ],
+        demo: "state-sync",
       },
       {
         id: "fleet-list",
@@ -313,6 +313,7 @@ export const projects: Project[] = [
           { value: "ID 기준 비교", label: "순서가 바뀌어도 같은 항목은 재사용" },
           { value: "6개", label: "테스트 케이스" },
         ],
+        demo: "list-reuse",
       },
       {
         id: "fleet-policy",
@@ -574,7 +575,6 @@ export const projects: Project[] = [
           { value: "4만 건", label: "기존 코드와 계산 결과 비교, 모두 일치" },
           { value: "4개 화면", label: "수량 입력 공통 컴포넌트 사용" },
         ],
-        demo: "pricing",
       },
       {
         id: "order-qty",
@@ -602,6 +602,7 @@ export const projects: Project[] = [
           },
         ],
         conditions: "상품 100개 목록에서 금액 상태 변경으로 다시 그려진 상품 컴포넌트 수를 센 값",
+        demo: "qty",
       },
       {
         id: "order-fav",
@@ -891,6 +892,7 @@ export const projects: Project[] = [
         ],
         result:
           "확대 단계에 맞게 지점이 묶이거나 풀리고, 날짜변경선을 넘는 항로도 끊기지 않고 이어져 표시됨. 직접 계산 방식이라 줌이 바뀔 때마다 다시 계산하는 부담은 줌 중 재계산 제거 항목에서 줄임",
+        demo: "dateline",
       },
       {
         id: "vessel-h3",

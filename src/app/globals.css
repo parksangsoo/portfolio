@@ -377,6 +377,32 @@ body {
   transform: none;
 }
 
+/* ───────────── 데모 ───────────── */
+/* 기다리는 시간만큼 채워지는 막대 (시간은 style로 지정) */
+.demo-fill {
+  transform-origin: left center;
+  animation: demo-fill linear both;
+}
+@keyframes demo-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+/* 선이 처음부터 끝까지 그려짐 (pathLength="1"인 선에 사용) */
+.demo-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: demo-draw 1.3s ease-out forwards;
+}
+@keyframes demo-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 /* 크게 보기 창 */
 dialog.lightbox {
   max-width: none;
