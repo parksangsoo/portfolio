@@ -10,8 +10,8 @@ export const site = {
 
 export const navLinks = [
   { id: "about", label: "소개", short: "소개" },
-  { id: "projects", label: "프로젝트", short: "프로젝트" },
   { id: "skills", label: "기술 스택", short: "기술" },
+  { id: "projects", label: "프로젝트", short: "프로젝트" },
   { id: "contact", label: "연락처", short: "연락처" },
 ];
 

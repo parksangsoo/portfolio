@@ -15,8 +15,8 @@ export default function Home() {
         <Hero />
         <TechMarquee />
         <About />
-        <Projects />
         <Skills />
+        <Projects />
         <Contact />
       </main>
       <Footer />
