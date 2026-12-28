@@ -26,9 +26,6 @@ export const skillGroups = [
   { title: "상태·데이터", items: ["Zustand", "Recoil", "TanStack Query"] },
   { title: "지도·시각화", items: ["Mapbox GL", "deck.gl", "Supercluster", "h3-js"] },
   { title: "UI", items: ["Mantine"] },
-];
-
-export const toolGroups = [
   { title: "테스트·품질", items: ["Jest", "React Testing Library", "ESLint", "Husky"] },
   { title: "빌드·배포·모니터링", items: ["Docker", "Jenkins", "Sentry"] },
   { title: "스타일·협업 도구", items: ["Tailwind CSS", "Git", "Jira", "Figma", "Claude Code"] },
