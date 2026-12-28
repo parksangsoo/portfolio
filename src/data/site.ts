@@ -21,37 +21,11 @@ export const aboutParagraphs = [
   "식자재 주문 플랫폼에서는 전역 상태의 구독 범위를 좁혀 메뉴 진입 시간을 10초에서 3초로 줄였고, 선박 위성통신 모니터링 콘솔에서는 확대 중 반복되던 항적 군집 계산을 60회에서 5회로 줄였습니다.",
 ];
 
-/** 기술 × 프로젝트 표. names 중 하나가 프로젝트 기술 스택에 있으면 사용한 것으로 표시 */
 export const skillGroups = [
-  {
-    title: "프레임워크·언어",
-    items: [
-      { label: "React", names: ["React"] },
-      { label: "Next.js", names: ["Next.js"] },
-      { label: "TypeScript", names: ["TypeScript"] },
-    ],
-  },
-  {
-    title: "상태·데이터",
-    items: [
-      { label: "Zustand", names: ["Zustand"] },
-      { label: "Recoil", names: ["Recoil"] },
-      { label: "TanStack Query", names: ["TanStack Query", "React Query"] },
-    ],
-  },
-  {
-    title: "지도·시각화",
-    items: [
-      { label: "Mapbox GL", names: ["Mapbox GL"] },
-      { label: "deck.gl", names: ["deck.gl"] },
-      { label: "Supercluster", names: ["Supercluster"] },
-      { label: "h3-js", names: ["h3-js"] },
-    ],
-  },
-  {
-    title: "UI",
-    items: [{ label: "Mantine", names: ["Mantine"] }],
-  },
+  { title: "프레임워크·언어", items: ["React", "Next.js", "TypeScript"] },
+  { title: "상태·데이터", items: ["Zustand", "Recoil", "TanStack Query"] },
+  { title: "지도·시각화", items: ["Mapbox GL", "deck.gl", "Supercluster", "h3-js"] },
+  { title: "UI", items: ["Mantine"] },
 ];
 
 export const toolGroups = [
