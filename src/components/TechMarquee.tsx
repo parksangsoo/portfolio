@@ -13,7 +13,7 @@ export default function TechMarquee() {
             {marqueeItems.map((item) => (
               <li
                 key={item}
-                className="flex items-center font-mono text-xs tracking-[0.16em] text-fg/45 uppercase"
+                className="flex items-center font-mono text-xs tracking-[0.16em] text-fg/68 uppercase"
               >
                 <span className="px-6">{item}</span>
                 <span className="size-1 rounded-full bg-accent/60" />

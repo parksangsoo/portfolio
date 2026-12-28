@@ -82,14 +82,14 @@ export default function AvgDemo() {
                   ? "border-(--pa)/50 bg-(--pa)/10"
                   : counted
                     ? "border-accent/50 bg-accent/8"
-                    : "border-line bg-white/[0.02] opacity-45"
+                    : "border-line bg-white/[0.04] opacity-45"
               }`}
             >
-              <p className="text-[11px] font-semibold text-fg/85">{ship.name}</p>
-              <p className="mt-0.5 text-[10px] text-fg/45">{SERVICE_NAME[ship.service]}</p>
+              <p className="text-[11px] font-semibold text-fg/94">{ship.name}</p>
+              <p className="mt-0.5 text-[10px] text-fg/68">{SERVICE_NAME[ship.service]}</p>
               <p
                 className={`mt-1 text-xs font-bold tabular-nums ${
-                  used ? "text-(--pa)" : counted ? "text-accent" : "text-fg/40"
+                  used ? "text-(--pa)" : counted ? "text-accent" : "text-fg/65"
                 }`}
               >
                 {used ? `${ship.usage}GB` : counted ? "0GB" : "제외"}

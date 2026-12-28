@@ -27,7 +27,7 @@ export default function Contact() {
           <h2 className="mt-4 text-3xl leading-tight font-bold tracking-[-0.02em] sm:text-5xl">
             편하게 <span className="text-grad">연락</span> 주세요
           </h2>
-          <p className="mx-auto mt-5 max-w-xl leading-relaxed text-fg/65">
+          <p className="mx-auto mt-5 max-w-xl leading-relaxed text-fg/81">
             문제를 직접 측정해 원인을 찾고, 수치로 검증하는 방식으로 서비스의 성능과
             구조를 개선합니다.
           </p>
@@ -50,11 +50,11 @@ export default function Contact() {
                   href={href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group inline-flex items-center gap-2.5 rounded-full border border-line bg-white/[0.03] px-4 py-2.5 text-sm text-fg/80 transition hover:border-fg/30 hover:text-fg"
+                  className="group inline-flex items-center gap-2.5 rounded-full border border-line bg-white/[0.055] px-4 py-2.5 text-sm text-fg/91 transition hover:border-fg/40 hover:text-fg"
                 >
                   <Icon className="size-4" />
                   <span>{value}</span>
-                  <ArrowUpRight className="size-3.5 text-fg/35 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fg" />
+                  <ArrowUpRight className="size-3.5 text-fg/60 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fg" />
                   <span className="sr-only">({label}, 새 창)</span>
                 </a>
               </li>

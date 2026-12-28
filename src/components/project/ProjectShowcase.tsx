@@ -26,14 +26,14 @@ function RetroList({ nodes, depth = 0 }: { nodes: RetroNode[]; depth?: number })
           className={
             depth === 0
               ? "border-l-2 border-(--pa)/60 pl-5"
-              : "relative pl-5 before:absolute before:top-[0.8em] before:left-0.5 before:size-1.5 before:rounded-full before:bg-fg/25"
+              : "relative pl-5 before:absolute before:top-[0.8em] before:left-0.5 before:size-1.5 before:rounded-full before:bg-fg/32"
           }
         >
           <p
             className={
               depth === 0
                 ? "leading-[1.75] font-semibold text-fg"
-                : "leading-[1.75] text-fg/70"
+                : "leading-[1.75] text-fg/85"
             }
           >
             {node.text}
@@ -63,9 +63,9 @@ export default function ProjectShowcase({ project }: { project: Project }) {
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <span className="font-mono text-sm font-semibold text-(--pa)">{project.index}</span>
           <span className="h-px w-14 bg-(--pa)/50" />
-          <span className="font-mono text-xs text-fg/55">{project.period}</span>
+          <span className="font-mono text-xs text-fg/75">{project.period}</span>
           {project.periodNote && (
-            <span className="rounded-full border border-line px-2.5 py-0.5 text-[11px] text-fg/55">
+            <span className="rounded-full border border-line px-2.5 py-0.5 text-[11px] text-fg/75">
               {project.periodNote}
             </span>
           )}
@@ -74,18 +74,18 @@ export default function ProjectShowcase({ project }: { project: Project }) {
         <h3 className="mt-5 text-3xl leading-tight font-bold tracking-[-0.025em] sm:text-[2.75rem]">
           {project.name}
         </h3>
-        <p className="mt-5 max-w-3xl leading-[1.8] text-fg/75">{project.intro}</p>
+        <p className="mt-5 max-w-3xl leading-[1.8] text-fg/88">{project.intro}</p>
 
         <dl className="mt-7 grid max-w-4xl gap-x-8 gap-y-5 sm:grid-cols-[5rem_1fr]">
-          <dt className="pt-1 text-xs font-medium text-fg/45">역할</dt>
-          <dd className="leading-[1.75] text-fg/80 max-sm:-mt-3">{project.role}</dd>
-          <dt className="pt-1.5 text-xs font-medium text-fg/45">기술 스택</dt>
+          <dt className="pt-1 text-xs font-medium text-fg/68">역할</dt>
+          <dd className="leading-[1.75] text-fg/91 max-sm:-mt-3">{project.role}</dd>
+          <dt className="pt-1.5 text-xs font-medium text-fg/68">기술 스택</dt>
           <dd className="max-sm:-mt-3">
             <ul className="flex flex-wrap gap-1.5">
               {project.techStack.map((tech) => (
                 <li
                   key={tech}
-                  className="rounded-full border border-line bg-white/[0.03] px-3 py-1 text-[13px] text-fg/80"
+                  className="rounded-full border border-line bg-white/[0.055] px-3 py-1 text-[13px] text-fg/91"
                 >
                   {tech}
                 </li>
@@ -106,7 +106,7 @@ export default function ProjectShowcase({ project }: { project: Project }) {
             <p className="shrink-0 text-xl font-extrabold tracking-[-0.02em] text-(--pa) [text-shadow:0_0_30px_color-mix(in_oklab,var(--pa)_45%,transparent)] sm:text-2xl">
               {stat.value}
             </p>
-            <p className="text-right text-[13px] text-fg/60 sm:mt-1.5 sm:text-left sm:text-sm">{stat.label}</p>
+            <p className="text-right text-[13px] text-fg/78 sm:mt-1.5 sm:text-left sm:text-sm">{stat.label}</p>
           </li>
         ))}
       </ul>

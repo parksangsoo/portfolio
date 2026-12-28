@@ -45,7 +45,7 @@ const toCoords = (x: number, y: number): Coords => ({ lat: 36 - y * 4, lng: 126 
 function CoordsBox({ coords }: { coords: Coords | null }) {
   return (
     <RenderBox className="rounded-lg border border-(--pa)/35 bg-(--pa)/8 px-2.5 py-2">
-      <p className="text-[11px] font-semibold text-fg/80">좌표 표시</p>
+      <p className="text-[11px] font-semibold text-fg/91">좌표 표시</p>
       <p className="mt-1 font-mono text-[10.5px] text-(--pa)">
         {coords ? `${coords.lat.toFixed(3)}, ${coords.lng.toFixed(3)}` : "-"}
       </p>
@@ -62,11 +62,11 @@ function CursorCoordinates({ emitter }: { emitter: Emitter }) {
 
 function Block({ name }: { name: string }) {
   return (
-    <RenderBox className="rounded-lg border border-line bg-white/[0.03] px-2.5 py-2">
-      <p className="text-[11px] font-semibold text-fg/75">{name}</p>
+    <RenderBox className="rounded-lg border border-line bg-white/[0.055] px-2.5 py-2">
+      <p className="text-[11px] font-semibold text-fg/88">{name}</p>
       <div className="mt-1.5 space-y-1" aria-hidden="true">
-        <span className="block h-1 w-4/5 rounded bg-fg/12" />
-        <span className="block h-1 w-3/5 rounded bg-fg/8" />
+        <span className="block h-1 w-4/5 rounded bg-fg/17" />
+        <span className="block h-1 w-3/5 rounded bg-fg/12" />
       </div>
     </RenderBox>
   );
@@ -88,18 +88,18 @@ function MapArea({ onMove, cursorRef }: MapProps) {
   return (
     <div
       onPointerMove={onPointerMove}
-      className="relative h-24 cursor-crosshair overflow-hidden rounded-lg border border-line bg-[#0a1122] sm:h-28"
+      className="relative h-24 cursor-crosshair overflow-hidden rounded-lg border border-line bg-board sm:h-28"
     >
       <div
         aria-hidden="true"
         className="absolute inset-0 opacity-70"
         style={{
           backgroundImage:
-            "linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px)",
+            "linear-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.09) 1px, transparent 1px)",
           backgroundSize: "28px 28px",
         }}
       />
-      <span className="pointer-events-none absolute bottom-1.5 left-2 text-[10px] text-fg/45">
+      <span className="pointer-events-none absolute bottom-1.5 left-2 text-[10px] text-fg/68">
         지도 영역 · 마우스를 움직여 보기
       </span>
       <span
@@ -120,7 +120,7 @@ function PageLayout({
   const ref = useRenderFlash<HTMLDivElement>(onRender);
   return (
     <div ref={ref} className="rounded-xl border border-line p-2">
-      <p className="px-1 pb-1.5 text-[10.5px] font-semibold text-fg/45">지도 페이지</p>
+      <p className="px-1 pb-1.5 text-[10.5px] font-semibold text-fg/68">지도 페이지</p>
       <div className="grid grid-cols-3 gap-2">
         <Block name="메뉴" />
         <Block name="선박 목록" />
@@ -232,14 +232,14 @@ export default function MouseDemo() {
       footer={
         <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
           <div className="min-w-0">
-            <p className="text-[11px] text-fg/50">마우스 이동</p>
-            <p className="mt-0.5 text-xl leading-tight font-bold tabular-nums text-fg/70">
+            <p className="text-[11px] text-fg/72">마우스 이동</p>
+            <p className="mt-0.5 text-xl leading-tight font-bold tabular-nums text-fg/85">
               <span ref={movesEl}>0</span>
               <span className="ml-0.5 text-sm font-semibold">회</span>
             </p>
           </div>
           <div className="min-w-0">
-            <p className="text-[11px] text-fg/50">지도 페이지 리렌더링</p>
+            <p className="text-[11px] text-fg/72">지도 페이지 리렌더링</p>
             <p
               className={`mt-0.5 text-xl leading-tight font-bold tabular-nums ${
                 mode === "before" ? "text-accent" : "text-(--pa)"

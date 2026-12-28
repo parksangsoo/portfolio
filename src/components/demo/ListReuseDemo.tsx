@@ -53,16 +53,16 @@ const EventCard = memo(function EventCard({
   return (
     <RenderBox
       onRender={onRender}
-      className="animate-feed-in flex items-center gap-2 rounded-lg border border-line bg-white/[0.03] px-3 py-2 text-xs"
+      className="animate-feed-in flex items-center gap-2 rounded-lg border border-line bg-white/[0.055] px-3 py-2 text-xs"
     >
       <span
         className={`size-1.5 shrink-0 rounded-full ${
           item.kind === "SOS" ? "bg-accent" : "bg-accent-2"
         }`}
       />
-      <span className="font-semibold text-fg/85">{item.kind}</span>
-      <span className="font-mono text-[10.5px] text-fg/40">{String(item.id).padStart(2, "0")}</span>
-      <span className="ml-auto rounded bg-white/6 px-1.5 py-0.5 text-[10.5px] text-fg/65">
+      <span className="font-semibold text-fg/94">{item.kind}</span>
+      <span className="font-mono text-[10.5px] text-fg/65">{String(item.id).padStart(2, "0")}</span>
+      <span className="ml-auto rounded bg-white/10 px-1.5 py-0.5 text-[10.5px] text-fg/81">
         {item.status}
       </span>
     </RenderBox>
@@ -126,7 +126,7 @@ export default function ListReuseDemo() {
       footer={
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
           <div className="min-w-0">
-            <p className="text-[11px] text-fg/50">다시 그려진 기존 카드</p>
+            <p className="text-[11px] text-fg/72">다시 그려진 기존 카드</p>
             <p
               className={`mt-0.5 text-xl leading-tight font-bold tabular-nums ${
                 mode === "before" ? "text-accent" : "text-(--pa)"
@@ -162,7 +162,7 @@ export default function ListReuseDemo() {
         ))}
       </ul>
       <div className="mt-3 space-y-2">
-        <p className="text-[11px] text-fg/55" aria-live="polite">
+        <p className="text-[11px] text-fg/75" aria-live="polite">
           {note}
         </p>
         <DemoStatus warn={mode === "before"}>

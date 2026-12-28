@@ -24,7 +24,7 @@ export default function CopyButton({ value, label }: { value: string; label: str
       type="button"
       onClick={copy}
       aria-label={label}
-      className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs text-fg/70 transition hover:border-fg/30 hover:text-fg"
+      className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs text-fg/85 transition hover:border-fg/40 hover:text-fg"
     >
       {copied ? <Check className="size-3.5 text-fresh" /> : <Copy className="size-3.5" />}
       <span aria-live="polite">{copied ? "복사됨" : "복사"}</span>

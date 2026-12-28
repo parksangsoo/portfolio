@@ -115,10 +115,10 @@ export default function PipelineDemo() {
               : state === "fail" || state === "flag"
                 ? "border-accent/60 bg-accent/12 text-accent"
                 : state === "running"
-                  ? "border-fg/40 bg-white/[0.07] text-fg"
+                  ? "border-fg/50 bg-white/[0.11] text-fg"
                   : state === "skip"
-                    ? "border-line bg-transparent text-fg/25"
-                    : "border-line bg-white/[0.03] text-fg/50";
+                    ? "border-line bg-transparent text-fg/55"
+                    : "border-line bg-white/[0.055] text-fg/72";
           return (
             <li
               key={stage}
@@ -128,7 +128,7 @@ export default function PipelineDemo() {
                 {state === "pass" && <Check className="size-4" />}
                 {(state === "fail" || state === "flag") && <Close className="size-4" />}
                 {state === "running" && (
-                  <span className="size-3.5 animate-spin rounded-full border-2 border-fg/25 border-t-fg" />
+                  <span className="size-3.5 animate-spin rounded-full border-2 border-fg/34 border-t-fg" />
                 )}
                 {(state === "idle" || state === "skip") && (
                   <span className="font-mono text-[10px] opacity-70">{index + 1}</span>
@@ -139,7 +139,7 @@ export default function PipelineDemo() {
           );
         })}
       </ol>
-      <p className="mt-2 text-[10.5px] text-fg/40">
+      <p className="mt-2 text-[10.5px] text-fg/65">
         1~3은 커밋 전에 자동으로 실행되는 검사, 5는 체크리스트로 사람이 확인하는 단계
       </p>
 

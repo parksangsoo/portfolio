@@ -59,7 +59,7 @@ function TileView({ index, store, onRender }: TileProps) {
       className={`flex aspect-square items-center justify-center rounded-[5px] border text-[10px] font-bold tabular-nums transition-colors ${
         quantity > 0
           ? "border-(--pa)/60 bg-(--pa)/18 text-(--pa)"
-          : "border-line bg-white/[0.04] text-transparent hover:border-fg/30"
+          : "border-line bg-white/[0.07] text-transparent hover:border-fg/40"
       }`}
     >
       {quantity}
@@ -117,19 +117,19 @@ export default function QtyDemo() {
       footer={
         <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
           <div className="min-w-0">
-            <p className="text-[11px] text-fg/50">방금 한 번에 다시 그려진 상품</p>
+            <p className="text-[11px] text-fg/72">방금 한 번에 다시 그려진 상품</p>
             <p
               className={`mt-0.5 text-xl leading-tight font-bold tabular-nums ${
                 mode === "before" ? "text-accent" : "text-(--pa)"
               }`}
             >
               <span ref={countEl}>0</span>
-              <span className="ml-1 text-sm font-semibold text-fg/45">/ {COUNT}</span>
+              <span className="ml-1 text-sm font-semibold text-fg/68">/ {COUNT}</span>
             </p>
           </div>
           <div className="min-w-0">
-            <p className="text-[11px] text-fg/50">주문 합계</p>
-            <p className="mt-0.5 text-xl leading-tight font-bold tabular-nums text-fg/75">
+            <p className="text-[11px] text-fg/72">주문 합계</p>
+            <p className="mt-0.5 text-xl leading-tight font-bold tabular-nums text-fg/88">
               <Total store={store} />
               <span className="ml-0.5 text-sm font-semibold">원</span>
             </p>

@@ -49,11 +49,11 @@ export default function SessionDemo() {
       toolbar={<ModeSwitch mode={mode} onChange={changeMode} />}
       footer={
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="flex items-center gap-2 text-[11px] text-fg/50">
+          <p className="flex items-center gap-2 text-[11px] text-fg/72">
             세션 키
             <span
               key={state.account}
-              className="animate-feed-in rounded-md border border-line bg-white/[0.04] px-2 py-1 font-semibold text-fg/75"
+              className="animate-feed-in rounded-md border border-line bg-white/[0.07] px-2 py-1 font-semibold text-fg/88"
             >
               사용자 {state.account === "가" ? 1 : 2} · {state.account} 기관
             </span>
@@ -70,21 +70,21 @@ export default function SessionDemo() {
       </DemoHint>
 
       <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-        <div className="rounded-xl border border-line bg-white/[0.03] p-3">
-          <p className="text-[11px] font-semibold text-fg/70">캐시</p>
+        <div className="rounded-xl border border-line bg-white/[0.055] p-3">
+          <p className="text-[11px] font-semibold text-fg/85">캐시</p>
           <dl className="mt-2 space-y-1.5 text-xs">
-            <div className="flex items-center justify-between gap-3 rounded-lg bg-white/[0.04] px-2.5 py-2">
-              <dt className="text-fg/55">사용자 정보</dt>
+            <div className="flex items-center justify-between gap-3 rounded-lg bg-white/[0.07] px-2.5 py-2">
+              <dt className="text-fg/75">사용자 정보</dt>
               <dd key={state.userCache} className="animate-feed-in font-semibold text-(--pa)">
                 {state.userCache} 기관
               </dd>
             </div>
             <div
               className={`flex items-center justify-between gap-3 rounded-lg px-2.5 py-2 transition-colors ${
-                stale ? "bg-accent/12" : "bg-white/[0.04]"
+                stale ? "bg-accent/12" : "bg-white/[0.07]"
               }`}
             >
-              <dt className="text-fg/55">노선·정류장</dt>
+              <dt className="text-fg/75">노선·정류장</dt>
               <dd
                 key={state.routeCache}
                 className={`animate-feed-in font-semibold ${stale ? "text-accent" : "text-(--pa)"}`}
@@ -97,10 +97,10 @@ export default function SessionDemo() {
 
         <div
           className={`rounded-xl border p-3 transition-colors duration-300 ${
-            stale ? "border-accent/55 bg-accent/6" : "border-line bg-white/[0.03]"
+            stale ? "border-accent/55 bg-accent/6" : "border-line bg-white/[0.055]"
           }`}
         >
-          <p className="flex items-center justify-between gap-2 text-[11px] font-semibold text-fg/70">
+          <p className="flex items-center justify-between gap-2 text-[11px] font-semibold text-fg/85">
             지도에 보이는 노선
             <span className={stale ? "text-accent" : "text-(--pa)"}>
               {stale ? "이전 기관의 노선" : `${state.account} 기관의 노선`}
@@ -120,7 +120,7 @@ export default function SessionDemo() {
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-[10.5px] text-fg/45">로그인한 계정: {state.account} 기관</p>
+          <p className="mt-2 text-[10.5px] text-fg/68">로그인한 계정: {state.account} 기관</p>
         </div>
       </div>
 

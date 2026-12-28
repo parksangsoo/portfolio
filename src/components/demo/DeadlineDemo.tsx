@@ -58,7 +58,7 @@ export default function DeadlineDemo() {
       toolbar={<ModeSwitch mode={mode} onChange={changeMode} />}
       footer={
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-[11px] text-fg/50">
+          <p className="text-[11px] text-fg/72">
             화면에 보이는 판정{" "}
             <span className={`font-semibold ${mode === "before" && passed ? "text-accent" : "text-(--pa)"}`}>
               {mode === "before" ? "발주 가능 · 들어올 때 받은 값" : "확정할 때 다시 확인"}
@@ -75,9 +75,9 @@ export default function DeadlineDemo() {
         누르면 결과가 달라짐
       </DemoHint>
 
-      <div className="mt-3 rounded-xl border border-line bg-white/[0.03] px-3.5 pt-3 pb-3.5">
+      <div className="mt-3 rounded-xl border border-line bg-white/[0.055] px-3.5 pt-3 pb-3.5">
         <div className="flex items-baseline justify-between gap-3">
-          <p className="text-[11px] font-semibold text-fg/70">서버의 현재 시각</p>
+          <p className="text-[11px] font-semibold text-fg/85">서버의 현재 시각</p>
           <p className={`text-xl font-bold tabular-nums ${passed ? "text-accent" : "text-(--pa)"}`}>
             {clock(now)}
             <span className="ml-2 text-xs font-semibold">{passed ? "마감 지남" : "마감 전"}</span>
@@ -93,7 +93,7 @@ export default function DeadlineDemo() {
           aria-valuetext={clock(now)}
           className="mt-3 w-full accent-(--pa)"
         />
-        <div className="relative mt-1 h-4 text-[10px] text-fg/45" aria-hidden="true">
+        <div className="relative mt-1 h-4 text-[10px] text-fg/68" aria-hidden="true">
           <span className="absolute left-0">{clock(ENTERED)} 화면 진입</span>
           <span className="absolute left-1/2 -translate-x-1/2 font-semibold text-accent-2">
             {clock(DEADLINE)} 마감
@@ -119,7 +119,7 @@ export default function DeadlineDemo() {
           {outcome === "blocked" && "마감시간이 지나서 발주할 수 없습니다."}
         </div>
       ) : (
-        <p className="mt-3 rounded-xl border border-dashed border-line px-3.5 py-3 text-sm text-fg/40">
+        <p className="mt-3 rounded-xl border border-dashed border-line px-3.5 py-3 text-sm text-fg/65">
           발주 확정을 누르면 결과가 여기에 표시됨
         </p>
       )}

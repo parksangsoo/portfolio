@@ -114,15 +114,15 @@ function ListBox({
   tone: "ok" | "warn" | "down";
 }) {
   const border =
-    tone === "ok" ? "border-line" : tone === "warn" ? "border-accent/45" : "border-fg/15";
+    tone === "ok" ? "border-line" : tone === "warn" ? "border-accent/45" : "border-fg/22";
   return (
     <div
-      className={`min-w-0 rounded-xl border bg-white/[0.03] p-2.5 transition-colors duration-300 sm:p-3 ${border}`}
+      className={`min-w-0 rounded-xl border bg-white/[0.055] p-2.5 transition-colors duration-300 sm:p-3 ${border}`}
     >
-      <p className="text-xs font-semibold text-fg/85">{title}</p>
+      <p className="text-xs font-semibold text-fg/94">{title}</p>
       <p
         className={`mt-0.5 text-[10.5px] leading-snug ${
-          tone === "ok" ? "text-(--pa)" : tone === "warn" ? "text-accent" : "text-fg/45"
+          tone === "ok" ? "text-(--pa)" : tone === "warn" ? "text-accent" : "text-fg/68"
         }`}
       >
         {badge}
@@ -131,7 +131,7 @@ function ListBox({
         {items.map((item) => (
           <li
             key={item.id}
-            className="animate-feed-in flex items-center gap-1.5 rounded-md bg-white/[0.05] px-2 py-1 text-[11px] text-fg/80"
+            className="animate-feed-in flex items-center gap-1.5 rounded-md bg-white/[0.085] px-2 py-1 text-[11px] text-fg/91"
           >
             <span
               className={`size-1.5 shrink-0 rounded-full ${
@@ -139,7 +139,7 @@ function ListBox({
               }`}
             />
             <span className="font-semibold">{item.kind}</span>
-            <span className="ml-auto font-mono text-[10px] text-fg/45">
+            <span className="ml-auto font-mono text-[10px] text-fg/68">
               {String(item.id).padStart(2, "0")}
             </span>
           </li>
@@ -235,8 +235,8 @@ export default function SseDemo() {
       </div>
 
       <div className="mt-4">
-        <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-[11px] text-fg/50">
-          <span className="font-semibold text-fg/70">재연결 대기 간격</span>
+        <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-[11px] text-fg/72">
+          <span className="font-semibold text-fg/85">재연결 대기 간격</span>
           <span>데모는 실제보다 {SPEED}배 빠르게 진행됨</span>
         </p>
         <ol className="mt-2 grid grid-cols-6 gap-1.5">
@@ -246,7 +246,7 @@ export default function SseDemo() {
               <li
                 key={seconds}
                 className={`relative overflow-hidden rounded-md border py-1.5 text-center text-[11px] font-semibold tabular-nums transition-colors ${
-                  waiting ? "border-accent/60 text-accent" : "border-line text-fg/45"
+                  waiting ? "border-accent/60 text-accent" : "border-line text-fg/68"
                 }`}
               >
                 {waiting && (

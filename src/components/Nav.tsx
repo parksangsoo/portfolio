@@ -38,7 +38,7 @@ export default function Nav() {
       <div className="mx-auto mt-3 max-w-6xl px-3 sm:px-8">
         <nav
           aria-label="주요 메뉴"
-          className="flex items-center justify-between gap-2 rounded-full border border-line bg-ink/70 py-2 pl-4 pr-1.5 shadow-[0_10px_40px_-12px_rgb(0_0_0/0.7)] backdrop-blur-xl sm:gap-3 sm:pl-5 sm:pr-2"
+          className="flex items-center justify-between gap-2 rounded-full border border-line bg-ink/70 py-2 pl-4 pr-1.5 shadow-[0_10px_40px_-12px_rgb(0_0_0/0.45)] backdrop-blur-xl sm:gap-3 sm:pl-5 sm:pr-2"
         >
           <a
             href="#top"
@@ -60,8 +60,8 @@ export default function Nav() {
                     aria-current={current ? "true" : undefined}
                     className={`block rounded-full px-2.5 py-1.5 transition-colors sm:px-3.5 ${
                       current
-                        ? "bg-white/10 text-fg"
-                        : "text-fg/60 hover:text-fg"
+                        ? "bg-white/15 text-fg"
+                        : "text-fg/78 hover:text-fg"
                     }`}
                   >
                     <span className="sm:hidden">{link.short}</span>

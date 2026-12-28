@@ -137,20 +137,20 @@ export default function TimerDemo() {
             <span
               key={name}
               className={`rounded-md px-3 py-1.5 font-semibold transition-colors ${
-                active ? "bg-(--pa)/18 text-(--pa)" : "bg-white/[0.04] text-fg/40"
+                active ? "bg-(--pa)/18 text-(--pa)" : "bg-white/[0.07] text-fg/65"
               }`}
             >
               {name}
             </span>
           );
         })}
-        <span className="ml-auto self-center text-[11px] text-fg/45">
+        <span className="ml-auto self-center text-[11px] text-fg/68">
           지금 보는 화면: {state.onMap ? "지도" : "다른 메뉴"}
         </span>
       </div>
 
-      <div className="mt-3 rounded-xl border border-line bg-white/[0.03] p-3">
-        <p className="text-[11px] font-semibold text-fg/70">살아 있는 갱신 타이머</p>
+      <div className="mt-3 rounded-xl border border-line bg-white/[0.055] p-3">
+        <p className="text-[11px] font-semibold text-fg/85">살아 있는 갱신 타이머</p>
         <ul className="mt-2 flex min-h-[4.25rem] flex-wrap content-start gap-1.5">
           {state.timers.map((timer) => {
             const leaked = timer !== current;
@@ -171,13 +171,13 @@ export default function TimerDemo() {
             );
           })}
           {state.timers.length === 0 && (
-            <li className="text-[11px] text-fg/40">없음 · 지도가 보이지 않는 동안은 갱신하지 않음</li>
+            <li className="text-[11px] text-fg/65">없음 · 지도가 보이지 않는 동안은 갱신하지 않음</li>
           )}
         </ul>
 
         <div className="mt-3 flex items-center gap-3">
-          <span className="shrink-0 text-[11px] text-fg/50">다음 주기까지</span>
-          <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/8" aria-hidden="true">
+          <span className="shrink-0 text-[11px] text-fg/72">다음 주기까지</span>
+          <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/13" aria-hidden="true">
             <span
               key={state.cycle}
               className="demo-fill block h-full rounded-full bg-(--pa)"
@@ -185,7 +185,7 @@ export default function TimerDemo() {
             />
           </span>
         </div>
-        <p className="mt-2 text-[11px] text-fg/55" aria-live="polite">
+        <p className="mt-2 text-[11px] text-fg/75" aria-live="polite">
           {state.cycle === 0
             ? "첫 주기를 기다리는 중"
             : `방금 주기에 선박 목록 API를 ${state.calls}회 호출함`}

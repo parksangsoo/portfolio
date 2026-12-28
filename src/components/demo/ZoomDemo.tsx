@@ -110,7 +110,7 @@ export default function ZoomDemo() {
           때만 달라지는데, 개선 전에는 프레임마다 다시 계산함
         </DemoHint>
 
-        <div className="relative mt-3 overflow-hidden rounded-xl border border-line bg-[#0a1122]">
+        <div className="relative mt-3 overflow-hidden rounded-xl border border-line bg-board">
           <svg viewBox="0 0 320 132" className="block w-full" aria-hidden="true">
             <polyline
               points={clusters.map((cluster) => `${cluster.x},${cluster.y}`).join(" ")}
@@ -148,16 +148,16 @@ export default function ZoomDemo() {
               );
             })}
           </svg>
-          <p className="absolute top-2 left-2.5 rounded bg-ink/80 px-1.5 py-0.5 text-[10.5px] text-fg/70">
+          <p className="absolute top-2 left-2.5 rounded bg-ink/80 px-1.5 py-0.5 text-[10.5px] text-fg/85">
             줌 <span className="font-mono font-semibold text-fg">{zoom.toFixed(2)}</span>
-            <span className="mx-1.5 text-fg/30">|</span>
+            <span className="mx-1.5 text-fg/58">|</span>
             묶음 {clusters.length}개
           </p>
         </div>
 
         <div className="mt-4 space-y-3">
           <div>
-            <p className="flex items-baseline justify-between gap-3 text-[11px] text-fg/55">
+            <p className="flex items-baseline justify-between gap-3 text-[11px] text-fg/75">
               <span>
                 <span className="font-semibold text-accent">개선 전</span> 프레임마다 계산
               </span>
@@ -170,14 +170,14 @@ export default function ZoomDemo() {
               {Array.from({ length: FRAMES }, (_, index) => (
                 <span
                   key={index}
-                  className={`flex-1 rounded-[1px] ${index < frame ? "bg-accent" : "bg-white/8"}`}
+                  className={`flex-1 rounded-[1px] ${index < frame ? "bg-accent" : "bg-white/13"}`}
                 />
               ))}
             </div>
           </div>
 
           <div>
-            <p className="flex items-baseline justify-between gap-3 text-[11px] text-fg/55">
+            <p className="flex items-baseline justify-between gap-3 text-[11px] text-fg/75">
               <span>
                 <span className="font-semibold text-(--pa)">개선 후</span> 구간이 바뀔 때만 계산
               </span>
@@ -186,12 +186,12 @@ export default function ZoomDemo() {
                 <span className="ml-0.5 text-xs font-semibold">회</span>
               </span>
             </p>
-            <div className="relative mt-1.5 h-3.5 rounded-[2px] bg-white/8" aria-hidden="true">
+            <div className="relative mt-1.5 h-3.5 rounded-[2px] bg-white/13" aria-hidden="true">
               {BOUNDS.map((bound) => (
                 <span
                   key={bound}
                   className={`absolute top-0 h-full w-1 -translate-x-full rounded-[1px] transition-colors ${
-                    zoom >= bound ? "bg-(--pa) shadow-[0_0_8px_var(--pa)]" : "bg-fg/25"
+                    zoom >= bound ? "bg-(--pa) shadow-[0_0_8px_var(--pa)]" : "bg-fg/32"
                   }`}
                   style={{ left: `${percent(bound)}%` }}
                 />
@@ -201,7 +201,7 @@ export default function ZoomDemo() {
                 style={{ left: `${percent(zoom)}%` }}
               />
             </div>
-            <div className="relative mt-1 h-4 text-[10px] text-fg/40" aria-hidden="true">
+            <div className="relative mt-1 h-4 text-[10px] text-fg/65" aria-hidden="true">
               <span className="absolute left-0">줌 2</span>
               {BOUNDS.map((bound) => (
                 <span

@@ -6,7 +6,7 @@ import { DemoButton, DemoFrame, DemoHint, DemoStatus, ModeSwitch, type Mode } fr
 const NODE_W = 52;
 const NODE_H = 28;
 /** 그림판 바탕색 */
-const BOARD = "#0a1122";
+const BOARD = "var(--board)";
 
 type Domain = "노선" | "차량" | "이벤트" | "자산" | "정류장";
 const DOMAINS: Domain[] = ["노선", "차량", "이벤트", "자산", "정류장"];
@@ -84,7 +84,7 @@ function DomainBox({
   badgeAbove?: boolean;
 }) {
   const stroke =
-    tone === "source" ? "var(--accent)" : tone === "target" ? "var(--pa)" : "rgb(255 255 255 / 0.22)";
+    tone === "source" ? "var(--accent)" : tone === "target" ? "var(--pa)" : "rgb(255 255 255 / 0.3)";
   const badgeX = spot.x + NODE_W / 2;
   const badgeY = badgeAbove ? spot.y - 6 : spot.y + NODE_H + 13;
   const badgeW = (badge?.length ?? 0) * 10.2 + 8;
@@ -96,7 +96,7 @@ function DomainBox({
         width={NODE_W}
         height={NODE_H}
         rx="7"
-        fill={tone === "idle" ? "rgb(255 255 255 / 0.05)" : "rgb(255 255 255 / 0.1)"}
+        fill={tone === "idle" ? "rgb(255 255 255 / 0.08)" : "rgb(255 255 255 / 0.14)"}
         stroke={stroke}
         strokeWidth={tone === "idle" ? 1 : 1.6}
       />
@@ -204,11 +204,11 @@ export default function DomainDemo() {
         맡는지를 개선 전후로 비교해 볼 수 있음
       </DemoHint>
 
-      <div className="mt-3 overflow-hidden rounded-xl border border-line bg-[#0a1122]">
+      <div className="mt-3 overflow-hidden rounded-xl border border-line bg-board">
         <svg viewBox="0 0 320 196" className="block w-full" role="img" aria-label="도메인 참조 관계도">
           <defs>
             {[
-              ["muted", "rgb(255 255 255 / 0.4)"],
+              ["muted", "rgb(255 255 255 / 0.55)"],
               ["warn", "var(--accent)"],
               ["main", "var(--pa)"],
             ].map(([name, color]) => (
@@ -236,7 +236,7 @@ export default function DomainDemo() {
                   <line
                     key={`${edge.from}-${edge.to}`}
                     {...link(TANGLED[edge.from], TANGLED[edge.to])}
-                    stroke={color === "warn" ? "var(--accent)" : "rgb(255 255 255 / 0.3)"}
+                    stroke={color === "warn" ? "var(--accent)" : "rgb(255 255 255 / 0.42)"}
                     strokeOpacity={active ? 1 : edge.both ? 0.6 : 1}
                     strokeWidth={active ? 2 : 1.1}
                     markerEnd={`url(#${id}-${color})`}
@@ -247,11 +247,11 @@ export default function DomainDemo() {
             </g>
           ) : (
             <g key="after" className="animate-panel-in">
-              <rect x="16" y="12" width="288" height="30" rx="8" fill="rgb(255 255 255 / 0.05)" stroke={selecting ? "var(--pa)" : "rgb(255 255 255 / 0.22)"} strokeWidth={selecting ? 1.6 : 1} />
+              <rect x="16" y="12" width="288" height="30" rx="8" fill="rgb(255 255 255 / 0.08)" stroke={selecting ? "var(--pa)" : "rgb(255 255 255 / 0.3)"} strokeWidth={selecting ? 1.6 : 1} />
               <text x="160" y="31.2" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="var(--fg)">
                 조합 층 · 도메인 사이를 연결
               </text>
-              <rect x="16" y="154" width="288" height="30" rx="8" fill="rgb(255 255 255 / 0.05)" stroke="rgb(255 255 255 / 0.22)" />
+              <rect x="16" y="154" width="288" height="30" rx="8" fill="rgb(255 255 255 / 0.08)" stroke="rgb(255 255 255 / 0.3)" />
               <text x="160" y="173.2" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="var(--fg)">
                 공통 · 어떤 도메인도 참조하지 않음
               </text>
@@ -266,7 +266,7 @@ export default function DomainDemo() {
                       y1="44"
                       x2={x}
                       y2="81"
-                      stroke={active ? "var(--pa)" : "rgb(255 255 255 / 0.3)"}
+                      stroke={active ? "var(--pa)" : "rgb(255 255 255 / 0.42)"}
                       strokeWidth={active ? 2 : 1.1}
                       markerEnd={`url(#${id}-${active ? "main" : "muted"})`}
                     />
@@ -275,7 +275,7 @@ export default function DomainDemo() {
                       y1="115"
                       x2={x}
                       y2="151"
-                      stroke="rgb(255 255 255 / 0.3)"
+                      stroke="rgb(255 255 255 / 0.42)"
                       strokeWidth="1.1"
                       markerEnd={`url(#${id}-muted)`}
                     />
@@ -315,7 +315,7 @@ export default function DomainDemo() {
           ))}
         </svg>
       </div>
-      <p className="mt-2 text-[10.5px] leading-relaxed text-fg/40">
+      <p className="mt-2 text-[10.5px] leading-relaxed text-fg/65">
         12개 도메인 가운데 5개만 골라 단순하게 그린 개념도이며, 선은 실제 참조 위치를 그대로 옮긴
         것이 아님
       </p>

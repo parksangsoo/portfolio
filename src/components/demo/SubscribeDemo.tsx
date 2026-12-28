@@ -85,13 +85,13 @@ function CellView({
   return (
     <RenderBox
       onRender={onRender}
-      className="min-w-0 rounded-lg border border-line bg-white/[0.03] px-2.5 py-2"
+      className="min-w-0 rounded-lg border border-line bg-white/[0.055] px-2.5 py-2"
     >
-      <p className="truncate text-xs font-semibold text-fg/85">{def.label}</p>
-      <p className="mt-1 truncate text-[10.5px] text-fg/45">{scope}</p>
+      <p className="truncate text-xs font-semibold text-fg/94">{def.label}</p>
+      <p className="mt-1 truncate text-[10.5px] text-fg/68">{scope}</p>
       <p
         className={`mt-1.5 truncate text-[11px] font-medium ${
-          values.length ? "text-(--pa)" : "text-fg/40"
+          values.length ? "text-(--pa)" : "text-fg/65"
         }`}
       >
         {values.length ? values.join(" · ") : "값을 읽지 않음"}
@@ -150,14 +150,14 @@ function SubscribeDemo({ config }: { config: Config }) {
       footer={
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
           <div className="min-w-0">
-            <p className="text-[11px] text-fg/50">방금 변경으로 다시 그려진 화면 요소</p>
+            <p className="text-[11px] text-fg/72">방금 변경으로 다시 그려진 화면 요소</p>
             <p
               className={`mt-0.5 text-xl leading-tight font-bold tabular-nums ${
                 mode === "before" ? "text-accent" : "text-(--pa)"
               }`}
             >
               <span ref={countEl}>0</span>
-              <span className="ml-1 text-sm font-semibold text-fg/45">/ {config.cells.length}</span>
+              <span className="ml-1 text-sm font-semibold text-fg/68">/ {config.cells.length}</span>
             </p>
           </div>
           <div className="flex flex-wrap gap-2">

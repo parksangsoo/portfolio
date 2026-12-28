@@ -51,13 +51,13 @@ export default function ScreenGallery({ screens, projectName, kind }: Props) {
       <figure className="overflow-hidden rounded-2xl border border-line bg-ink-2 shadow-[0_50px_120px_-50px_color-mix(in_oklab,var(--pa)_55%,transparent)]">
         <div className="flex items-center gap-3 border-b border-line px-4 py-2.5">
           <span className="flex gap-1.5" aria-hidden="true">
-            <span className="size-2.5 rounded-full bg-white/15" />
-            <span className="size-2.5 rounded-full bg-white/15" />
-            <span className="size-2.5 rounded-full bg-white/15" />
+            <span className="size-2.5 rounded-full bg-white/21" />
+            <span className="size-2.5 rounded-full bg-white/21" />
+            <span className="size-2.5 rounded-full bg-white/21" />
           </span>
-          <figcaption className="min-w-0 flex-1 truncate rounded-md bg-white/[0.04] px-3 py-1 text-xs text-fg/60">
-            <span className="font-medium text-fg/85">{current.name}</span>
-            <span className="mx-2 text-fg/25">|</span>
+          <figcaption className="min-w-0 flex-1 truncate rounded-md bg-white/[0.07] px-3 py-1 text-xs text-fg/78">
+            <span className="font-medium text-fg/94">{current.name}</span>
+            <span className="mx-2 text-fg/55">|</span>
             {current.caption}
           </figcaption>
           <span className="shrink-0 rounded-full border border-(--pa)/40 bg-(--pa)/10 px-2.5 py-0.5 text-[11px] font-medium text-(--pa)">
@@ -84,7 +84,7 @@ export default function ScreenGallery({ screens, projectName, kind }: Props) {
               }`}
             />
           ))}
-          <span className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-full bg-ink/80 px-3 py-1.5 text-xs text-fg/85 opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100">
+          <span className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-full bg-ink/80 px-3 py-1.5 text-xs text-fg/94 opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100">
             <Expand className="size-3.5" />
             크게 보기
           </span>
@@ -103,7 +103,7 @@ export default function ScreenGallery({ screens, projectName, kind }: Props) {
                 className={`flex h-full w-full flex-col gap-2 rounded-xl border p-2 text-left transition lg:flex-row lg:items-center lg:gap-3 lg:p-2.5 ${
                   selected
                     ? "border-(--pa)/60 bg-(--pa)/10"
-                    : "border-line bg-white/[0.02] hover:border-fg/25"
+                    : "border-line bg-white/[0.04] hover:border-fg/34"
                 }`}
               >
                 <span className="relative block aspect-[16/9] w-full shrink-0 overflow-hidden rounded-md lg:w-24">
@@ -123,7 +123,7 @@ export default function ScreenGallery({ screens, projectName, kind }: Props) {
                   <span className="block truncate text-xs font-semibold sm:text-[13px]">
                     {screen.name}
                   </span>
-                  <span className="mt-0.5 hidden text-[11px] leading-snug text-fg/50 lg:line-clamp-2">
+                  <span className="mt-0.5 hidden text-[11px] leading-snug text-fg/72 lg:line-clamp-2">
                     {screen.caption}
                   </span>
                 </span>
@@ -132,7 +132,7 @@ export default function ScreenGallery({ screens, projectName, kind }: Props) {
           );
         })}
       </ul>
-      <p className="px-1 text-[11px] leading-relaxed text-fg/45">{note}</p>
+      <p className="px-1 text-[11px] leading-relaxed text-fg/68">{note}</p>
 
       <dialog
         ref={dialogRef}
@@ -150,25 +150,25 @@ export default function ScreenGallery({ screens, projectName, kind }: Props) {
           <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-2.5">
             <p className="min-w-0 truncate text-sm">
               <span className="font-semibold">{current.name}</span>
-              <span className="ml-2.5 text-fg/55 max-sm:hidden">{current.caption}</span>
+              <span className="ml-2.5 text-fg/75 max-sm:hidden">{current.caption}</span>
             </p>
             <div className="flex shrink-0 items-center gap-1">
               <button
                 type="button"
                 onClick={() => move(-1)}
                 aria-label="이전 화면"
-                className="rounded-lg p-1.5 text-fg/70 transition hover:bg-white/10 hover:text-fg"
+                className="rounded-lg p-1.5 text-fg/85 transition hover:bg-white/15 hover:text-fg"
               >
                 <ChevronLeft className="size-4" />
               </button>
-              <span className="px-1 font-mono text-xs text-fg/50">
+              <span className="px-1 font-mono text-xs text-fg/72">
                 {active + 1} / {screens.length}
               </span>
               <button
                 type="button"
                 onClick={() => move(1)}
                 aria-label="다음 화면"
-                className="rounded-lg p-1.5 text-fg/70 transition hover:bg-white/10 hover:text-fg"
+                className="rounded-lg p-1.5 text-fg/85 transition hover:bg-white/15 hover:text-fg"
               >
                 <ChevronRight className="size-4" />
               </button>
@@ -176,7 +176,7 @@ export default function ScreenGallery({ screens, projectName, kind }: Props) {
                 type="button"
                 onClick={() => dialogRef.current?.close()}
                 aria-label="닫기"
-                className="ml-1 rounded-lg p-1.5 text-fg/70 transition hover:bg-white/10 hover:text-fg"
+                className="ml-1 rounded-lg p-1.5 text-fg/85 transition hover:bg-white/15 hover:text-fg"
               >
                 <Close className="size-4" />
               </button>
@@ -194,7 +194,7 @@ export default function ScreenGallery({ screens, projectName, kind }: Props) {
               className="h-[60svh] w-auto max-w-none sm:h-auto sm:w-full"
             />
           </div>
-          <p className="border-t border-line px-4 py-2 text-[11px] text-fg/50 sm:hidden">
+          <p className="border-t border-line px-4 py-2 text-[11px] text-fg/72 sm:hidden">
             옆으로 밀면 화면의 나머지 부분이 보임
           </p>
         </div>

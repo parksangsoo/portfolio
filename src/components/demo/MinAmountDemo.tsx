@@ -49,10 +49,10 @@ function AmountStepper({
   onChange: (value: number) => void;
 }) {
   const button =
-    "flex size-7 items-center justify-center rounded-md border border-line bg-white/[0.05] text-sm font-bold text-fg/80 transition hover:border-fg/30 disabled:opacity-35";
+    "flex size-7 items-center justify-center rounded-md border border-line bg-white/[0.085] text-sm font-bold text-fg/91 transition hover:border-fg/40 disabled:opacity-35";
   return (
     <div className="flex items-center justify-between gap-3">
-      <span className="text-xs text-fg/65">{label}</span>
+      <span className="text-xs text-fg/81">{label}</span>
       <span className="flex items-center gap-2" role="group" aria-label={label}>
         <button
           type="button"
@@ -106,7 +106,7 @@ export default function MinAmountDemo() {
       </DemoHint>
 
       <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-        <div className="space-y-3 rounded-xl border border-line bg-white/[0.03] p-3">
+        <div className="space-y-3 rounded-xl border border-line bg-white/[0.055] p-3">
           <AmountStepper
             label="장바구니 금액"
             value={input.cart}
@@ -119,7 +119,7 @@ export default function MinAmountDemo() {
             max={40000}
             onChange={(ordered) => setInput({ ...input, ordered })}
           />
-          <label className="flex cursor-pointer items-center justify-between gap-3 text-xs text-fg/65">
+          <label className="flex cursor-pointer items-center justify-between gap-3 text-xs text-fg/81">
             하루 전 마감 상품 포함
             <input
               type="checkbox"
@@ -135,7 +135,7 @@ export default function MinAmountDemo() {
             verdict.ok ? "border-(--pa)/45 bg-(--pa)/8" : "border-accent/55 bg-accent/8"
           }`}
         >
-          <p className="text-[11px] font-semibold text-fg/60">발주 저장</p>
+          <p className="text-[11px] font-semibold text-fg/78">발주 저장</p>
           <p
             key={verdict.ok ? "ok" : verdict.shortage}
             className={`animate-feed-in mt-1 text-lg leading-snug font-bold ${
@@ -144,7 +144,7 @@ export default function MinAmountDemo() {
           >
             {verdict.ok ? "저장할 수 있음" : `${won(verdict.shortage)} 부족`}
           </p>
-          <p className="mt-1.5 text-xs leading-relaxed text-fg/60">
+          <p className="mt-1.5 text-xs leading-relaxed text-fg/78">
             {verdict.ok
               ? verdict.reason
               : `이미 발주한 금액과 장바구니 금액의 합이 ${won(input.cart + input.ordered)}이라 저장되지 않음`}

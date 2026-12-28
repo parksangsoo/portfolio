@@ -33,12 +33,12 @@ function BarRow({
 }) {
   return (
     <div className="flex items-center gap-3">
-      <span className="w-4 shrink-0 text-[11px] text-fg/45">{tag}</span>
-      <div className="h-2 flex-1 rounded-full bg-white/5">
+      <span className="w-4 shrink-0 text-[11px] text-fg/68">{tag}</span>
+      <div className="h-2 flex-1 rounded-full bg-white/9">
         {ratio > 0 && (
           <div
             className={`bar-fill h-full rounded-full ${
-              muted ? "bg-fg/25" : "bg-(--pa) shadow-[0_0_12px_var(--pa)]"
+              muted ? "bg-fg/32" : "bg-(--pa) shadow-[0_0_12px_var(--pa)]"
             }`}
             style={
               {
@@ -51,7 +51,7 @@ function BarRow({
       </div>
       <span
         className={`w-[5.25rem] shrink-0 text-right text-sm font-semibold tabular-nums ${
-          muted ? "text-fg/55" : "text-(--pa)"
+          muted ? "text-fg/75" : "text-(--pa)"
         }`}
       >
         {text}
@@ -68,7 +68,7 @@ function CompareBars({ compares }: { compares: Compare[] }) {
         return (
           <div key={compare.label} className="rounded-xl border border-line bg-ink/45 p-4">
             <div className="flex items-start justify-between gap-3">
-              <p className="text-[13px] leading-snug font-medium text-fg/80">{compare.label}</p>
+              <p className="text-[13px] leading-snug font-medium text-fg/91">{compare.label}</p>
               {compare.delta && (
                 <span className="shrink-0 rounded-full bg-(--pa)/12 px-2 py-0.5 text-[11px] font-semibold text-(--pa)">
                   {compare.delta}
@@ -80,7 +80,7 @@ function CompareBars({ compares }: { compares: Compare[] }) {
               <BarRow tag="후" text={compare.afterText} ratio={compare.after / max} />
             </div>
             {compare.note && (
-              <p className="mt-3 text-xs leading-relaxed text-fg/50">{compare.note}</p>
+              <p className="mt-3 text-xs leading-relaxed text-fg/72">{compare.note}</p>
             )}
           </div>
         );
@@ -95,7 +95,7 @@ function FactTiles({ facts }: { facts: Fact[] }) {
       {facts.map((fact) => (
         <li key={fact.label} className="rounded-xl border border-line bg-ink/45 p-4">
           <p className="text-xl font-bold tracking-tight text-(--pa)">{fact.value}</p>
-          <p className="mt-1 text-[13px] leading-snug text-fg/60">{fact.label}</p>
+          <p className="mt-1 text-[13px] leading-snug text-fg/78">{fact.label}</p>
         </li>
       ))}
     </ul>
@@ -131,7 +131,7 @@ function PagerButton({
     <button
       type="button"
       onClick={() => onGo(item.id)}
-      className={`group flex max-w-full min-w-0 items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-fg/60 transition hover:text-fg ${
+      className={`group flex max-w-full min-w-0 items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-fg/78 transition hover:text-fg ${
         next ? "flex-row-reverse justify-self-end text-right" : "justify-self-start"
       }`}
     >
@@ -141,7 +141,7 @@ function PagerButton({
         }`}
       />
       <span className="min-w-0">
-        <span className="block text-[11px] text-fg/40">{next ? "다음" : "이전"}</span>
+        <span className="block text-[11px] text-fg/65">{next ? "다음" : "이전"}</span>
         <span className="block truncate font-medium">{item.tab}</span>
       </span>
     </button>
@@ -242,11 +242,11 @@ export default function CaseExplorer({ highlights }: { highlights: Highlight[] }
               className={`w-[13.5rem] shrink-0 rounded-xl border px-3.5 py-2.5 text-left transition duration-300 lg:w-full ${
                 active
                   ? "border-(--pa)/55 bg-(--pa)/10 shadow-[0_14px_40px_-26px_var(--pa)]"
-                  : "border-line bg-white/[0.02] hover:border-fg/25 hover:bg-white/[0.04]"
+                  : "border-line bg-white/[0.04] hover:border-fg/34 hover:bg-white/[0.07]"
               }`}
             >
               <span className="flex items-baseline gap-2.5">
-                <span className={`font-mono text-[11px] ${active ? "text-(--pa)" : "text-fg/40"}`}>
+                <span className={`font-mono text-[11px] ${active ? "text-(--pa)" : "text-fg/65"}`}>
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="text-[14.5px] leading-snug font-semibold">{item.tab}</span>
@@ -254,12 +254,12 @@ export default function CaseExplorer({ highlights }: { highlights: Highlight[] }
               <span className="mt-1.5 flex items-center gap-2 pl-[1.55rem] text-xs">
                 <span
                   className={`shrink-0 rounded px-1.5 py-px text-[10.5px] font-medium ${
-                    active ? "bg-(--pa)/18 text-(--pa)" : "bg-white/6 text-fg/55"
+                    active ? "bg-(--pa)/18 text-(--pa)" : "bg-white/10 text-fg/75"
                   }`}
                 >
                   {item.kind}
                 </span>
-                <span className={`truncate ${active ? "text-fg/80" : "text-fg/50"}`}>{item.chip}</span>
+                <span className={`truncate ${active ? "text-fg/91" : "text-fg/72"}`}>{item.chip}</span>
               </span>
             </button>
           );
@@ -280,7 +280,7 @@ export default function CaseExplorer({ highlights }: { highlights: Highlight[] }
               <span className="rounded bg-(--pa)/15 px-2 py-0.5 font-semibold text-(--pa)">
                 {item.kind}
               </span>
-              <span className="font-mono text-fg/40">
+              <span className="font-mono text-fg/65">
                 {String(index + 1).padStart(2, "0")} / {total}
               </span>
             </p>
@@ -288,10 +288,10 @@ export default function CaseExplorer({ highlights }: { highlights: Highlight[] }
               {item.title}
             </h4>
             {item.scene && (
-              <p className="mt-4 flex gap-2.5 rounded-xl border border-line bg-white/[0.025] px-4 py-3 text-sm leading-relaxed text-fg/70">
+              <p className="mt-4 flex gap-2.5 rounded-xl border border-line bg-white/[0.045] px-4 py-3 text-sm leading-relaxed text-fg/85">
                 <Screen className="mt-0.5 size-4 shrink-0 text-(--pa)" />
                 <span>
-                  <span className="mr-2 font-semibold text-fg/90">화면에서는</span>
+                  <span className="mr-2 font-semibold text-fg/96">화면에서는</span>
                   {item.scene}
                 </span>
               </p>
@@ -299,7 +299,7 @@ export default function CaseExplorer({ highlights }: { highlights: Highlight[] }
 
             <dl className="mt-7">
               <Row label="문제" tone="bg-accent/12 text-accent">
-                <p className="leading-[1.8] text-fg/80">{item.problem}</p>
+                <p className="leading-[1.8] text-fg/91">{item.problem}</p>
               </Row>
             </dl>
 
@@ -311,14 +311,14 @@ export default function CaseExplorer({ highlights }: { highlights: Highlight[] }
             )}
 
             <dl className="mt-7 space-y-7">
-              <Row label="해결" tone="bg-white/8 text-fg/75">
+              <Row label="해결" tone="bg-white/13 text-fg/88">
                 <ol className="space-y-3.5">
                   {item.solution.map((step, index) => (
                     <li key={step} className="flex gap-3.5">
                       <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border border-(--pa)/45 font-mono text-[11px] font-semibold text-(--pa)">
                         {index + 1}
                       </span>
-                      <p className="leading-[1.8] text-fg/80">{step}</p>
+                      <p className="leading-[1.8] text-fg/91">{step}</p>
                     </li>
                   ))}
                 </ol>
@@ -337,10 +337,10 @@ export default function CaseExplorer({ highlights }: { highlights: Highlight[] }
                   </div>
                 )}
                 {item.conditions && (
-                  <p className="mt-4 flex gap-2 text-xs leading-relaxed text-fg/55">
-                    <Gauge className="mt-0.5 size-3.5 shrink-0 text-fg/40" />
+                  <p className="mt-4 flex gap-2 text-xs leading-relaxed text-fg/75">
+                    <Gauge className="mt-0.5 size-3.5 shrink-0 text-fg/65" />
                     <span>
-                      <span className="mr-1.5 font-semibold text-fg/75">측정 조건</span>
+                      <span className="mr-1.5 font-semibold text-fg/88">측정 조건</span>
                       {item.conditions}
                     </span>
                   </p>

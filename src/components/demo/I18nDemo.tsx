@@ -95,10 +95,10 @@ export default function I18nDemo() {
         유지되는지도 볼 수 있음
       </DemoHint>
 
-      <div className="mt-3 overflow-hidden rounded-xl border border-line bg-white/[0.03]">
-        <p className="flex items-center justify-between gap-3 border-b border-line px-3 py-1.5 text-[10.5px] text-fg/45">
+      <div className="mt-3 overflow-hidden rounded-xl border border-line bg-white/[0.055]">
+        <p className="flex items-center justify-between gap-3 border-b border-line px-3 py-1.5 text-[10.5px] text-fg/68">
           {otherDevice ? "다른 기기에서 본 화면" : "원래 기기에서 본 화면"}
-          <span key={shown} className="animate-feed-in font-semibold text-fg/65">
+          <span key={shown} className="animate-feed-in font-semibold text-fg/81">
             표시 언어 {LANGUAGE_NAME[shown]}
           </span>
         </p>
@@ -109,7 +109,7 @@ export default function I18nDemo() {
               <li
                 key={`${key}-${label}`}
                 className={`animate-feed-in rounded-md px-2 py-1.5 font-semibold whitespace-nowrap sm:px-2.5 ${
-                  missed ? "bg-accent/14 text-accent" : "bg-white/[0.05] text-fg/80"
+                  missed ? "bg-accent/14 text-accent" : "bg-white/[0.085] text-fg/91"
                 }`}
               >
                 {label}
@@ -124,7 +124,7 @@ export default function I18nDemo() {
               <li
                 key={`${key}-${label}`}
                 className={`animate-feed-in flex min-h-[3.25rem] items-center justify-center rounded-lg border px-1.5 text-center text-[11px] leading-snug font-semibold sm:text-xs ${
-                  missed ? "border-accent/50 bg-accent/10 text-accent" : "border-line text-fg/80"
+                  missed ? "border-accent/50 bg-accent/10 text-accent" : "border-line text-fg/91"
                 }`}
               >
                 {label}

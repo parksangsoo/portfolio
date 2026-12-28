@@ -50,7 +50,7 @@ export default function About() {
               className={
                 index === 0
                   ? "text-lg leading-relaxed font-medium text-fg sm:text-xl"
-                  : "leading-[1.85] text-fg/70"
+                  : "leading-[1.85] text-fg/85"
               }
             >
               {paragraph}
@@ -65,7 +65,7 @@ export default function About() {
         >
           <div className="flex items-baseline justify-between">
             <h3 className="text-sm font-semibold">프로젝트 기간</h3>
-            <p className="font-mono text-xs text-fg/45">2022 — 2026</p>
+            <p className="font-mono text-xs text-fg/68">2022 — 2026</p>
           </div>
 
           <div className="relative mt-6">
@@ -73,7 +73,7 @@ export default function About() {
               {AXIS_YEARS.map((year) => (
                 <span
                   key={year}
-                  className="border-l border-line pb-2 pl-1.5 font-mono text-[10px] text-fg/40"
+                  className="border-l border-line pb-2 pl-1.5 font-mono text-[10px] text-fg/65"
                 >
                   {year}
                 </span>
@@ -82,7 +82,7 @@ export default function About() {
             <ul className="space-y-5 border-l border-line pt-3 pb-1">
               {timeline.map(({ project, range }, index) => (
                 <li key={project.slug} style={{ "--pa": project.accent } as CSSProperties}>
-                  <div className="relative h-2.5 rounded-full bg-white/[0.04]">
+                  <div className="relative h-2.5 rounded-full bg-white/[0.07]">
                     <div
                       className="bar-fill absolute inset-y-0 rounded-full bg-(--pa) shadow-[0_0_14px_color-mix(in_oklab,var(--pa)_60%,transparent)]"
                       style={
@@ -99,10 +99,10 @@ export default function About() {
                     className="mt-2 flex flex-wrap items-baseline justify-between gap-x-3 pl-2 text-sm transition hover:text-(--pa)"
                   >
                     <span className="font-medium">{project.name}</span>
-                    <span className="font-mono text-[11px] text-fg/50">{project.period}</span>
+                    <span className="font-mono text-[11px] text-fg/72">{project.period}</span>
                   </a>
                   {project.periodNote && (
-                    <p className="pl-2 text-[11px] text-fg/40">{project.periodNote}</p>
+                    <p className="pl-2 text-[11px] text-fg/65">{project.periodNote}</p>
                   )}
                 </li>
               ))}
@@ -125,7 +125,7 @@ export default function About() {
                 {String(index + 1).padStart(2, "0")}
               </p>
               <p className="mt-4 font-semibold">{step.title}</p>
-              <p className="mt-2.5 text-sm leading-relaxed text-fg/60">{step.body}</p>
+              <p className="mt-2.5 text-sm leading-relaxed text-fg/78">{step.body}</p>
             </li>
           ))}
         </ol>

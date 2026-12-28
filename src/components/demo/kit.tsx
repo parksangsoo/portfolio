@@ -34,13 +34,13 @@ export function DemoFrame({
             </span>
             직접 해 보는 데모
           </p>
-          <p className="mt-1 text-sm leading-snug font-semibold text-fg/90">{title}</p>
+          <p className="mt-1 text-sm leading-snug font-semibold text-fg/96">{title}</p>
         </div>
         {toolbar}
       </header>
       <div className="px-3.5 py-4 sm:px-5">{children}</div>
       {footer && (
-        <div className="border-t border-line bg-white/[0.02] px-3.5 py-3 sm:px-5">{footer}</div>
+        <div className="border-t border-line bg-white/[0.04] px-3.5 py-3 sm:px-5">{footer}</div>
       )}
     </section>
   );
@@ -48,7 +48,7 @@ export function DemoFrame({
 
 /** 무대 위의 한 줄 안내 */
 export function DemoHint({ children }: { children: ReactNode }) {
-  return <p className="text-xs leading-relaxed text-fg/55">{children}</p>;
+  return <p className="text-xs leading-relaxed text-fg/75">{children}</p>;
 }
 
 /** 지금 일어난 일을 알려 주는 줄 (화면 낭독기에도 전달) */
@@ -59,7 +59,7 @@ export function DemoStatus({ children, warn }: { children: ReactNode; warn?: boo
       className={`rounded-lg border px-3 py-2 text-xs leading-relaxed ${
         warn
           ? "border-accent/30 bg-accent/8 text-accent"
-          : "border-line bg-white/[0.03] text-fg/70"
+          : "border-line bg-white/[0.055] text-fg/85"
       }`}
     >
       {children}
@@ -87,7 +87,7 @@ export function Segmented<T extends string>({
     <div
       role="group"
       aria-label={label}
-      className="inline-flex shrink-0 rounded-full border border-line bg-white/[0.04] p-0.5 text-xs"
+      className="inline-flex shrink-0 rounded-full border border-line bg-white/[0.07] p-0.5 text-xs"
     >
       {options.map((option) => {
         const active = option.value === value;
@@ -103,7 +103,7 @@ export function Segmented<T extends string>({
                 ? option.tone === "warn"
                   ? "bg-accent text-ink"
                   : "bg-(--pa) text-ink"
-                : "text-fg/60 hover:text-fg"
+                : "text-fg/78 hover:text-fg"
             }`}
           >
             {option.label}
@@ -156,7 +156,7 @@ export function DemoButton({
       ? "border-(--pa)/50 bg-(--pa)/14 text-fg hover:bg-(--pa)/22"
       : tone === "warn"
         ? "border-accent/45 bg-accent/12 text-fg hover:bg-accent/20"
-        : "border-line bg-white/[0.05] text-fg/80 hover:border-fg/30 hover:text-fg";
+        : "border-line bg-white/[0.085] text-fg/91 hover:border-fg/40 hover:text-fg";
   return (
     <button
       type="button"
@@ -179,10 +179,10 @@ export function Stat({
   children: ReactNode;
   tone?: "warn" | "muted";
 }) {
-  const color = tone === "warn" ? "text-accent" : tone === "muted" ? "text-fg/60" : "text-(--pa)";
+  const color = tone === "warn" ? "text-accent" : tone === "muted" ? "text-fg/78" : "text-(--pa)";
   return (
     <div className="min-w-0">
-      <p className="text-[11px] leading-snug text-fg/50">{label}</p>
+      <p className="text-[11px] leading-snug text-fg/72">{label}</p>
       <p className={`mt-0.5 text-xl leading-tight font-bold tabular-nums ${color}`}>{children}</p>
     </div>
   );

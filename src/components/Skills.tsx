@@ -22,7 +22,7 @@ export default function Skills() {
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="border-b border-line">
-                <th scope="col" className="px-5 py-4 text-left text-xs font-medium text-fg/45 sm:px-7">
+                <th scope="col" className="px-5 py-4 text-left text-xs font-medium text-fg/68 sm:px-7">
                   기술
                 </th>
                 {projects.map((project) => (
@@ -43,14 +43,14 @@ export default function Skills() {
                   <th
                     scope="colgroup"
                     colSpan={projects.length + 1}
-                    className="bg-white/[0.025] px-5 py-2 text-left text-[11px] font-medium tracking-wider text-fg/45 sm:px-7"
+                    className="bg-white/[0.045] px-5 py-2 text-left text-[11px] font-medium tracking-wider text-fg/68 sm:px-7"
                   >
                     {group.title}
                   </th>
                 </tr>
                 {group.items.map((item) => (
-                  <tr key={item.label} className="border-t border-line/60 transition-colors hover:bg-white/[0.03]">
-                    <th scope="row" className="px-5 py-3 text-left font-medium text-fg/90 sm:px-7">
+                  <tr key={item.label} className="border-t border-line/60 transition-colors hover:bg-white/[0.055]">
+                    <th scope="row" className="px-5 py-3 text-left font-medium text-fg/96 sm:px-7">
                       {item.label}
                     </th>
                     {projects.map((project) => {
@@ -65,7 +65,7 @@ export default function Skills() {
                               <span className="sr-only">사용</span>
                             </span>
                           ) : (
-                            <span className="inline-block h-px w-2.5 bg-fg/15" aria-hidden="true" />
+                            <span className="inline-block h-px w-2.5 bg-fg/21" aria-hidden="true" />
                           )}
                         </td>
                       );
@@ -81,12 +81,12 @@ export default function Skills() {
           <div data-reveal className="card spot divide-y divide-line">
             {toolGroups.map((group) => (
               <div key={group.title} className="p-6">
-                <h3 className="text-sm font-semibold text-fg/60">{group.title}</h3>
+                <h3 className="text-sm font-semibold text-fg/78">{group.title}</h3>
                 <ul className="mt-3.5 flex flex-wrap gap-2">
                   {group.items.map((item) => (
                     <li
                       key={item}
-                      className="rounded-full border border-line bg-white/[0.03] px-3 py-1 text-sm text-fg/85"
+                      className="rounded-full border border-line bg-white/[0.055] px-3 py-1 text-sm text-fg/94"
                     >
                       {item}
                     </li>
@@ -102,7 +102,7 @@ export default function Skills() {
             style={{ "--d": "120ms" } as CSSProperties}
           >
             <h3 className="text-sm font-semibold text-accent">이 포트폴리오</h3>
-            <p className="mt-3 text-sm leading-relaxed text-fg/70">
+            <p className="mt-3 text-sm leading-relaxed text-fg/85">
               Next.js·React·TypeScript·Tailwind CSS로 만들었습니다. 첫 화면의 지도는
               이미지가 아니라 SVG 애니메이션이고, 스크롤 등장 효과와 숫자 카운트는 React
               상태 없이 처리해 스크롤 중 리렌더링이 없습니다.

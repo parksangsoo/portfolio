@@ -25,9 +25,9 @@ type View = { x: number; y: number };
 /** 화면 상태(지도 위치)를 쓰는 화면 요소. 화면 상태가 바뀔 때만 다시 그려진다 */
 const Widget = memo(function Widget({ name, view }: { name: string; view: View }) {
   return (
-    <RenderBox className="rounded-lg border border-line bg-white/[0.03] px-2.5 py-2">
-      <p className="text-[11px] font-semibold text-fg/75">{name}</p>
-      <p className="mt-1 font-mono text-[10px] text-fg/40">
+    <RenderBox className="rounded-lg border border-line bg-white/[0.055] px-2.5 py-2">
+      <p className="text-[11px] font-semibold text-fg/88">{name}</p>
+      <p className="mt-1 font-mono text-[10px] text-fg/65">
         {Math.round(view.x)}, {Math.round(view.y)}
       </p>
     </RenderBox>
@@ -143,14 +143,14 @@ export default function MapFramesDemo() {
       footer={
         <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
           <div className="min-w-0">
-            <p className="text-[11px] text-fg/50">지도 이동</p>
-            <p className="mt-0.5 text-xl leading-tight font-bold tabular-nums text-fg/70">
+            <p className="text-[11px] text-fg/72">지도 이동</p>
+            <p className="mt-0.5 text-xl leading-tight font-bold tabular-nums text-fg/85">
               <span ref={movesEl}>0</span>
               <span className="ml-0.5 text-sm font-semibold">회</span>
             </p>
           </div>
           <div className="min-w-0">
-            <p className="text-[11px] text-fg/50">화면 상태 갱신</p>
+            <p className="text-[11px] text-fg/72">화면 상태 갱신</p>
             <p
               className={`mt-0.5 text-xl leading-tight font-bold tabular-nums ${
                 mode === "before" ? "text-accent" : "text-(--pa)"
@@ -180,7 +180,7 @@ export default function MapFramesDemo() {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerEnd}
         onPointerCancel={onPointerEnd}
-        className="relative mt-3 h-40 cursor-grab touch-pan-y overflow-hidden rounded-xl border border-line bg-[#0a1122] select-none active:cursor-grabbing sm:h-44"
+        className="relative mt-3 h-40 cursor-grab touch-pan-y overflow-hidden rounded-xl border border-line bg-board select-none active:cursor-grabbing sm:h-44"
       >
         <div
           ref={layer}
@@ -191,7 +191,7 @@ export default function MapFramesDemo() {
             className="absolute inset-0 opacity-70"
             style={{
               backgroundImage:
-                "linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px)",
+                "linear-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.09) 1px, transparent 1px)",
               backgroundSize: "32px 32px",
             }}
           />
@@ -230,7 +230,7 @@ export default function MapFramesDemo() {
             <circle cx="352" cy="204" r="14" fill="none" stroke="var(--accent)" strokeOpacity="0.5" />
           </svg>
         </div>
-        <span className="pointer-events-none absolute bottom-2 left-2 rounded bg-ink/80 px-1.5 py-0.5 text-[10px] text-fg/55">
+        <span className="pointer-events-none absolute bottom-2 left-2 rounded bg-ink/80 px-1.5 py-0.5 text-[10px] text-fg/75">
           끌어서 이동
         </span>
       </div>

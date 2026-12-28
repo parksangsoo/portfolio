@@ -21,7 +21,7 @@ export default function SectionHeading({ eyebrow, label, title, description }: P
         {title}
       </h2>
       {description && (
-        <p className="mt-4 leading-relaxed text-fg/65">{description}</p>
+        <p className="mt-4 leading-relaxed text-fg/81">{description}</p>
       )}
     </div>
   );

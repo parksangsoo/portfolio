@@ -11,10 +11,10 @@ const MODE_OPTIONS = [
   { value: "eez", label: "경제수역" },
 ] as const;
 
-const SEA: Record<MapMode, string> = { basic: "#0c1730", satellite: "#0a2230", eez: "#0c1730" };
-const LAND: Record<MapMode, string> = { basic: "#2c3c6b", satellite: "#2f5840", eez: "#2c3c6b" };
+const SEA: Record<MapMode, string> = { basic: "#1a2850", satellite: "#15384a", eez: "#1a2850" };
+const LAND: Record<MapMode, string> = { basic: "#40538f", satellite: "#3d7052", eez: "#40538f" };
 /** 해안선 */
-const COAST = "rgb(255 255 255 / 0.16)";
+const COAST = "rgb(255 255 255 / 0.24)";
 
 /** 지구본 보기에서는 같은 지도를 줄여 원 안에 담는다 */
 const GLOBE_SCALE = 0.62;
@@ -60,9 +60,9 @@ export default function EezDemo() {
       toolbar={<Segmented label="지도 모드" options={MODE_OPTIONS} value={mode} onChange={changeMode} />}
       footer={
         <div className="flex min-h-8 flex-wrap items-center justify-between gap-3">
-          <p className="text-[11px] text-fg/50">
+          <p className="text-[11px] text-fg/72">
             보기 방식{" "}
-            <span className="font-semibold text-fg/75">{globe ? "3D 지구본" : "평면 지도"}</span>
+            <span className="font-semibold text-fg/88">{globe ? "3D 지구본" : "평면 지도"}</span>
             {reverted && (
               <span className="animate-feed-in ml-2 inline-block font-semibold text-accent-2">
                 모드를 바꾸면서 되돌림
@@ -82,7 +82,7 @@ export default function EezDemo() {
         경계선의 모양은 예시임
       </DemoHint>
 
-      <div className="mt-3 overflow-hidden rounded-xl border border-line bg-[#070b18]">
+      <div className="mt-3 overflow-hidden rounded-xl border border-line bg-board">
         <svg viewBox="0 0 320 150" className="block w-full" role="img" aria-label="지도">
           <defs>
             <clipPath id={`${id}-view`}>
@@ -91,7 +91,7 @@ export default function EezDemo() {
             <radialGradient id={`${id}-shade`} cx="36%" cy="30%" r="78%">
               <stop offset="0" stopColor="#fff" stopOpacity="0.12" />
               <stop offset="0.55" stopColor="#fff" stopOpacity="0" />
-              <stop offset="1" stopColor="#000" stopOpacity="0.4" />
+              <stop offset="1" stopColor="#000" stopOpacity="0.28" />
             </radialGradient>
           </defs>
           <g key={`${mode}-${globe}`} className="animate-panel-in" clipPath={`url(#${id}-view)`}>
@@ -108,7 +108,7 @@ export default function EezDemo() {
                 />
               ))}
             </g>
-            <g stroke="rgb(255 255 255 / 0.07)" strokeWidth="0.6" fill="none">
+            <g stroke="rgb(255 255 255 / 0.1)" strokeWidth="0.6" fill="none">
               {globe
                 ? [22, 44].map((rx) => <ellipse key={rx} cx="160" cy="75" rx={rx} ry="66" />)
                 : [64, 128, 192, 256].map((x) => <line key={x} x1={x} x2={x} y1="0" y2="150" />)}
@@ -140,12 +140,12 @@ export default function EezDemo() {
             })}
             {globe && <circle cx="160" cy="75" r="66" fill={`url(#${id}-shade)`} />}
           </g>
-          {globe && <circle cx="160" cy="75" r="66" fill="none" stroke="rgb(255 255 255 / 0.22)" />}
+          {globe && <circle cx="160" cy="75" r="66" fill="none" stroke="rgb(255 255 255 / 0.3)" />}
         </svg>
         <p
           key={eez ? "eez" : "none"}
           className={`animate-feed-in flex items-center gap-2 border-t border-line px-3 py-2 text-[10.5px] ${
-            eez ? "font-semibold text-accent-2" : "text-fg/45"
+            eez ? "font-semibold text-accent-2" : "text-fg/68"
           }`}
         >
           {eez && (

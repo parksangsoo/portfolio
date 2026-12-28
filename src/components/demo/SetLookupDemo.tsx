@@ -62,13 +62,13 @@ function Bar({ label, ms, ratio, warn }: { label: string; ms: number; ratio: num
   return (
     <div>
       <p className="flex items-baseline justify-between gap-3 text-xs">
-        <span className="text-fg/65">{label}</span>
+        <span className="text-fg/81">{label}</span>
         <span className={`text-base font-bold tabular-nums ${warn ? "text-accent" : "text-(--pa)"}`}>
           {format(ms)}
           <span className="ml-0.5 text-xs font-semibold">ms</span>
         </span>
       </p>
-      <div className="mt-1.5 h-2.5 rounded-full bg-white/8">
+      <div className="mt-1.5 h-2.5 rounded-full bg-white/13">
         <div
           className={`demo-fill h-full rounded-full ${warn ? "bg-accent" : "bg-(--pa)"}`}
           style={{ width: `${Math.max(ratio * 100, 1.5)}%`, animationDuration: "700ms" }}
@@ -109,14 +109,14 @@ export default function SetLookupDemo() {
         개를 임의로 만들어, 지금 보고 있는 기기에서 두 방식의 시간을 잼. ms는 1,000분의 1초
       </DemoHint>
 
-      <div className="mt-3 min-h-[7.5rem] rounded-xl border border-line bg-white/[0.03] p-3.5">
+      <div className="mt-3 min-h-[7.5rem] rounded-xl border border-line bg-white/[0.055] p-3.5">
         {result ? (
           <div key={`${result.scan}-${result.lookup}`} className="space-y-3.5">
             <Bar label="개선 전 · 상품마다 목록 전체 탐색" ms={result.scan} ratio={result.scan / max} warn />
             <Bar label="개선 후 · 집합을 한 번 만들어 조회" ms={result.lookup} ratio={result.lookup / max} />
           </div>
         ) : (
-          <p className="flex min-h-[5.5rem] items-center justify-center text-xs text-fg/40">
+          <p className="flex min-h-[5.5rem] items-center justify-center text-xs text-fg/65">
             {running ? "측정하는 중" : "측정 시작을 누르면 결과가 여기에 표시됨"}
           </p>
         )}

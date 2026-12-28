@@ -108,7 +108,7 @@ export const projects: Project[] = [
     index: "01",
     name: "실시간 차량 관제 대시보드",
     shortName: "차량 관제",
-    accent: "#6aa8ff",
+    accent: "#84b9ff",
     techStack: [
       "React",
       "Next.js",

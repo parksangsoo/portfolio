@@ -60,8 +60,8 @@ export default function StateSyncDemo() {
       }
       footer={
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-[11px] text-fg/50">
-            목록 갱신 <span className="font-semibold tabular-nums text-fg/75">{updates}</span>회
+          <p className="text-[11px] text-fg/72">
+            목록 갱신 <span className="font-semibold tabular-nums text-fg/88">{updates}</span>회
           </p>
           <DemoButton tone="primary" onClick={receive}>
             목록 갱신 받기
@@ -75,8 +75,8 @@ export default function StateSyncDemo() {
       </DemoHint>
 
       <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-        <div className="rounded-xl border border-line bg-white/[0.03] p-2.5">
-          <p className="px-0.5 text-[11px] font-semibold text-fg/70">이벤트 목록</p>
+        <div className="rounded-xl border border-line bg-white/[0.055] p-2.5">
+          <p className="px-0.5 text-[11px] font-semibold text-fg/85">이벤트 목록</p>
           <ul className="mt-2 space-y-1.5">
             {list.map((item) => {
               const active = item.id === selected.id;
@@ -89,7 +89,7 @@ export default function StateSyncDemo() {
                     className={`flex w-full items-center gap-2 rounded-lg border px-2.5 py-2 text-left text-xs transition-colors ${
                       active
                         ? "border-(--pa)/55 bg-(--pa)/10"
-                        : "border-line bg-white/[0.02] hover:border-fg/25"
+                        : "border-line bg-white/[0.04] hover:border-fg/34"
                     }`}
                   >
                     <span
@@ -97,11 +97,11 @@ export default function StateSyncDemo() {
                         item.kind === "SOS" ? "bg-accent" : "bg-accent-2"
                       }`}
                     />
-                    <span className="font-semibold text-fg/85">{item.kind}</span>
-                    <span className="text-fg/45">{item.area}</span>
+                    <span className="font-semibold text-fg/94">{item.kind}</span>
+                    <span className="text-fg/68">{item.area}</span>
                     <span
                       key={item.status}
-                      className="animate-feed-in ml-auto rounded bg-white/8 px-1.5 py-0.5 text-[10.5px] font-medium text-fg/80"
+                      className="animate-feed-in ml-auto rounded bg-white/13 px-1.5 py-0.5 text-[10.5px] font-medium text-fg/91"
                     >
                       {item.status}
                     </span>
@@ -114,27 +114,27 @@ export default function StateSyncDemo() {
 
         <div
           className={`rounded-xl border p-2.5 transition-colors duration-300 ${
-            mismatch ? "border-accent/55 bg-accent/6" : "border-line bg-white/[0.03]"
+            mismatch ? "border-accent/55 bg-accent/6" : "border-line bg-white/[0.055]"
           }`}
         >
-          <p className="flex items-center justify-between gap-2 px-0.5 text-[11px] font-semibold text-fg/70">
+          <p className="flex items-center justify-between gap-2 px-0.5 text-[11px] font-semibold text-fg/85">
             상세 창
             <span className={mismatch ? "text-accent" : "text-(--pa)"}>
               {mismatch ? "목록과 다름" : "목록과 일치"}
             </span>
           </p>
           {detail && (
-            <dl className="mt-2 space-y-1.5 rounded-lg bg-white/[0.03] px-3 py-2.5 text-xs">
+            <dl className="mt-2 space-y-1.5 rounded-lg bg-white/[0.055] px-3 py-2.5 text-xs">
               <div className="flex justify-between gap-3">
-                <dt className="text-fg/45">유형</dt>
-                <dd className="font-semibold text-fg/85">{detail.kind}</dd>
+                <dt className="text-fg/68">유형</dt>
+                <dd className="font-semibold text-fg/94">{detail.kind}</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-fg/45">위치</dt>
-                <dd className="text-fg/85">{detail.area}</dd>
+                <dt className="text-fg/68">위치</dt>
+                <dd className="text-fg/94">{detail.area}</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-fg/45">상태</dt>
+                <dt className="text-fg/68">상태</dt>
                 <dd
                   key={detail.status}
                   className={`animate-feed-in font-semibold ${mismatch ? "text-accent" : "text-(--pa)"}`}
@@ -144,9 +144,9 @@ export default function StateSyncDemo() {
               </div>
             </dl>
           )}
-          <p className="mt-2 px-0.5 text-[10.5px] leading-relaxed text-fg/45">
+          <p className="mt-2 px-0.5 text-[10.5px] leading-relaxed text-fg/68">
             전역 상태에 둔 값:{" "}
-            <span className="font-mono text-fg/70">
+            <span className="font-mono text-fg/85">
               {keep === "copy" ? `{ id: ${selected.id}, 상태: "${selected.status}", … }` : selected.id}
             </span>
           </p>

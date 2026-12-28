@@ -80,7 +80,7 @@ export default function WarehouseDemo() {
 
       <ul className="mt-3 flex flex-wrap gap-1.5 text-xs" aria-label="메뉴">
         {["상품 검색", "장바구니", "지난 발주"].map((menu) => (
-          <li key={menu} className="rounded-md bg-white/[0.04] px-3 py-1.5 font-semibold text-fg/45">
+          <li key={menu} className="rounded-md bg-white/[0.07] px-3 py-1.5 font-semibold text-fg/68">
             {menu}
           </li>
         ))}
@@ -96,11 +96,11 @@ export default function WarehouseDemo() {
       <div className="mt-3 grid">
         <div
           inert={!manager}
-          className={`col-start-1 row-start-1 grid gap-2.5 rounded-xl border border-line bg-white/[0.03] p-3 sm:grid-cols-2 ${
+          className={`col-start-1 row-start-1 grid gap-2.5 rounded-xl border border-line bg-white/[0.055] p-3 sm:grid-cols-2 ${
             manager ? "" : "invisible"
           }`}
         >
-          <label className="block text-[11px] font-semibold text-fg/60">
+          <label className="block text-[11px] font-semibold text-fg/78">
             업장
             <select
               value={site}
@@ -112,7 +112,7 @@ export default function WarehouseDemo() {
               ))}
             </select>
           </label>
-          <label className="block text-[11px] font-semibold text-fg/60">
+          <label className="block text-[11px] font-semibold text-fg/78">
             창고
             <select
               value={warehouse}
@@ -124,7 +124,7 @@ export default function WarehouseDemo() {
               ))}
             </select>
           </label>
-          <label className="block text-[11px] font-semibold text-fg/60">
+          <label className="block text-[11px] font-semibold text-fg/78">
             마감일
             <select
               value={current.days}
@@ -138,7 +138,7 @@ export default function WarehouseDemo() {
               ))}
             </select>
           </label>
-          <label className="block text-[11px] font-semibold text-fg/60">
+          <label className="block text-[11px] font-semibold text-fg/78">
             마감 시각
             <select
               value={current.hour}
@@ -153,7 +153,7 @@ export default function WarehouseDemo() {
             </select>
           </label>
           <div className="flex items-center justify-between gap-3 sm:col-span-2">
-            <p className="text-xs text-fg/60">
+            <p className="text-xs text-fg/78">
               저장된 기준{" "}
               <span className="font-semibold text-(--pa)">
                 납품 {rules[key].days}일 전 {rules[key].hour}시
@@ -165,7 +165,7 @@ export default function WarehouseDemo() {
           </div>
         </div>
         {!manager && (
-          <p className="animate-feed-in col-start-1 row-start-1 flex items-center justify-center rounded-xl border border-dashed border-line px-3.5 py-6 text-center text-xs text-fg/45">
+          <p className="animate-feed-in col-start-1 row-start-1 flex items-center justify-center rounded-xl border border-dashed border-line px-3.5 py-6 text-center text-xs text-fg/68">
             지정된 권한이 없어 마감 시간 관리 메뉴가 보이지 않음
           </p>
         )}

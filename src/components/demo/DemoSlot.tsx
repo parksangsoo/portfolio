@@ -60,7 +60,7 @@ function Placeholder({ height }: { height: readonly [number, number] }) {
     <div
       aria-hidden="true"
       style={{ "--h": `${height[0]}px`, "--h-wide": `${height[1]}px` } as CSSProperties}
-      className="flex h-(--h) items-center justify-center rounded-2xl border border-(--pa)/20 bg-ink/60 text-xs text-fg/35 sm:h-(--h-wide)"
+      className="flex h-(--h) items-center justify-center rounded-2xl border border-(--pa)/20 bg-ink/60 text-xs text-fg/60 sm:h-(--h-wide)"
     >
       데모를 불러오는 중
     </div>
@@ -104,7 +104,7 @@ export default function DemoSlot({ demo }: { demo: DemoKey }) {
       ) : (
         <Placeholder height={height} />
       )}
-      <p className="mt-2 px-2 text-[11px] leading-relaxed text-fg/40 sm:px-0">
+      <p className="mt-2 px-2 text-[11px] leading-relaxed text-fg/65 sm:px-0">
         원리를 보여 주려고 단순하게 만든 데모이며, 실제 서비스의 화면이나 데이터가 아님
       </p>
     </div>

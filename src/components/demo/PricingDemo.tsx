@@ -34,7 +34,7 @@ function calcAmount(quantity: number, revised: boolean) {
 const won = (value: number) => `${value.toLocaleString("ko-KR")}원`;
 
 const stepButton =
-  "flex size-8 items-center justify-center rounded-md border border-line bg-white/[0.05] text-sm font-bold text-fg/80 transition hover:border-fg/30 disabled:opacity-35";
+  "flex size-8 items-center justify-center rounded-md border border-line bg-white/[0.085] text-sm font-bold text-fg/91 transition hover:border-fg/40 disabled:opacity-35";
 
 /** 금액 계산식이 수량을 바꾸는 방법마다 따로 있을 때와 한 모듈에 있을 때, 규칙 변경이 반영되는 범위 */
 export default function PricingDemo() {
@@ -78,9 +78,9 @@ export default function PricingDemo() {
       toolbar={<ModeSwitch mode={mode} onChange={changeMode} />}
       footer={
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-[11px] text-fg/50">
+          <p className="text-[11px] text-fg/72">
             추가할 규칙{" "}
-            <span className="font-semibold text-fg/75">면세 상품은 부가세를 더하지 않음</span>
+            <span className="font-semibold text-fg/88">면세 상품은 부가세를 더하지 않음</span>
           </p>
           <DemoButton tone="primary" onClick={() => setRevised(!revised)}>
             {revised
@@ -97,12 +97,12 @@ export default function PricingDemo() {
         바꿔 가며 같은 수량의 금액을 비교해 볼 수 있음. 상품과 규칙은 예시임
       </DemoHint>
 
-      <div className="mt-3 rounded-xl border border-line bg-white/[0.03] p-3">
+      <div className="mt-3 rounded-xl border border-line bg-white/[0.055] p-3">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
           <div className="min-w-0">
-            <p className="text-xs font-semibold text-fg/85">면세 상품 · 박스당 {won(PRICE)}</p>
-            <p className="mt-0.5 text-[10.5px] text-fg/45">
-              방금 쓴 방법 <span className="font-semibold text-fg/70">{PATH_NAME[lastPath]}</span>
+            <p className="text-xs font-semibold text-fg/94">면세 상품 · 박스당 {won(PRICE)}</p>
+            <p className="mt-0.5 text-[10.5px] text-fg/68">
+              방금 쓴 방법 <span className="font-semibold text-fg/85">{PATH_NAME[lastPath]}</span>
             </p>
           </div>
           <div className="flex items-center gap-3">
@@ -156,13 +156,13 @@ export default function PricingDemo() {
       >
         {mode === "after" ? (
           <>
-            <p className="font-semibold text-fg/85">
-              금액 계산 모듈 <span className="font-normal text-fg/50">· 규칙이 있는 한 곳</span>
+            <p className="font-semibold text-fg/94">
+              금액 계산 모듈 <span className="font-normal text-fg/72">· 규칙이 있는 한 곳</span>
             </p>
             <span className="shrink-0 font-semibold text-(--pa)">{revised ? "새 규칙" : "기존 규칙"}</span>
           </>
         ) : (
-          <p className="text-fg/45">계산식이 아래 세 곳에 따로 들어 있음</p>
+          <p className="text-fg/68">계산식이 아래 세 곳에 따로 들어 있음</p>
         )}
       </div>
 
@@ -175,12 +175,12 @@ export default function PricingDemo() {
             <li
               key={path.id}
               className={`flex items-center justify-between gap-3 rounded-xl border px-3 py-2.5 transition-colors duration-300 sm:block ${
-                odd ? "border-accent/55 bg-accent/6" : used ? "border-fg/30 bg-white/[0.05]" : "border-line bg-white/[0.03]"
+                odd ? "border-accent/55 bg-accent/6" : used ? "border-fg/40 bg-white/[0.085]" : "border-line bg-white/[0.055]"
               }`}
             >
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold text-fg/75">{path.name}</p>
-                <p className="mt-0.5 text-[10.5px] text-fg/45">
+                <p className="text-[11px] font-semibold text-fg/88">{path.name}</p>
+                <p className="mt-0.5 text-[10.5px] text-fg/68">
                   {mode === "before" ? "계산식이 이 안에 있음" : "계산 모듈을 호출함"}
                 </p>
               </div>

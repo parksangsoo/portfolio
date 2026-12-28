@@ -54,7 +54,7 @@ const LANES: Lane[] = [
 
 const format = (value: number) => value.toLocaleString("ko-KR");
 
-const track = "h-1.5 overflow-hidden rounded-full bg-white/8";
+const track = "h-1.5 overflow-hidden rounded-full bg-white/13";
 
 /** 한 시간을 나타내는 띠. 요청이 일어난 시각에 색이 칠해진다 */
 function Strip({
@@ -149,10 +149,10 @@ export default function CadenceDemo() {
       </DemoHint>
 
       <ul className="mt-3 space-y-1.5">
-        <li className="rounded-lg border border-line bg-white/[0.03] px-3 py-2">
+        <li className="rounded-lg border border-line bg-white/[0.055] px-3 py-2">
           <div className="flex items-center gap-3">
             <span className="relative flex size-2.5 shrink-0 items-center justify-center" aria-hidden="true">
-              <span className="size-2 rounded-full bg-white/15" />
+              <span className="size-2 rounded-full bg-white/21" />
               {state.events.length > 0 && (
                 <span
                   key={state.events.length}
@@ -161,10 +161,10 @@ export default function CadenceDemo() {
               )}
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-xs font-semibold text-fg/85">SOS·돌발·장비 장애</span>
-              <span className="block text-[10.5px] text-fg/45">발생했을 때만 서버가 보냄 · SSE</span>
+              <span className="block text-xs font-semibold text-fg/94">SOS·돌발·장비 장애</span>
+              <span className="block text-[10.5px] text-fg/68">발생했을 때만 서버가 보냄 · SSE</span>
             </span>
-            <span className="shrink-0 text-xs font-semibold tabular-nums text-fg/70">
+            <span className="shrink-0 text-xs font-semibold tabular-nums text-fg/85">
               수신 {state.events.length}건
             </span>
           </div>
@@ -189,7 +189,7 @@ export default function CadenceDemo() {
           const color = wasteful ? "var(--accent)" : "var(--pa)";
           const constant = running && perHourOf(lane) >= EVERY_SECOND;
           return (
-            <li key={lane.name} className="rounded-lg border border-line bg-white/[0.03] px-3 py-2">
+            <li key={lane.name} className="rounded-lg border border-line bg-white/[0.055] px-3 py-2">
               <div className="flex items-center gap-3">
                 <span
                   className="relative flex size-2.5 shrink-0 items-center justify-center"
@@ -197,7 +197,7 @@ export default function CadenceDemo() {
                 >
                   <span
                     className="size-2 rounded-full transition-colors"
-                    style={{ backgroundColor: constant ? color : "rgb(255 255 255 / 0.15)" }}
+                    style={{ backgroundColor: constant ? color : "rgb(255 255 255 / 0.22)" }}
                   />
                   {constant ? (
                     <span
@@ -216,12 +216,12 @@ export default function CadenceDemo() {
                   )}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-xs font-semibold text-fg/85">{lane.name}</span>
-                  <span className="block text-[10.5px] text-fg/45">{same ? "1초마다" : lane.cadence}</span>
+                  <span className="block text-xs font-semibold text-fg/94">{lane.name}</span>
+                  <span className="block text-[10.5px] text-fg/68">{same ? "1초마다" : lane.cadence}</span>
                 </span>
                 <span
                   className={`shrink-0 text-xs font-semibold tabular-nums ${
-                    wasteful ? "text-accent" : "text-fg/70"
+                    wasteful ? "text-accent" : "text-fg/85"
                   }`}
                 >
                   요청 {format(requests)}회
@@ -239,7 +239,7 @@ export default function CadenceDemo() {
           );
         })}
       </ul>
-      <p className="mt-1.5 flex justify-between px-3 text-[10px] text-fg/40" aria-hidden="true">
+      <p className="mt-1.5 flex justify-between px-3 text-[10px] text-fg/65" aria-hidden="true">
         <span>0분</span>
         <span>30분</span>
         <span>60분</span>
