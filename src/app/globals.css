@@ -280,15 +280,6 @@ body {
   }
 }
 
-/* 문제였던 점이 하나씩 꺼지는 점 배열 */
-.dot-off {
-  background: var(--accent);
-  transition: background-color 0.5s ease calc(var(--i, 0) * 45ms + 500ms);
-}
-[data-visible="true"] .dot-off {
-  background: rgb(255 255 255 / 0.1);
-}
-
 /* 스크롤 진행 막대 */
 .scroll-progress {
   transform: scaleX(0);
@@ -442,10 +433,6 @@ dialog.lightbox[open] {
   }
   .bar-fill {
     transform: none;
-  }
-  .dot-off {
-    background: rgb(255 255 255 / 0.1);
-    transition: none;
   }
   .marquee {
     animation: none;

@@ -1,5 +1,3 @@
-import type { ProjectSlug } from "./projects";
-
 export const site = {
   name: "박상수",
   role: "Frontend Developer",
@@ -11,86 +9,10 @@ export const site = {
 };
 
 export const navLinks = [
-  { id: "impact", label: "핵심 성과", short: "성과" },
   { id: "about", label: "소개", short: "소개" },
   { id: "projects", label: "프로젝트", short: "프로젝트" },
   { id: "skills", label: "기술 스택", short: "기술" },
   { id: "contact", label: "연락처", short: "연락처" },
-];
-
-/** 핵심 성과 카드. 수치는 프로젝트 구현 내용에 있는 값과 같다. */
-export type ImpactMetric = {
-  /** 이동할 구현 내용의 id */
-  target: string;
-  project: ProjectSlug;
-  label: string;
-  /** 개선 전 값. 없으면 단일 수치로 표시 */
-  before?: { text: string; value: number };
-  after: { prefix?: string; value: number; decimals?: number; unit: string; suffix?: string };
-  delta?: string;
-  condition: string;
-  visual: "bars" | "signal" | "dots";
-};
-
-export const impactMetrics: ImpactMetric[] = [
-  {
-    target: "fleet-sse",
-    project: "fleet",
-    label: "SOS·돌발 이벤트 수신",
-    after: { value: 1, unit: "초", suffix: " 이내" },
-    delta: "끊김·재시작 후에도 목록 일치",
-    condition: "진행 중 약 50건 조건에서 이벤트 15회 발생, 서버 발생 시각과 수신 시각 비교",
-    visual: "signal",
-  },
-  {
-    target: "fleet-map",
-    project: "fleet",
-    label: "지도 조작 후 화면 안정화",
-    before: { text: "약 6초", value: 6 },
-    after: { value: 2, unit: "초" },
-    condition: "운행 차량 약 205대 조건, Chrome Performance로 측정",
-    visual: "bars",
-  },
-  {
-    target: "fleet-domain",
-    project: "fleet",
-    label: "도메인 간 직접 참조",
-    before: { text: "28곳", value: 28 },
-    after: { value: 0, unit: "곳" },
-    delta: "순환 참조 3쌍도 0으로",
-    condition: "12개 도메인 기준, 새 위반은 ESLint 에러로 차단",
-    visual: "dots",
-  },
-  {
-    target: "order-menu",
-    project: "order",
-    label: "식자재 메뉴 진입 시간",
-    before: { text: "10초", value: 10 },
-    after: { value: 3, unit: "초" },
-    delta: "약 70% 단축",
-    condition: "업장 98곳, 업장별 창고 2개·품목 50개 조건에서 전후 각 20회 평균",
-    visual: "bars",
-  },
-  {
-    target: "order-select",
-    project: "order",
-    label: "업장·납품 예정일 선택 반응",
-    before: { text: "약 10초", value: 10 },
-    after: { value: 1.5, decimals: 1, unit: "초" },
-    delta: "약 85% 단축",
-    condition: "해당 값을 쓰는 화면 요소 103곳이 함께 떠 있는 상태에서 측정",
-    visual: "bars",
-  },
-  {
-    target: "vessel-zoom",
-    project: "vessel",
-    label: "확대 한 번의 항적 군집 계산",
-    before: { text: "60회", value: 60 },
-    after: { value: 5, unit: "회" },
-    delta: "92% 감소",
-    condition: "항적 포인트 5,000개 기준, 줌 2 → 6 확대(60프레임)",
-    visual: "bars",
-  },
 ];
 
 export const aboutParagraphs = [
