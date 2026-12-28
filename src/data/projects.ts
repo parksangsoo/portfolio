@@ -496,19 +496,19 @@ export const projects: Project[] = [
     screenKind: "example",
     screenshots: [
       {
-        src: "/screenshots/order-1.png",
-        name: "상품 주문",
-        caption: "카테고리별 상품 선택과 주문서 합계",
+        src: "/screenshots/order-search.png",
+        name: "상품 검색",
+        caption: "업장·납품 예정일 선택, 상품별 수량 입력, 주문 합계",
       },
       {
-        src: "/screenshots/order-2.png",
-        name: "주문 확인",
-        caption: "배송 정보, 주문 상품, 결제 예정 금액",
+        src: "/screenshots/order-confirm.png",
+        name: "발주 확정",
+        caption: "마감이 지난 발주는 저장 전에 안내하고 차단",
       },
       {
-        src: "/screenshots/order-3.png",
-        name: "주문 현황",
-        caption: "접수·준비·배송·도착 단계별 보드",
+        src: "/screenshots/order-deadline.png",
+        name: "마감 시간 관리",
+        caption: "업장을 고르고 창고별 발주 마감 기준을 확인·수정",
       },
     ],
     highlights: [
