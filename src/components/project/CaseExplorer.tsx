@@ -1,13 +1,15 @@
 "use client";
 
 import {
+  useEffect,
+  useRef,
   useState,
   useSyncExternalStore,
   type CSSProperties,
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { Gauge } from "@/components/ui/icons";
+import { ArrowRight, Gauge, Screen } from "@/components/ui/icons";
 import type { Compare, Fact, Highlight } from "@/data/projects";
 
 function subscribeHash(onChange: () => void) {
@@ -114,6 +116,37 @@ function Row({ label, tone, children }: { label: string; tone: string; children:
   );
 }
 
+function PagerButton({
+  item,
+  direction,
+  onGo,
+}: {
+  item: Highlight;
+  direction: "prev" | "next";
+  onGo: (id: string) => void;
+}) {
+  const next = direction === "next";
+  return (
+    <button
+      type="button"
+      onClick={() => onGo(item.id)}
+      className={`group flex max-w-full min-w-0 items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-fg/60 transition hover:text-fg ${
+        next ? "flex-row-reverse justify-self-end text-right" : "justify-self-start"
+      }`}
+    >
+      <ArrowRight
+        className={`size-4 shrink-0 text-(--pa) transition-transform ${
+          next ? "group-hover:translate-x-0.5" : "rotate-180 group-hover:-translate-x-0.5"
+        }`}
+      />
+      <span className="min-w-0">
+        <span className="block text-[11px] text-fg/40">{next ? "다음" : "이전"}</span>
+        <span className="block truncate font-medium">{item.tab}</span>
+      </span>
+    </button>
+  );
+}
+
 /** 프로젝트의 구현 내용을 탭으로 넘겨 보는 영역. 주소의 #id로 특정 탭을 바로 열 수 있다. */
 export default function CaseExplorer({ highlights }: { highlights: Highlight[] }) {
   const hash = useSyncExternalStore(subscribeHash, readHash, readServerHash);
@@ -137,6 +170,35 @@ export default function CaseExplorer({ highlights }: { highlights: Highlight[] }
     }
   };
 
+  const rootRef = useRef<HTMLDivElement>(null);
+  const tablistRef = useRef<HTMLDivElement>(null);
+
+  // 열린 탭이 바뀌면(클릭·키보드·이전/다음·주소의 #id) 목록 안에서 보이도록 목록만 스크롤한다.
+  // 페이지 스크롤은 건드리지 않는다.
+  useEffect(() => {
+    const list = tablistRef.current;
+    const tab = document.getElementById(activeId);
+    if (!list || !tab) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    list.scrollTo({
+      left: tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2,
+      top: tab.offsetTop - (list.clientHeight - tab.offsetHeight) / 2,
+      behavior: reduced ? "auto" : "smooth",
+    });
+  }, [activeId]);
+
+  /** 이전·다음 버튼: 탭을 바꾸고, 내용의 시작이 화면 위로 벗어나 있으면 그 위치로 올린다 */
+  const step = (id: string) => {
+    select(id);
+    const root = rootRef.current;
+    if (!root) return;
+    const top = root.getBoundingClientRect().top;
+    if (top < 80) {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: window.scrollY + top - 100, behavior: reduced ? "auto" : "smooth" });
+    }
+  };
+
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const index = highlights.findIndex((item) => item.id === activeId);
     let next = index;
@@ -149,17 +211,20 @@ export default function CaseExplorer({ highlights }: { highlights: Highlight[] }
     event.preventDefault();
     const id = highlights[next].id;
     select(id);
-    document.getElementById(id)?.focus();
+    document.getElementById(id)?.focus({ preventScroll: true });
   };
 
+  const total = String(highlights.length).padStart(2, "0");
+
   return (
-    <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
+    <div ref={rootRef} className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
       <div
+        ref={tablistRef}
         role="tablist"
         aria-label="구현 내용"
         aria-orientation="vertical"
         onKeyDown={onKeyDown}
-        className="no-scrollbar print-hidden -mx-5 flex gap-2.5 overflow-x-auto px-5 sm:-mx-8 sm:px-8 lg:sticky lg:top-24 lg:col-span-4 lg:mx-0 lg:flex-col lg:self-start lg:overflow-visible lg:px-0"
+        className="no-scrollbar print-hidden relative -mx-5 flex gap-2 overflow-x-auto px-5 py-1 sm:-mx-8 sm:px-8 lg:sticky lg:top-24 lg:col-span-4 lg:-m-1 lg:max-h-[calc(100dvh-7rem)] lg:flex-col lg:self-start lg:overflow-y-auto lg:p-1"
       >
         {highlights.map((item, index) => {
           const active = item.id === activeId;
@@ -173,29 +238,35 @@ export default function CaseExplorer({ highlights }: { highlights: Highlight[] }
               aria-controls={`${item.id}-panel`}
               tabIndex={active ? 0 : -1}
               onClick={() => select(item.id)}
-              className={`w-[13.5rem] shrink-0 rounded-2xl border px-4 py-3.5 text-left transition duration-300 lg:w-full ${
+              className={`w-[13.5rem] shrink-0 rounded-xl border px-3.5 py-2.5 text-left transition duration-300 lg:w-full ${
                 active
-                  ? "border-(--pa)/55 bg-(--pa)/10 shadow-[0_18px_50px_-28px_var(--pa)]"
+                  ? "border-(--pa)/55 bg-(--pa)/10 shadow-[0_14px_40px_-26px_var(--pa)]"
                   : "border-line bg-white/[0.02] hover:border-fg/25 hover:bg-white/[0.04]"
               }`}
             >
-              <span className="flex items-center gap-2.5 font-mono text-[11px] text-fg/45">
-                {String(index + 1).padStart(2, "0")}
-                <span className={`h-px flex-1 ${active ? "bg-(--pa)/50" : "bg-line"}`} />
+              <span className="flex items-baseline gap-2.5">
+                <span className={`font-mono text-[11px] ${active ? "text-(--pa)" : "text-fg/40"}`}>
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="text-[14.5px] leading-snug font-semibold">{item.tab}</span>
               </span>
-              <span className="mt-2.5 block text-[15px] leading-snug font-semibold">{item.tab}</span>
-              <span
-                className={`mt-1.5 block text-xs font-medium ${active ? "text-(--pa)" : "text-fg/50"}`}
-              >
-                {item.chip}
+              <span className="mt-1.5 flex items-center gap-2 pl-[1.55rem] text-xs">
+                <span
+                  className={`shrink-0 rounded px-1.5 py-px text-[10.5px] font-medium ${
+                    active ? "bg-(--pa)/18 text-(--pa)" : "bg-white/6 text-fg/55"
+                  }`}
+                >
+                  {item.kind}
+                </span>
+                <span className={`truncate ${active ? "text-fg/80" : "text-fg/50"}`}>{item.chip}</span>
               </span>
             </button>
           );
         })}
       </div>
 
-      <div className="lg:col-span-8">
-        {highlights.map((item) => (
+      <div className="min-w-0 lg:col-span-8">
+        {highlights.map((item, index) => (
           <div
             key={item.id}
             role="tabpanel"
@@ -204,9 +275,26 @@ export default function CaseExplorer({ highlights }: { highlights: Highlight[] }
             hidden={item.id !== activeId}
             className="card animate-panel-in p-6 sm:p-8 print:mb-6 print:break-inside-avoid"
           >
-            <h4 className="text-xl leading-snug font-bold tracking-[-0.01em] sm:text-2xl">
+            <p className="flex items-center gap-2.5 text-xs">
+              <span className="rounded bg-(--pa)/15 px-2 py-0.5 font-semibold text-(--pa)">
+                {item.kind}
+              </span>
+              <span className="font-mono text-fg/40">
+                {String(index + 1).padStart(2, "0")} / {total}
+              </span>
+            </p>
+            <h4 className="mt-3 text-xl leading-snug font-bold tracking-[-0.01em] sm:text-2xl">
               {item.title}
             </h4>
+            {item.scene && (
+              <p className="mt-4 flex gap-2.5 rounded-xl border border-line bg-white/[0.025] px-4 py-3 text-sm leading-relaxed text-fg/70">
+                <Screen className="mt-0.5 size-4 shrink-0 text-(--pa)" />
+                <span>
+                  <span className="mr-2 font-semibold text-fg/90">화면에서는</span>
+                  {item.scene}
+                </span>
+              </p>
+            )}
 
             <dl className="mt-7 space-y-7">
               <Row label="문제" tone="bg-accent/12 text-accent">
@@ -249,6 +337,21 @@ export default function CaseExplorer({ highlights }: { highlights: Highlight[] }
                 )}
               </Row>
             </dl>
+
+            {highlights.length > 1 && (
+              <div className="print-hidden mt-8 grid grid-cols-2 items-center gap-3 border-t border-line pt-5">
+                <PagerButton
+                  item={highlights[(index - 1 + highlights.length) % highlights.length]}
+                  direction="prev"
+                  onGo={step}
+                />
+                <PagerButton
+                  item={highlights[(index + 1) % highlights.length]}
+                  direction="next"
+                  onGo={step}
+                />
+              </div>
+            )}
           </div>
         ))}
       </div>
