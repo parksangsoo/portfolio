@@ -137,7 +137,7 @@ export default function TimerDemo() {
             <span
               key={name}
               className={`rounded-md px-3 py-1.5 font-semibold transition-colors ${
-                active ? "bg-(--pa)/18 text-(--pa)" : "bg-white/[0.07] text-fg/65"
+                active ? "bg-(--pa)/14 text-(--pa)" : "bg-fg/[0.05] text-fg/65"
               }`}
             >
               {name}
@@ -149,7 +149,7 @@ export default function TimerDemo() {
         </span>
       </div>
 
-      <div className="mt-3 rounded-xl border border-line bg-white/[0.055] p-3">
+      <div className="mt-3 rounded-xl border border-line bg-surface p-3">
         <p className="text-[11px] font-semibold text-fg/85">살아 있는 갱신 타이머</p>
         <ul className="mt-2 flex min-h-[4.25rem] flex-wrap content-start gap-1.5">
           {state.timers.map((timer) => {
@@ -177,7 +177,7 @@ export default function TimerDemo() {
 
         <div className="mt-3 flex items-center gap-3">
           <span className="shrink-0 text-[11px] text-fg/72">다음 주기까지</span>
-          <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/13" aria-hidden="true">
+          <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-fg/10" aria-hidden="true">
             <span
               key={state.cycle}
               className="demo-fill block h-full rounded-full bg-(--pa)"

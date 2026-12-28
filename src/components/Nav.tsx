@@ -33,12 +33,12 @@ export default function Nav() {
     <header className="print-hidden fixed inset-x-0 top-0 z-50">
       <div
         aria-hidden="true"
-        className="scroll-progress h-0.5 bg-linear-to-r from-accent via-[#ff7f6e] to-accent-2"
+        className="scroll-progress h-0.5 bg-linear-to-r from-accent-2 via-(--grad-from) to-(--grad-to)"
       />
       <div className="mx-auto mt-3 max-w-6xl px-3 sm:px-8">
         <nav
           aria-label="주요 메뉴"
-          className="flex items-center justify-between gap-2 rounded-full border border-line bg-ink/70 py-2 pl-4 pr-1.5 shadow-[0_10px_40px_-12px_rgb(0_0_0/0.45)] backdrop-blur-xl sm:gap-3 sm:pl-5 sm:pr-2"
+          className="flex items-center justify-between gap-2 rounded-full border border-line bg-surface/80 py-2 pl-4 pr-1.5 shadow-[0_10px_36px_-14px_color-mix(in_srgb,var(--fg)_30%,transparent)] backdrop-blur-xl sm:gap-3 sm:pl-5 sm:pr-2"
         >
           <a
             href="#top"
@@ -60,7 +60,7 @@ export default function Nav() {
                     aria-current={current ? "true" : undefined}
                     className={`block rounded-full px-2.5 py-1.5 transition-colors sm:px-3.5 ${
                       current
-                        ? "bg-white/15 text-fg"
+                        ? "bg-fg/8 text-fg"
                         : "text-fg/78 hover:text-fg"
                     }`}
                   >

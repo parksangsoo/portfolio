@@ -53,7 +53,7 @@ export default function SessionDemo() {
             세션 키
             <span
               key={state.account}
-              className="animate-feed-in rounded-md border border-line bg-white/[0.07] px-2 py-1 font-semibold text-fg/88"
+              className="animate-feed-in rounded-md border border-line bg-surface px-2 py-1 font-semibold text-fg/88"
             >
               사용자 {state.account === "가" ? 1 : 2} · {state.account} 기관
             </span>
@@ -70,10 +70,10 @@ export default function SessionDemo() {
       </DemoHint>
 
       <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-        <div className="rounded-xl border border-line bg-white/[0.055] p-3">
+        <div className="rounded-xl border border-line bg-surface p-3">
           <p className="text-[11px] font-semibold text-fg/85">캐시</p>
           <dl className="mt-2 space-y-1.5 text-xs">
-            <div className="flex items-center justify-between gap-3 rounded-lg bg-white/[0.07] px-2.5 py-2">
+            <div className="flex items-center justify-between gap-3 rounded-lg bg-fg/[0.04] px-2.5 py-2">
               <dt className="text-fg/75">사용자 정보</dt>
               <dd key={state.userCache} className="animate-feed-in font-semibold text-(--pa)">
                 {state.userCache} 기관
@@ -81,7 +81,7 @@ export default function SessionDemo() {
             </div>
             <div
               className={`flex items-center justify-between gap-3 rounded-lg px-2.5 py-2 transition-colors ${
-                stale ? "bg-accent/12" : "bg-white/[0.07]"
+                stale ? "bg-accent/12" : "bg-fg/[0.04]"
               }`}
             >
               <dt className="text-fg/75">노선·정류장</dt>
@@ -97,7 +97,7 @@ export default function SessionDemo() {
 
         <div
           className={`rounded-xl border p-3 transition-colors duration-300 ${
-            stale ? "border-accent/55 bg-accent/6" : "border-line bg-white/[0.055]"
+            stale ? "border-accent/55 bg-accent/6" : "border-line bg-surface"
           }`}
         >
           <p className="flex items-center justify-between gap-2 text-[11px] font-semibold text-fg/85">

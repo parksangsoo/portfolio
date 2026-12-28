@@ -48,14 +48,14 @@ export default function ScreenGallery({ screens, projectName, kind }: Props) {
 
   return (
     <div className="flex flex-col gap-3 sm:gap-4">
-      <figure className="overflow-hidden rounded-2xl border border-line bg-ink-2 shadow-[0_50px_120px_-50px_color-mix(in_oklab,var(--pa)_55%,transparent)]">
+      <figure className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_50px_120px_-50px_color-mix(in_oklab,var(--pa)_55%,transparent)]">
         <div className="flex items-center gap-3 border-b border-line px-4 py-2.5">
           <span className="flex gap-1.5" aria-hidden="true">
-            <span className="size-2.5 rounded-full bg-white/21" />
-            <span className="size-2.5 rounded-full bg-white/21" />
-            <span className="size-2.5 rounded-full bg-white/21" />
+            <span className="size-2.5 rounded-full bg-fg/15" />
+            <span className="size-2.5 rounded-full bg-fg/15" />
+            <span className="size-2.5 rounded-full bg-fg/15" />
           </span>
-          <figcaption className="min-w-0 flex-1 truncate rounded-md bg-white/[0.07] px-3 py-1 text-xs text-fg/78">
+          <figcaption className="min-w-0 flex-1 truncate rounded-md bg-fg/[0.05] px-3 py-1 text-xs text-fg/78">
             <span className="font-medium text-fg/94">{current.name}</span>
             <span className="mx-2 text-fg/55">|</span>
             {current.caption}
@@ -84,7 +84,7 @@ export default function ScreenGallery({ screens, projectName, kind }: Props) {
               }`}
             />
           ))}
-          <span className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-full bg-ink/80 px-3 py-1.5 text-xs text-fg/94 opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100">
+          <span className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-full bg-surface/90 px-3 py-1.5 text-xs font-medium text-fg shadow-[0_4px_14px_-6px_color-mix(in_srgb,var(--fg)_45%,transparent)] opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100">
             <Expand className="size-3.5" />
             크게 보기
           </span>
@@ -103,7 +103,7 @@ export default function ScreenGallery({ screens, projectName, kind }: Props) {
                 className={`flex h-full w-full flex-col gap-2 rounded-xl border p-2 text-left transition lg:flex-row lg:items-center lg:gap-3 lg:p-2.5 ${
                   selected
                     ? "border-(--pa)/60 bg-(--pa)/10"
-                    : "border-line bg-white/[0.04] hover:border-fg/34"
+                    : "border-line bg-surface/70 hover:border-fg/34"
                 }`}
               >
                 <span className="relative block aspect-[16/9] w-full shrink-0 overflow-hidden rounded-md lg:w-24">
@@ -146,7 +146,7 @@ export default function ScreenGallery({ screens, projectName, kind }: Props) {
           if (event.key === "ArrowLeft") move(-1);
         }}
       >
-        <div className="overflow-hidden rounded-2xl border border-line bg-ink-2">
+        <div className="overflow-hidden rounded-2xl border border-line bg-surface">
           <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-2.5">
             <p className="min-w-0 truncate text-sm">
               <span className="font-semibold">{current.name}</span>
@@ -157,7 +157,7 @@ export default function ScreenGallery({ screens, projectName, kind }: Props) {
                 type="button"
                 onClick={() => move(-1)}
                 aria-label="이전 화면"
-                className="rounded-lg p-1.5 text-fg/85 transition hover:bg-white/15 hover:text-fg"
+                className="rounded-lg p-1.5 text-fg/85 transition hover:bg-fg/8 hover:text-fg"
               >
                 <ChevronLeft className="size-4" />
               </button>
@@ -168,7 +168,7 @@ export default function ScreenGallery({ screens, projectName, kind }: Props) {
                 type="button"
                 onClick={() => move(1)}
                 aria-label="다음 화면"
-                className="rounded-lg p-1.5 text-fg/85 transition hover:bg-white/15 hover:text-fg"
+                className="rounded-lg p-1.5 text-fg/85 transition hover:bg-fg/8 hover:text-fg"
               >
                 <ChevronRight className="size-4" />
               </button>
@@ -176,7 +176,7 @@ export default function ScreenGallery({ screens, projectName, kind }: Props) {
                 type="button"
                 onClick={() => dialogRef.current?.close()}
                 aria-label="닫기"
-                className="ml-1 rounded-lg p-1.5 text-fg/85 transition hover:bg-white/15 hover:text-fg"
+                className="ml-1 rounded-lg p-1.5 text-fg/85 transition hover:bg-fg/8 hover:text-fg"
               >
                 <Close className="size-4" />
               </button>

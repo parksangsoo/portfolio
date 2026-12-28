@@ -75,7 +75,7 @@ export default function DeadlineDemo() {
         누르면 결과가 달라짐
       </DemoHint>
 
-      <div className="mt-3 rounded-xl border border-line bg-white/[0.055] px-3.5 pt-3 pb-3.5">
+      <div className="mt-3 rounded-xl border border-line bg-surface px-3.5 pt-3 pb-3.5">
         <div className="flex items-baseline justify-between gap-3">
           <p className="text-[11px] font-semibold text-fg/85">서버의 현재 시각</p>
           <p className={`text-xl font-bold tabular-nums ${passed ? "text-accent" : "text-(--pa)"}`}>
@@ -95,7 +95,7 @@ export default function DeadlineDemo() {
         />
         <div className="relative mt-1 h-4 text-[10px] text-fg/68" aria-hidden="true">
           <span className="absolute left-0">{clock(ENTERED)} 화면 진입</span>
-          <span className="absolute left-1/2 -translate-x-1/2 font-semibold text-accent-2">
+          <span className="absolute left-1/2 -translate-x-1/2 font-semibold text-accent-2-ink">
             {clock(DEADLINE)} 마감
           </span>
           <span className="absolute right-0">{clock(ENTERED + RANGE)}</span>

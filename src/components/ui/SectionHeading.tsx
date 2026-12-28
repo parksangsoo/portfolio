@@ -15,7 +15,7 @@ export default function SectionHeading({ eyebrow, label, title, description }: P
       <p className="flex items-center gap-3">
         <span className="eyebrow">{eyebrow}</span>
         <span className="h-px w-8 bg-accent/40" />
-        <span className="text-[13px] font-medium text-accent/90">{label}</span>
+        <span className="text-[13px] font-medium text-accent">{label}</span>
       </p>
       <h2 className="mt-3 text-3xl leading-tight font-bold tracking-[-0.02em] sm:text-[2.5rem]">
         {title}

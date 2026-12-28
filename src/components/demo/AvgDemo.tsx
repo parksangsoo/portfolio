@@ -82,7 +82,7 @@ export default function AvgDemo() {
                   ? "border-(--pa)/50 bg-(--pa)/10"
                   : counted
                     ? "border-accent/50 bg-accent/8"
-                    : "border-line bg-white/[0.04] opacity-45"
+                    : "border-line bg-fg/[0.03] opacity-55"
               }`}
             >
               <p className="text-[11px] font-semibold text-fg/94">{ship.name}</p>

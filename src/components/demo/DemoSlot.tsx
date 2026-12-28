@@ -60,7 +60,7 @@ function Placeholder({ height }: { height: readonly [number, number] }) {
     <div
       aria-hidden="true"
       style={{ "--h": `${height[0]}px`, "--h-wide": `${height[1]}px` } as CSSProperties}
-      className="flex h-(--h) items-center justify-center rounded-2xl border border-(--pa)/20 bg-ink/60 text-xs text-fg/60 sm:h-(--h-wide)"
+      className="flex h-(--h) items-center justify-center rounded-2xl border border-(--pa)/20 bg-page text-xs text-fg/65 sm:h-(--h-wide)"
     >
       데모를 불러오는 중
     </div>

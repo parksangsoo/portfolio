@@ -5,7 +5,7 @@ export default function TechMarquee() {
   return (
     <div
       aria-hidden="true"
-      className="marquee-wrap print-hidden overflow-hidden border-b border-line bg-ink-2/40 py-4 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]"
+      className="marquee-wrap print-hidden overflow-hidden border-b border-line bg-surface/60 py-4 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]"
     >
       <div className="marquee">
         {[0, 1].map((copy) => (

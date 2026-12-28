@@ -25,7 +25,7 @@ type View = { x: number; y: number };
 /** 화면 상태(지도 위치)를 쓰는 화면 요소. 화면 상태가 바뀔 때만 다시 그려진다 */
 const Widget = memo(function Widget({ name, view }: { name: string; view: View }) {
   return (
-    <RenderBox className="rounded-lg border border-line bg-white/[0.055] px-2.5 py-2">
+    <RenderBox className="rounded-lg border border-line bg-surface px-2.5 py-2">
       <p className="text-[11px] font-semibold text-fg/88">{name}</p>
       <p className="mt-1 font-mono text-[10px] text-fg/65">
         {Math.round(view.x)}, {Math.round(view.y)}
@@ -191,7 +191,7 @@ export default function MapFramesDemo() {
             className="absolute inset-0 opacity-70"
             style={{
               backgroundImage:
-                "linear-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.09) 1px, transparent 1px)",
+                "linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px)",
               backgroundSize: "32px 32px",
             }}
           />
@@ -212,7 +212,7 @@ export default function MapFramesDemo() {
               d="M150 -20 C 190 110, 260 150, 250 260 S 330 380, 300 430"
               fill="none"
               stroke="var(--accent-2)"
-              strokeOpacity="0.4"
+              strokeOpacity="0.6"
               strokeWidth="3"
             />
             {[
@@ -230,7 +230,7 @@ export default function MapFramesDemo() {
             <circle cx="352" cy="204" r="14" fill="none" stroke="var(--accent)" strokeOpacity="0.5" />
           </svg>
         </div>
-        <span className="pointer-events-none absolute bottom-2 left-2 rounded bg-ink/80 px-1.5 py-0.5 text-[10px] text-fg/75">
+        <span className="pointer-events-none absolute bottom-2 left-2 rounded bg-surface/85 px-1.5 py-0.5 text-[10px] text-fg/75">
           끌어서 이동
         </span>
       </div>

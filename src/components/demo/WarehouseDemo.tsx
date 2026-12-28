@@ -26,7 +26,7 @@ const DEFAULT_RULES: Record<string, Rule> = {
 };
 
 const selectClass =
-  "w-full rounded-lg border border-line bg-ink-2 px-2.5 py-2 text-xs font-medium text-fg outline-none focus-visible:border-(--pa)";
+  "w-full rounded-lg border border-line bg-surface px-2.5 py-2 text-xs font-medium text-fg outline-none focus-visible:border-(--pa)";
 
 /** 업장과 창고를 골라 발주 마감 기준을 확인하고 바꾸는 화면 */
 export default function WarehouseDemo() {
@@ -80,13 +80,13 @@ export default function WarehouseDemo() {
 
       <ul className="mt-3 flex flex-wrap gap-1.5 text-xs" aria-label="메뉴">
         {["상품 검색", "장바구니", "지난 발주"].map((menu) => (
-          <li key={menu} className="rounded-md bg-white/[0.07] px-3 py-1.5 font-semibold text-fg/68">
+          <li key={menu} className="rounded-md bg-fg/[0.05] px-3 py-1.5 font-semibold text-fg/68">
             {menu}
           </li>
         ))}
         <li
           aria-hidden={!manager}
-          className={`rounded-md bg-(--pa)/18 px-3 py-1.5 font-semibold text-(--pa) ${manager ? "" : "invisible"}`}
+          className={`rounded-md bg-(--pa)/14 px-3 py-1.5 font-semibold text-(--pa) ${manager ? "" : "invisible"}`}
         >
           마감 시간 관리
         </li>
@@ -96,7 +96,7 @@ export default function WarehouseDemo() {
       <div className="mt-3 grid">
         <div
           inert={!manager}
-          className={`col-start-1 row-start-1 grid gap-2.5 rounded-xl border border-line bg-white/[0.055] p-3 sm:grid-cols-2 ${
+          className={`col-start-1 row-start-1 grid gap-2.5 rounded-xl border border-line bg-surface p-3 sm:grid-cols-2 ${
             manager ? "" : "invisible"
           }`}
         >

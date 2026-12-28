@@ -43,13 +43,13 @@ export default function Skills() {
                   <th
                     scope="colgroup"
                     colSpan={projects.length + 1}
-                    className="bg-white/[0.045] px-5 py-2 text-left text-[11px] font-medium tracking-wider text-fg/68 sm:px-7"
+                    className="bg-fg/[0.03] px-5 py-2 text-left text-[11px] font-medium tracking-wider text-fg/68 sm:px-7"
                   >
                     {group.title}
                   </th>
                 </tr>
                 {group.items.map((item) => (
-                  <tr key={item.label} className="border-t border-line/60 transition-colors hover:bg-white/[0.055]">
+                  <tr key={item.label} className="border-t border-line/60 transition-colors hover:bg-fg/[0.03]">
                     <th scope="row" className="px-5 py-3 text-left font-medium text-fg/96 sm:px-7">
                       {item.label}
                     </th>
@@ -86,7 +86,7 @@ export default function Skills() {
                   {group.items.map((item) => (
                     <li
                       key={item}
-                      className="rounded-full border border-line bg-white/[0.055] px-3 py-1 text-sm text-fg/94"
+                      className="rounded-full border border-line bg-fg/[0.03] px-3 py-1 text-sm text-fg/94"
                     >
                       {item}
                     </li>

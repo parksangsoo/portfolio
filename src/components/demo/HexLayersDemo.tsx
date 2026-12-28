@@ -11,7 +11,7 @@ const STYLE_OPTIONS = [
   { value: "satellite", label: "위성 지도" },
 ] as const;
 
-const BACKGROUND: Record<MapStyle, string> = { basic: "#151d3a", satellite: "#152c25" };
+const BACKGROUND: Record<MapStyle, string> = { basic: "var(--board)", satellite: "var(--sat-water)" };
 
 /** 육각형 한 칸의 반지름 */
 const R = 13;
@@ -60,7 +60,7 @@ function LayerRow({ name, on }: { name: string; on: boolean }) {
   return (
     <li
       className={`flex items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
-        on ? "bg-white/[0.085] text-fg/91" : "bg-accent/12 text-accent"
+        on ? "bg-fg/[0.05] text-fg/91" : "bg-accent/12 text-accent"
       }`}
     >
       {name}
@@ -117,12 +117,12 @@ export default function HexLayersDemo() {
         >
           <svg viewBox="0 0 320 130" className="block w-full" role="img" aria-label="항적 지도">
             {style === "satellite" && (
-              <g opacity="0.5">
-                <path d="M0 96 C 60 70, 110 120, 170 100 S 270 84, 320 104 V130 H0z" fill="#21473c" />
-                <path d="M210 0 C 230 22, 280 18, 320 36 V0z" fill="#21473c" />
+              <g fill="var(--sat-land)">
+                <path d="M0 96 C 60 70, 110 120, 170 100 S 270 84, 320 104 V130 H0z" />
+                <path d="M210 0 C 230 22, 280 18, 320 36 V0z" />
               </g>
             )}
-            <g stroke="rgb(255 255 255 / 0.09)" strokeWidth="0.6">
+            <g stroke="var(--fg)" strokeOpacity="0.09" strokeWidth="0.6">
               {[40, 80, 120, 160, 200, 240, 280].map((x) => (
                 <line key={x} x1={x} x2={x} y1="0" y2="130" />
               ))}
@@ -166,7 +166,7 @@ export default function HexLayersDemo() {
           </ul>
         </div>
 
-        <div className="rounded-xl border border-line bg-white/[0.055] p-2.5">
+        <div className="rounded-xl border border-line bg-surface p-2.5">
           <p className="px-0.5 text-[11px] font-semibold text-fg/85">지도에 등록된 레이어</p>
           <ul className="mt-2 space-y-1.5">
             <LayerRow name="선박 위치" on />

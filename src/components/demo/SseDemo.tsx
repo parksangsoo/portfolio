@@ -117,7 +117,7 @@ function ListBox({
     tone === "ok" ? "border-line" : tone === "warn" ? "border-accent/45" : "border-fg/22";
   return (
     <div
-      className={`min-w-0 rounded-xl border bg-white/[0.055] p-2.5 transition-colors duration-300 sm:p-3 ${border}`}
+      className={`min-w-0 rounded-xl border bg-surface p-2.5 transition-colors duration-300 sm:p-3 ${border}`}
     >
       <p className="text-xs font-semibold text-fg/94">{title}</p>
       <p
@@ -131,7 +131,7 @@ function ListBox({
         {items.map((item) => (
           <li
             key={item.id}
-            className="animate-feed-in flex items-center gap-1.5 rounded-md bg-white/[0.085] px-2 py-1 text-[11px] text-fg/91"
+            className="animate-feed-in flex items-center gap-1.5 rounded-md bg-fg/[0.05] px-2 py-1 text-[11px] text-fg/91"
           >
             <span
               className={`size-1.5 shrink-0 rounded-full ${
@@ -161,7 +161,7 @@ function Wire({ connected }: { connected: boolean }) {
       ) : (
         <>
           <span className="w-full border-t border-dashed border-accent/60" />
-          <span className="absolute rounded bg-ink px-1 text-[10px] font-semibold text-accent">
+          <span className="absolute rounded bg-page px-1 text-[10px] font-semibold text-accent">
             끊김
           </span>
         </>
@@ -253,7 +253,7 @@ export default function SseDemo() {
                   <span
                     key={state.attempt}
                     aria-hidden="true"
-                    className="demo-fill absolute inset-0 bg-accent/20"
+                    className="demo-fill absolute inset-0 bg-accent/12"
                     style={{ animationDuration: `${(seconds * 1000) / SPEED}ms` }}
                   />
                 )}

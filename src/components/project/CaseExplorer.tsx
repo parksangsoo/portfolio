@@ -34,7 +34,7 @@ function BarRow({
   return (
     <div className="flex items-center gap-3">
       <span className="w-4 shrink-0 text-[11px] text-fg/68">{tag}</span>
-      <div className="h-2 flex-1 rounded-full bg-white/9">
+      <div className="h-2 flex-1 rounded-full bg-fg/8">
         {ratio > 0 && (
           <div
             className={`bar-fill h-full rounded-full ${
@@ -66,7 +66,7 @@ function CompareBars({ compares }: { compares: Compare[] }) {
       {compares.map((compare) => {
         const max = Math.max(compare.before, compare.after) || 1;
         return (
-          <div key={compare.label} className="rounded-xl border border-line bg-ink/45 p-4">
+          <div key={compare.label} className="rounded-xl border border-line bg-page/70 p-4">
             <div className="flex items-start justify-between gap-3">
               <p className="text-[13px] leading-snug font-medium text-fg/91">{compare.label}</p>
               {compare.delta && (
@@ -93,7 +93,7 @@ function FactTiles({ facts }: { facts: Fact[] }) {
   return (
     <ul className="grid gap-3 sm:grid-cols-2">
       {facts.map((fact) => (
-        <li key={fact.label} className="rounded-xl border border-line bg-ink/45 p-4">
+        <li key={fact.label} className="rounded-xl border border-line bg-page/70 p-4">
           <p className="text-xl font-bold tracking-tight text-(--pa)">{fact.value}</p>
           <p className="mt-1 text-[13px] leading-snug text-fg/78">{fact.label}</p>
         </li>
@@ -242,7 +242,7 @@ export default function CaseExplorer({ highlights }: { highlights: Highlight[] }
               className={`w-[13.5rem] shrink-0 rounded-xl border px-3.5 py-2.5 text-left transition duration-300 lg:w-full ${
                 active
                   ? "border-(--pa)/55 bg-(--pa)/10 shadow-[0_14px_40px_-26px_var(--pa)]"
-                  : "border-line bg-white/[0.04] hover:border-fg/34 hover:bg-white/[0.07]"
+                  : "border-line bg-surface/70 hover:border-fg/34 hover:bg-surface"
               }`}
             >
               <span className="flex items-baseline gap-2.5">
@@ -254,7 +254,7 @@ export default function CaseExplorer({ highlights }: { highlights: Highlight[] }
               <span className="mt-1.5 flex items-center gap-2 pl-[1.55rem] text-xs">
                 <span
                   className={`shrink-0 rounded px-1.5 py-px text-[10.5px] font-medium ${
-                    active ? "bg-(--pa)/18 text-(--pa)" : "bg-white/10 text-fg/75"
+                    active ? "bg-(--pa) text-on-accent" : "bg-fg/[0.06] text-fg/75"
                   }`}
                 >
                   {item.kind}
@@ -288,7 +288,7 @@ export default function CaseExplorer({ highlights }: { highlights: Highlight[] }
               {item.title}
             </h4>
             {item.scene && (
-              <p className="mt-4 flex gap-2.5 rounded-xl border border-line bg-white/[0.045] px-4 py-3 text-sm leading-relaxed text-fg/85">
+              <p className="mt-4 flex gap-2.5 rounded-xl border border-line bg-fg/[0.025] px-4 py-3 text-sm leading-relaxed text-fg/85">
                 <Screen className="mt-0.5 size-4 shrink-0 text-(--pa)" />
                 <span>
                   <span className="mr-2 font-semibold text-fg/96">화면에서는</span>
@@ -311,7 +311,7 @@ export default function CaseExplorer({ highlights }: { highlights: Highlight[] }
             )}
 
             <dl className="mt-7 space-y-7">
-              <Row label="해결" tone="bg-white/13 text-fg/88">
+              <Row label="해결" tone="bg-fg/8 text-fg/88">
                 <ol className="space-y-3.5">
                   {item.solution.map((step, index) => (
                     <li key={step} className="flex gap-3.5">

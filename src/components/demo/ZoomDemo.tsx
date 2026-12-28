@@ -148,7 +148,7 @@ export default function ZoomDemo() {
               );
             })}
           </svg>
-          <p className="absolute top-2 left-2.5 rounded bg-ink/80 px-1.5 py-0.5 text-[10.5px] text-fg/85">
+          <p className="absolute top-2 left-2.5 rounded bg-surface/85 px-1.5 py-0.5 text-[10.5px] text-fg/85">
             줌 <span className="font-mono font-semibold text-fg">{zoom.toFixed(2)}</span>
             <span className="mx-1.5 text-fg/58">|</span>
             묶음 {clusters.length}개
@@ -170,7 +170,7 @@ export default function ZoomDemo() {
               {Array.from({ length: FRAMES }, (_, index) => (
                 <span
                   key={index}
-                  className={`flex-1 rounded-[1px] ${index < frame ? "bg-accent" : "bg-white/13"}`}
+                  className={`flex-1 rounded-[1px] ${index < frame ? "bg-accent" : "bg-fg/10"}`}
                 />
               ))}
             </div>
@@ -186,7 +186,7 @@ export default function ZoomDemo() {
                 <span className="ml-0.5 text-xs font-semibold">회</span>
               </span>
             </p>
-            <div className="relative mt-1.5 h-3.5 rounded-[2px] bg-white/13" aria-hidden="true">
+            <div className="relative mt-1.5 h-3.5 rounded-[2px] bg-fg/10" aria-hidden="true">
               {BOUNDS.map((bound) => (
                 <span
                   key={bound}

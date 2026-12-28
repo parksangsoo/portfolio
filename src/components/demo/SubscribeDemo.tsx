@@ -85,7 +85,7 @@ function CellView({
   return (
     <RenderBox
       onRender={onRender}
-      className="min-w-0 rounded-lg border border-line bg-white/[0.055] px-2.5 py-2"
+      className="min-w-0 rounded-lg border border-line bg-surface px-2.5 py-2"
     >
       <p className="truncate text-xs font-semibold text-fg/94">{def.label}</p>
       <p className="mt-1 truncate text-[10.5px] text-fg/68">{scope}</p>

@@ -11,14 +11,18 @@ import { Box, Bus, Ship } from "@/components/ui/icons";
  * 시각·난수를 쓰지 않고 순서가 고정돼 있어 서버 렌더링 결과와 항상 같다.
  */
 
-const FRESH = "#5fd68b";
-const SEA = "#4fd1e0";
+/** 지도 색은 globals.css의 토큰을 쓴다. 차량·배송·선박 색은 범례인 프로젝트 색과 같다 */
+const FLEET = "var(--fleet)";
+const FRESH = "var(--fresh)";
+const SEA = "var(--sea)";
+/** 정류장·마커·말풍선처럼 지도 위에 올라오는 것의 바탕과 테두리 */
+const SURFACE = "var(--surface)";
 
 const TONE = {
-  alert: "#ff8a6a",
-  warn: "#ffc46b",
-  info: "#8fb8ff",
-  ok: "#5fd68b",
+  alert: "var(--accent)",
+  warn: "var(--accent-2)",
+  info: FLEET,
+  ok: FRESH,
 } as const;
 
 type Tone = keyof typeof TONE;
@@ -27,7 +31,7 @@ type Kind = "bus" | "truck" | "ship";
 const ROUTES = [
   {
     id: "a",
-    color: "#84b9ff",
+    color: FLEET,
     d: "M600 810 L600 660 Q600 630 630 630 L870 630 Q900 630 900 600 L900 390 Q900 360 930 360 L1170 360",
     stops: [
       [600, 810],
@@ -40,7 +44,7 @@ const ROUTES = [
   },
   {
     id: "b",
-    color: "#a99bff",
+    color: "var(--route-2)",
     d: "M700 90 L700 240 Q700 270 730 270 L1070 270 Q1100 270 1100 300 L1100 510 Q1100 540 1130 540 L1190 540",
     stops: [
       [700, 90],
@@ -53,7 +57,7 @@ const ROUTES = [
   },
   {
     id: "c",
-    color: "#7f93ff",
+    color: "var(--route-3)",
     d: "M300 450 L770 450 Q800 450 800 480 L800 690 Q800 720 830 720 L1090 720",
     stops: [
       [300, 450],
@@ -186,15 +190,16 @@ const CLUSTERS: ReadonlyArray<readonly [number, number, number]> = [
   [1353, 621, 44],
 ];
 
-const BLOCKS: ReadonlyArray<readonly [number, number, number, number, string]> = [
-  [120, 560, 150, 70, "rgb(95 214 139 / 0.09)"],
-  [930, 110, 120, 60, "rgb(95 214 139 / 0.09)"],
-  [830, 420, 50, 60, "rgb(255 255 255 / 0.05)"],
-  [430, 480, 140, 50, "rgb(255 255 255 / 0.045)"],
-  [1020, 600, 60, 90, "rgb(255 255 255 / 0.05)"],
-  [220, 130, 150, 110, "rgb(255 255 255 / 0.04)"],
-  [640, 700, 130, 80, "rgb(95 214 139 / 0.07)"],
-  [1120, 400, 60, 80, "rgb(255 255 255 / 0.045)"],
+/** 구역 [x, y, 너비, 높이, 종류]: 공원은 초록, 건물은 옅은 회색 */
+const BLOCKS: ReadonlyArray<readonly [number, number, number, number, "park" | "building"]> = [
+  [120, 560, 150, 70, "park"],
+  [930, 110, 120, 60, "park"],
+  [830, 420, 50, 60, "building"],
+  [430, 480, 140, 50, "building"],
+  [1020, 600, 60, 90, "building"],
+  [220, 130, 150, 110, "building"],
+  [640, 700, 130, 80, "park"],
+  [1120, 400, 60, 80, "building"],
 ];
 
 function Motion({ marker, rotate }: { marker: Marker; rotate?: boolean }) {
@@ -233,8 +238,8 @@ function MarkerShape({ marker }: { marker: Marker }) {
         <path
           d="M-9 -6 L11 0 L-9 6 L-4.5 0 Z"
           fill={marker.color}
-          stroke="#0f2233"
-          strokeWidth="1.2"
+          stroke={SURFACE}
+          strokeWidth="1.3"
           strokeLinejoin="round"
         />
       </>
@@ -251,10 +256,10 @@ function MarkerShape({ marker }: { marker: Marker }) {
           height="13"
           rx="3.5"
           fill={marker.color}
-          stroke="#0f2519"
-          strokeWidth="1.4"
+          stroke={SURFACE}
+          strokeWidth="1.5"
         />
-        <circle r="2" fill="#0f2519" />
+        <circle r="2" fill={SURFACE} />
       </>
     );
   }
@@ -268,8 +273,8 @@ function MarkerShape({ marker }: { marker: Marker }) {
         height="12"
         rx="4"
         fill={marker.color}
-        stroke="#141b36"
-        strokeWidth="1.5"
+        stroke={SURFACE}
+        strokeWidth="1.6"
       />
     </>
   );
@@ -350,17 +355,17 @@ export default function LiveHero({ children }: { children: ReactNode }) {
           >
             <defs>
               <radialGradient id="lm-glow" cx="72%" cy="42%" r="70%">
-                <stop offset="0%" stopColor="#34467f" />
-                <stop offset="55%" stopColor="#25325f" />
-                <stop offset="100%" stopColor="var(--ink)" />
+                <stop offset="0%" stopColor="var(--map-land)" />
+                <stop offset="55%" stopColor="var(--map-land-2)" />
+                <stop offset="100%" stopColor="var(--page)" />
               </radialGradient>
               <linearGradient id="lm-sea" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#1f5f80" />
-                <stop offset="100%" stopColor="#183f60" />
+                <stop offset="0%" stopColor="var(--map-water)" />
+                <stop offset="100%" stopColor="var(--map-water-2)" />
               </linearGradient>
               <pattern id="lm-grid" width="100" height="90" patternUnits="userSpaceOnUse">
-                <path d="M100 0H0V90" fill="none" stroke="rgb(255 255 255 / 0.075)" strokeWidth="1" />
-                <path d="M50 0V90M0 45H100" fill="none" stroke="rgb(255 255 255 / 0.035)" strokeWidth="1" />
+                <path d="M100 0H0V90" fill="none" stroke="var(--fg)" strokeOpacity="0.06" strokeWidth="1" />
+                <path d="M50 0V90M0 45H100" fill="none" stroke="var(--fg)" strokeOpacity="0.03" strokeWidth="1" />
               </pattern>
             </defs>
 
@@ -368,12 +373,21 @@ export default function LiveHero({ children }: { children: ReactNode }) {
             <rect width="1600" height="900" fill="url(#lm-grid)" />
 
             {/* 구역 */}
-            {BLOCKS.map(([x, y, w, h, fill]) => (
-              <rect key={`${x}-${y}`} x={x} y={y} width={w} height={h} rx="10" fill={fill} />
+            {BLOCKS.map(([x, y, w, h, kind]) => (
+              <rect
+                key={`${x}-${y}`}
+                x={x}
+                y={y}
+                width={w}
+                height={h}
+                rx="10"
+                fill={kind === "park" ? FRESH : "var(--fg)"}
+                fillOpacity={kind === "park" ? 0.12 : 0.045}
+              />
             ))}
 
             {/* 큰 길 */}
-            <g fill="none" stroke="rgb(255 255 255 / 0.1)" strokeWidth="7" strokeLinecap="round">
+            <g fill="none" stroke={SURFACE} strokeWidth="7" strokeLinecap="round">
               <path d="M0 540 H1195" />
               <path d="M0 270 H1220" />
               <path d="M500 0 V900" />
@@ -384,9 +398,9 @@ export default function LiveHero({ children }: { children: ReactNode }) {
 
             {/* 바다 */}
             <path d={SEA_PATH} fill="url(#lm-sea)" />
-            <path d={COAST_PATH} fill="none" stroke="rgb(79 209 224 / 0.16)" strokeWidth="14" />
-            <path d={COAST_PATH} fill="none" stroke="rgb(79 209 224 / 0.6)" strokeWidth="1.5" />
-            <g fill="none" stroke="rgb(79 209 224 / 0.13)" strokeWidth="1.5">
+            <path d={COAST_PATH} fill="none" stroke={SEA} strokeOpacity="0.12" strokeWidth="14" />
+            <path d={COAST_PATH} fill="none" stroke={SEA} strokeOpacity="0.5" strokeWidth="1.5" />
+            <g fill="none" stroke={SEA} strokeOpacity="0.16" strokeWidth="1.5">
               <path d="M1350 60 C1300 150 1380 250 1350 340 C1320 430 1280 470 1300 560 C1320 650 1220 720 1180 800" />
               <path d="M1500 0 C1440 120 1520 260 1480 380 C1440 500 1470 620 1400 720 C1360 780 1330 840 1300 900" />
             </g>
@@ -407,8 +421,8 @@ export default function LiveHero({ children }: { children: ReactNode }) {
             </g>
 
             {/* 항구 */}
-            <path d="M1226 532 H1270" stroke="rgb(255 255 255 / 0.38)" strokeWidth="5" strokeLinecap="round" />
-            <circle cx="1270" cy="532" r="5" fill="#164460" stroke={SEA} strokeWidth="1.6" />
+            <path d="M1226 532 H1270" stroke="var(--fg)" strokeOpacity="0.3" strokeWidth="5" strokeLinecap="round" />
+            <circle cx="1270" cy="532" r="5" fill={SURFACE} stroke={SEA} strokeWidth="1.6" />
 
             {/* 항로 */}
             <g fill="none" stroke={SEA} strokeOpacity="0.45" strokeWidth="1.6" strokeDasharray="3 10" strokeLinecap="round">
@@ -430,15 +444,15 @@ export default function LiveHero({ children }: { children: ReactNode }) {
                 <path d={route.d} fill="none" stroke={route.color} strokeOpacity="0.13" strokeWidth="13" strokeLinecap="round" />
                 <path d={route.d} fill="none" stroke={route.color} strokeOpacity="0.9" strokeWidth="3.2" strokeLinecap="round" />
                 {route.stops.map(([x, y]) => (
-                  <circle key={`${x}-${y}`} cx={x} cy={y} r="5" fill="var(--ink)" stroke={route.color} strokeWidth="2.2" />
+                  <circle key={`${x}-${y}`} cx={x} cy={y} r="5" fill={SURFACE} stroke={route.color} strokeWidth="2.2" />
                 ))}
               </g>
             ))}
 
             {/* 물류 창고와 납품처 */}
             <g transform="translate(400 180)">
-              <circle r="26" fill={FRESH} opacity="0.1" className="map-breathe" />
-              <rect x="-12" y="-12" width="24" height="24" rx="6" fill="#173b2b" stroke={FRESH} strokeWidth="2" />
+              <circle r="26" fill={FRESH} fillOpacity="0.2" className="map-breathe" />
+              <rect x="-12" y="-12" width="24" height="24" rx="6" fill={SURFACE} stroke={FRESH} strokeWidth="2" />
               <path d="M-5 3 V-2 L0 -6 L5 -2 V3 Z" fill={FRESH} />
             </g>
             {[
@@ -446,7 +460,7 @@ export default function LiveHero({ children }: { children: ReactNode }) {
               [1000, 450],
             ].map(([x, y]) => (
               <g key={`${x}-${y}`} transform={`translate(${x} ${y})`}>
-                <circle r="9" fill="#173b2b" stroke={FRESH} strokeWidth="2" />
+                <circle r="9" fill={SURFACE} stroke={FRESH} strokeWidth="2" />
                 <circle r="3" fill={FRESH} />
               </g>
             ))}
@@ -454,14 +468,14 @@ export default function LiveHero({ children }: { children: ReactNode }) {
             {/* 항적 군집 */}
             {CLUSTERS.map(([x, y, count]) => (
               <g key={count} transform={`translate(${x} ${y})`}>
-                <circle r="27" fill={SEA} opacity="0.13" className="map-breathe" />
-                <circle r="17" fill="#164460" stroke={SEA} strokeWidth="1.6" />
+                <circle r="27" fill={SEA} fillOpacity="0.22" className="map-breathe" />
+                <circle r="17" fill={SURFACE} stroke={SEA} strokeWidth="1.6" />
                 <text
                   textAnchor="middle"
                   y="4.5"
                   fontSize="12.5"
                   fontWeight="700"
-                  fill="#dffbff"
+                  fill={SEA}
                   style={{ fontFamily: "var(--mono)" }}
                 >
                   {count}
@@ -494,14 +508,14 @@ export default function LiveHero({ children }: { children: ReactNode }) {
                         width={width}
                         height="27"
                         rx="13.5"
-                        fill="var(--board)"
-                        fillOpacity="0.96"
+                        fill={SURFACE}
+                        fillOpacity="0.97"
                         stroke={color}
-                        strokeOpacity="0.75"
-                        strokeWidth="1.2"
+                        strokeOpacity="0.85"
+                        strokeWidth="1.3"
                       />
                       <circle cx="14" cy="13.5" r="3.6" fill={color} />
-                      <text x="24" y="18" fontSize="12.5" fontWeight="600" fill="#ffffff">
+                      <text x="24" y="18" fontSize="12.5" fontWeight="600" fill="var(--fg)">
                         {event.title}
                       </text>
                     </g>
@@ -515,7 +529,7 @@ export default function LiveHero({ children }: { children: ReactNode }) {
 
         {/* 글이 읽히도록 덮는 막: 넓은 화면은 왼쪽, 좁은 화면은 위쪽 (globals.css의 .hero-veil) */}
         <div className="hero-veil absolute inset-0" />
-        <div className="absolute inset-x-0 top-0 h-28 bg-linear-to-b from-ink/80 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-28 bg-linear-to-b from-page/80 to-transparent" />
       </div>
 
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-start px-5 pb-28 pt-28 sm:px-8 sm:pt-32 lg:justify-center lg:pb-32">
@@ -525,7 +539,7 @@ export default function LiveHero({ children }: { children: ReactNode }) {
       {/* 실시간 이벤트 띠 */}
       <div
         aria-hidden="true"
-        className="print-hidden absolute inset-x-0 bottom-0 border-t border-line bg-ink/65 backdrop-blur-md"
+        className="print-hidden absolute inset-x-0 bottom-0 border-t border-line bg-surface/75 backdrop-blur-md"
       >
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-5 sm:px-8">
           <div className="flex shrink-0 items-center gap-2 text-xs font-medium text-fg/88">
@@ -550,7 +564,7 @@ export default function LiveHero({ children }: { children: ReactNode }) {
                 >
                   <span
                     className="flex size-7 shrink-0 items-center justify-center rounded-lg"
-                    style={{ color, backgroundColor: `color-mix(in oklab, ${color} 16%, transparent)` }}
+                    style={{ color, backgroundColor: `color-mix(in oklab, ${color} 14%, transparent)` }}
                   >
                     <KindIcon kind={event.kind} />
                   </span>

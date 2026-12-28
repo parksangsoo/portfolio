@@ -82,7 +82,7 @@ export default function About() {
             <ul className="space-y-5 border-l border-line pt-3 pb-1">
               {timeline.map(({ project, range }, index) => (
                 <li key={project.slug} style={{ "--pa": project.accent } as CSSProperties}>
-                  <div className="relative h-2.5 rounded-full bg-white/[0.07]">
+                  <div className="relative h-2.5 rounded-full bg-fg/[0.06]">
                     <div
                       className="bar-fill absolute inset-y-0 rounded-full bg-(--pa) shadow-[0_0_14px_color-mix(in_oklab,var(--pa)_60%,transparent)]"
                       style={

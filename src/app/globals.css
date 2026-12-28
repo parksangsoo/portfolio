@@ -2,19 +2,44 @@
 
 /* ───────────── 디자인 토큰 ───────────── */
 :root {
-  /* 바탕: 검정에 가까운 남색 대신 한 단계 밝은 남색 */
-  --ink: #1c2647;
-  --ink-2: #232f57;
-  --ink-3: #2c3a69;
+  /* 바탕: 흰색에 가까운 밝은 색 */
+  --page: #f6f8fc;
+  /* 카드·메뉴처럼 바탕 위에 올라온 면 */
+  --surface: #ffffff;
   /* 지도·데모처럼 안쪽으로 들어간 화면의 바탕 */
-  --board: #151d3a;
-  --fg: #ffffff;
-  --line: rgb(255 255 255 / 0.16);
-  --accent: #ff9b6a;
-  --accent-2: #ffc46b;
-  --fleet: #84b9ff;
-  --fresh: #5fd68b;
-  --sea: #4fd1e0;
+  --board: #edf1f8;
+  /* 글자: 검정 대신 짙은 남색 */
+  --fg: #0f1730;
+  --line: color-mix(in srgb, var(--fg) 10%, transparent);
+
+  /* 강조색: 흰 바탕은 물론 같은 색을 옅게 깐 배지 위에서도 글자로 읽히는 진하기 (대비 4.5:1 이상) */
+  --accent: #b53a09;
+  --fleet: #1d59d6;
+  --fresh: #0d7339;
+  --sea: #0a6b80;
+  /* 노랑은 밝아야 주황과 구분되므로, 면·점에 쓰는 색과 글자·가는 선에 쓰는 색을 나눔 */
+  --accent-2: #e58a00;
+  --accent-2-ink: #a04f08;
+  /* 강조색으로 칠한 면 위의 글자 */
+  --on-accent: #ffffff;
+  /* 큰 제목·버튼·진행 막대의 그라데이션 */
+  --grad-from: #f2591a;
+  --grad-to: #e5384f;
+  /* 바탕에 번지는 빛. 옅게 깔아도 회색으로 보이지 않게 밝고 선명한 색을 씀 */
+  --glow-1: #35c8e4;
+  --glow-2: #ff8a4a;
+  --glow-3: #6ea4ff;
+
+  /* 첫 화면 지도 */
+  --map-land: #e6edf9;
+  --map-land-2: #eef2fa;
+  --map-water: #cde5f6;
+  --map-water-2: #b2d6ee;
+  --route-2: #7c5cff;
+  --route-3: #4f6df5;
+  /* 데모의 위성 지도 */
+  --sat-water: #9fc9de;
+  --sat-land: #a9cf9f;
   --sans:
     "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -22,14 +47,15 @@
 }
 
 @theme inline {
-  --color-ink: var(--ink);
-  --color-ink-2: var(--ink-2);
-  --color-ink-3: var(--ink-3);
+  --color-page: var(--page);
+  --color-surface: var(--surface);
   --color-board: var(--board);
   --color-fg: var(--fg);
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-2: var(--accent-2);
+  --color-accent-2-ink: var(--accent-2-ink);
+  --color-on-accent: var(--on-accent);
   --color-fleet: var(--fleet);
   --color-fresh: var(--fresh);
   --color-sea: var(--sea);
@@ -116,10 +142,10 @@
 
 /* ───────────── 기본 ───────────── */
 html {
-  color-scheme: dark;
+  color-scheme: light;
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
-  background: var(--ink);
+  background: var(--page);
 }
 
 body {
@@ -133,7 +159,7 @@ body {
 }
 
 ::selection {
-  background: rgb(255 155 106 / 0.35);
+  background: color-mix(in srgb, var(--grad-from) 26%, transparent);
 }
 
 :focus-visible {
@@ -142,24 +168,24 @@ body {
   border-radius: 6px;
 }
 
-/* 페이지 전체 배경: 은은한 빛과 격자 */
+/* 페이지 전체 배경: 은은한 색 번짐과 격자. 번짐의 너비는 화면 너비를 따라가, 좁은 화면에서도 모서리에만 걸린다 */
 .page-bg {
   position: fixed;
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(60rem 38rem at 88% -8%, rgb(79 209 224 / 0.16), transparent 62%),
-    radial-gradient(52rem 36rem at -12% 18%, rgb(255 155 106 / 0.13), transparent 60%),
-    radial-gradient(70rem 40rem at 50% 115%, rgb(132 185 255 / 0.16), transparent 60%),
-    var(--ink);
+    radial-gradient(clamp(16rem, 67vw, 60rem) 38rem at 88% -8%, color-mix(in srgb, var(--glow-1) 20%, transparent), transparent 62%),
+    radial-gradient(clamp(14rem, 58vw, 52rem) 36rem at -12% 18%, color-mix(in srgb, var(--glow-2) 17%, transparent), transparent 60%),
+    radial-gradient(clamp(18rem, 78vw, 70rem) 40rem at 50% 115%, color-mix(in srgb, var(--glow-3) 20%, transparent), transparent 60%),
+    var(--page);
 }
 .page-bg::after {
   content: "";
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--fg) 4.5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--fg) 4.5%, transparent) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 10%, transparent 75%);
 }
@@ -169,11 +195,14 @@ body {
   position: relative;
   border-radius: 1.25rem;
   border: 1px solid var(--line);
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.05));
+  background: var(--surface);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--fg) 4%, transparent),
+    0 20px 44px -30px color-mix(in srgb, var(--fg) 26%, transparent);
 }
 
 @utility text-grad {
-  background-image: linear-gradient(92deg, #ffb37a 0%, #ff7f6e 48%, #ffd27a 100%);
+  background-image: linear-gradient(92deg, var(--grad-from) 0%, var(--grad-to) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -209,7 +238,7 @@ body {
   transition: opacity 0.35s ease;
   background: radial-gradient(
     320px circle at var(--mx, 50%) var(--my, 0%),
-    color-mix(in oklab, var(--pa, var(--accent)) 24%, transparent),
+    color-mix(in oklab, var(--pa, var(--accent)) 13%, transparent),
     transparent 70%
   );
 }
@@ -237,7 +266,7 @@ body {
     from var(--angle),
     transparent 0deg,
     transparent 200deg,
-    var(--accent) 280deg,
+    var(--grad-from) 280deg,
     var(--accent-2) 330deg,
     transparent 360deg
   );
@@ -317,14 +346,14 @@ body {
 }
 
 /* ───────────── 첫 화면 지도 ───────────── */
-/* 글이 읽히도록 지도를 덮는 막. 바탕색(--ink)을 따라감 */
+/* 글이 읽히도록 지도를 덮는 막. 바탕색(--page)을 따라감 */
 .hero-veil {
   background: linear-gradient(
     180deg,
-    var(--ink) 0%,
-    color-mix(in srgb, var(--ink) 96%, transparent) 44%,
-    color-mix(in srgb, var(--ink) 82%, transparent) 56%,
-    color-mix(in srgb, var(--ink) 25%, transparent) 70%,
+    var(--page) 0%,
+    color-mix(in srgb, var(--page) 96%, transparent) 44%,
+    color-mix(in srgb, var(--page) 82%, transparent) 56%,
+    color-mix(in srgb, var(--page) 25%, transparent) 70%,
     transparent 84%
   );
 }
@@ -332,10 +361,10 @@ body {
   .hero-veil {
     background: linear-gradient(
       90deg,
-      var(--ink) 0%,
-      color-mix(in srgb, var(--ink) 96%, transparent) 32%,
-      color-mix(in srgb, var(--ink) 84%, transparent) 46%,
-      color-mix(in srgb, var(--ink) 30%, transparent) 60%,
+      var(--page) 0%,
+      color-mix(in srgb, var(--page) 96%, transparent) 32%,
+      color-mix(in srgb, var(--page) 84%, transparent) 46%,
+      color-mix(in srgb, var(--page) 30%, transparent) 60%,
       transparent 74%
     );
   }
@@ -441,7 +470,7 @@ dialog.lightbox {
   max-height: none;
 }
 dialog.lightbox::backdrop {
-  background: rgb(12 17 36 / 0.82);
+  background: color-mix(in srgb, var(--fg) 58%, transparent);
   backdrop-filter: blur(6px);
 }
 dialog.lightbox[open] {

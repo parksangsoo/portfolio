@@ -34,7 +34,7 @@ function calcAmount(quantity: number, revised: boolean) {
 const won = (value: number) => `${value.toLocaleString("ko-KR")}원`;
 
 const stepButton =
-  "flex size-8 items-center justify-center rounded-md border border-line bg-white/[0.085] text-sm font-bold text-fg/91 transition hover:border-fg/40 disabled:opacity-35";
+  "flex size-8 items-center justify-center rounded-md border border-line bg-fg/[0.04] text-sm font-bold text-fg/91 transition hover:border-fg/40 disabled:opacity-35";
 
 /** 금액 계산식이 수량을 바꾸는 방법마다 따로 있을 때와 한 모듈에 있을 때, 규칙 변경이 반영되는 범위 */
 export default function PricingDemo() {
@@ -97,7 +97,7 @@ export default function PricingDemo() {
         바꿔 가며 같은 수량의 금액을 비교해 볼 수 있음. 상품과 규칙은 예시임
       </DemoHint>
 
-      <div className="mt-3 rounded-xl border border-line bg-white/[0.055] p-3">
+      <div className="mt-3 rounded-xl border border-line bg-surface p-3">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
           <div className="min-w-0">
             <p className="text-xs font-semibold text-fg/94">면세 상품 · 박스당 {won(PRICE)}</p>
@@ -125,7 +125,7 @@ export default function PricingDemo() {
                 onChange={(event) => type(event.target.value)}
                 onBlur={() => setText(String(quantity))}
                 aria-label="수량 직접 입력"
-                className="h-8 w-11 [appearance:textfield] rounded-md border border-line bg-ink-2 text-center text-sm font-bold tabular-nums text-fg outline-none focus-visible:border-(--pa) [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                className="h-8 w-11 [appearance:textfield] rounded-md border border-line bg-surface text-center text-sm font-bold tabular-nums text-fg outline-none focus-visible:border-(--pa) [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
               />
               <button
                 type="button"
@@ -175,7 +175,7 @@ export default function PricingDemo() {
             <li
               key={path.id}
               className={`flex items-center justify-between gap-3 rounded-xl border px-3 py-2.5 transition-colors duration-300 sm:block ${
-                odd ? "border-accent/55 bg-accent/6" : used ? "border-fg/40 bg-white/[0.085]" : "border-line bg-white/[0.055]"
+                odd ? "border-accent/55 bg-accent/6" : used ? "border-fg/40 bg-surface" : "border-line bg-surface"
               }`}
             >
               <div className="min-w-0">

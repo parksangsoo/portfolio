@@ -7,6 +7,9 @@ const NODE_W = 52;
 const NODE_H = 28;
 /** 그림판 바탕색 */
 const BOARD = "var(--board)";
+/** 강조하지 않은 상자 테두리와 화살표의 진하기 */
+const IDLE_LINE = 0.28;
+const IDLE_ARROW = 0.42;
 
 type Domain = "노선" | "차량" | "이벤트" | "자산" | "정류장";
 const DOMAINS: Domain[] = ["노선", "차량", "이벤트", "자산", "정류장"];
@@ -83,8 +86,7 @@ function DomainBox({
   /** 상태 글자를 상자 위에 둘지. 아래쪽으로 선이 지나가는 상자에 쓴다 */
   badgeAbove?: boolean;
 }) {
-  const stroke =
-    tone === "source" ? "var(--accent)" : tone === "target" ? "var(--pa)" : "rgb(255 255 255 / 0.3)";
+  const stroke = tone === "source" ? "var(--accent)" : tone === "target" ? "var(--pa)" : "var(--fg)";
   const badgeX = spot.x + NODE_W / 2;
   const badgeY = badgeAbove ? spot.y - 6 : spot.y + NODE_H + 13;
   const badgeW = (badge?.length ?? 0) * 10.2 + 8;
@@ -96,8 +98,9 @@ function DomainBox({
         width={NODE_W}
         height={NODE_H}
         rx="7"
-        fill={tone === "idle" ? "rgb(255 255 255 / 0.08)" : "rgb(255 255 255 / 0.14)"}
+        fill="var(--surface)"
         stroke={stroke}
+        strokeOpacity={tone === "idle" ? IDLE_LINE : 1}
         strokeWidth={tone === "idle" ? 1 : 1.6}
       />
       <text
@@ -208,7 +211,7 @@ export default function DomainDemo() {
         <svg viewBox="0 0 320 196" className="block w-full" role="img" aria-label="도메인 참조 관계도">
           <defs>
             {[
-              ["muted", "rgb(255 255 255 / 0.55)"],
+              ["muted", "var(--fg)"],
               ["warn", "var(--accent)"],
               ["main", "var(--pa)"],
             ].map(([name, color]) => (
@@ -222,7 +225,7 @@ export default function DomainDemo() {
                 markerHeight="6"
                 orient="auto-start-reverse"
               >
-                <path d="M0 0 8 4 0 8z" fill={color} />
+                <path d="M0 0 8 4 0 8z" fill={color} fillOpacity={name === "muted" ? 0.55 : 1} />
               </marker>
             ))}
           </defs>
@@ -236,8 +239,8 @@ export default function DomainDemo() {
                   <line
                     key={`${edge.from}-${edge.to}`}
                     {...link(TANGLED[edge.from], TANGLED[edge.to])}
-                    stroke={color === "warn" ? "var(--accent)" : "rgb(255 255 255 / 0.42)"}
-                    strokeOpacity={active ? 1 : edge.both ? 0.6 : 1}
+                    stroke={color === "warn" ? "var(--accent)" : "var(--fg)"}
+                    strokeOpacity={active ? 1 : edge.both ? 0.6 : IDLE_ARROW}
                     strokeWidth={active ? 2 : 1.1}
                     markerEnd={`url(#${id}-${color})`}
                     markerStart={edge.both ? `url(#${id}-${color})` : undefined}
@@ -247,11 +250,21 @@ export default function DomainDemo() {
             </g>
           ) : (
             <g key="after" className="animate-panel-in">
-              <rect x="16" y="12" width="288" height="30" rx="8" fill="rgb(255 255 255 / 0.08)" stroke={selecting ? "var(--pa)" : "rgb(255 255 255 / 0.3)"} strokeWidth={selecting ? 1.6 : 1} />
+              <rect
+                x="16"
+                y="12"
+                width="288"
+                height="30"
+                rx="8"
+                fill="var(--surface)"
+                stroke={selecting ? "var(--pa)" : "var(--fg)"}
+                strokeOpacity={selecting ? 1 : IDLE_LINE}
+                strokeWidth={selecting ? 1.6 : 1}
+              />
               <text x="160" y="31.2" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="var(--fg)">
                 조합 층 · 도메인 사이를 연결
               </text>
-              <rect x="16" y="154" width="288" height="30" rx="8" fill="rgb(255 255 255 / 0.08)" stroke="rgb(255 255 255 / 0.3)" />
+              <rect x="16" y="154" width="288" height="30" rx="8" fill="var(--surface)" stroke="var(--fg)" strokeOpacity={IDLE_LINE} />
               <text x="160" y="173.2" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="var(--fg)">
                 공통 · 어떤 도메인도 참조하지 않음
               </text>
@@ -266,7 +279,8 @@ export default function DomainDemo() {
                       y1="44"
                       x2={x}
                       y2="81"
-                      stroke={active ? "var(--pa)" : "rgb(255 255 255 / 0.42)"}
+                      stroke={active ? "var(--pa)" : "var(--fg)"}
+                      strokeOpacity={active ? 1 : IDLE_ARROW}
                       strokeWidth={active ? 2 : 1.1}
                       markerEnd={`url(#${id}-${active ? "main" : "muted"})`}
                     />
@@ -275,7 +289,8 @@ export default function DomainDemo() {
                       y1="115"
                       x2={x}
                       y2="151"
-                      stroke="rgb(255 255 255 / 0.42)"
+                      stroke="var(--fg)"
+                      strokeOpacity={IDLE_ARROW}
                       strokeWidth="1.1"
                       markerEnd={`url(#${id}-muted)`}
                     />

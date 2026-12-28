@@ -49,7 +49,7 @@ function AmountStepper({
   onChange: (value: number) => void;
 }) {
   const button =
-    "flex size-7 items-center justify-center rounded-md border border-line bg-white/[0.085] text-sm font-bold text-fg/91 transition hover:border-fg/40 disabled:opacity-35";
+    "flex size-7 items-center justify-center rounded-md border border-line bg-fg/[0.04] text-sm font-bold text-fg/91 transition hover:border-fg/40 disabled:opacity-35";
   return (
     <div className="flex items-center justify-between gap-3">
       <span className="text-xs text-fg/81">{label}</span>
@@ -106,7 +106,7 @@ export default function MinAmountDemo() {
       </DemoHint>
 
       <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-        <div className="space-y-3 rounded-xl border border-line bg-white/[0.055] p-3">
+        <div className="space-y-3 rounded-xl border border-line bg-surface p-3">
           <AmountStepper
             label="장바구니 금액"
             value={input.cart}

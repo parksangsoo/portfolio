@@ -89,6 +89,7 @@ export type Project = {
   name: string;
   /** 짧은 이름 (표·범례용) */
   shortName: string;
+  /** 프로젝트 색. globals.css의 색 토큰을 가리킨다 */
   accent: string;
   techStack: string[];
   period: string;
@@ -108,7 +109,7 @@ export const projects: Project[] = [
     index: "01",
     name: "실시간 차량 관제 대시보드",
     shortName: "차량 관제",
-    accent: "#84b9ff",
+    accent: "var(--fleet)",
     techStack: [
       "React",
       "Next.js",
@@ -482,7 +483,7 @@ export const projects: Project[] = [
     index: "02",
     name: "식자재 주문 플랫폼",
     shortName: "식자재 주문",
-    accent: "#5fd68b",
+    accent: "var(--fresh)",
     techStack: ["React", "TypeScript", "Recoil", "React Query"],
     period: "2022.02 ~ 2025.05",
     role: "3명이 초기 구축에 참여했고 이후에는 단독으로 운영함. 초기 구축 때는 발주 화면과 버튼·입력·선택 등 공통 UI 컴포넌트 개발에 참여함",
@@ -779,7 +780,7 @@ export const projects: Project[] = [
     index: "03",
     name: "선박 위성통신 모니터링 콘솔",
     shortName: "선박 모니터링",
-    accent: "#4fd1e0",
+    accent: "var(--sea)",
     techStack: [
       "React",
       "TypeScript",

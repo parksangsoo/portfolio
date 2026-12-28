@@ -62,7 +62,7 @@ function CursorCoordinates({ emitter }: { emitter: Emitter }) {
 
 function Block({ name }: { name: string }) {
   return (
-    <RenderBox className="rounded-lg border border-line bg-white/[0.055] px-2.5 py-2">
+    <RenderBox className="rounded-lg border border-line bg-surface px-2.5 py-2">
       <p className="text-[11px] font-semibold text-fg/88">{name}</p>
       <div className="mt-1.5 space-y-1" aria-hidden="true">
         <span className="block h-1 w-4/5 rounded bg-fg/17" />
@@ -95,7 +95,7 @@ function MapArea({ onMove, cursorRef }: MapProps) {
         className="absolute inset-0 opacity-70"
         style={{
           backgroundImage:
-            "linear-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.09) 1px, transparent 1px)",
+            "linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px)",
           backgroundSize: "28px 28px",
         }}
       />

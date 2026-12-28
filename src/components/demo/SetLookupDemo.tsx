@@ -68,7 +68,7 @@ function Bar({ label, ms, ratio, warn }: { label: string; ms: number; ratio: num
           <span className="ml-0.5 text-xs font-semibold">ms</span>
         </span>
       </p>
-      <div className="mt-1.5 h-2.5 rounded-full bg-white/13">
+      <div className="mt-1.5 h-2.5 rounded-full bg-fg/10">
         <div
           className={`demo-fill h-full rounded-full ${warn ? "bg-accent" : "bg-(--pa)"}`}
           style={{ width: `${Math.max(ratio * 100, 1.5)}%`, animationDuration: "700ms" }}
@@ -109,7 +109,7 @@ export default function SetLookupDemo() {
         개를 임의로 만들어, 지금 보고 있는 기기에서 두 방식의 시간을 잼. ms는 1,000분의 1초
       </DemoHint>
 
-      <div className="mt-3 min-h-[7.5rem] rounded-xl border border-line bg-white/[0.055] p-3.5">
+      <div className="mt-3 min-h-[7.5rem] rounded-xl border border-line bg-surface p-3.5">
         {result ? (
           <div key={`${result.scan}-${result.lookup}`} className="space-y-3.5">
             <Bar label="개선 전 · 상품마다 목록 전체 탐색" ms={result.scan} ratio={result.scan / max} warn />

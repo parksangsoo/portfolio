@@ -82,7 +82,8 @@ export default function DatelineDemo() {
                 x2={toX(longitude)}
                 y1="0"
                 y2={HEIGHT}
-                stroke={longitude === 180 ? "var(--accent-2)" : "rgb(255 255 255 / 0.13)"}
+                stroke={longitude === 180 ? "var(--accent-2-ink)" : "var(--fg)"}
+                strokeOpacity={longitude === 180 ? 1 : 0.13}
                 strokeWidth={longitude === 180 ? 1 : 0.6}
                 strokeDasharray={longitude === 180 ? "4 3" : undefined}
               />
@@ -91,13 +92,14 @@ export default function DatelineDemo() {
                 y={HEIGHT - 5}
                 textAnchor="middle"
                 fontSize="7"
-                fill={longitude === 180 ? "var(--accent-2)" : "rgb(255 255 255 / 0.65)"}
+                fill={longitude === 180 ? "var(--accent-2-ink)" : "var(--fg)"}
+                fillOpacity={longitude === 180 ? 1 : 0.65}
               >
                 {meridianLabel(longitude)}
               </text>
             </g>
           ))}
-          <text x={toX(180) + 4} y="11" fontSize="7.5" fontWeight="600" fill="var(--accent-2)">
+          <text x={toX(180) + 4} y="11" fontSize="7.5" fontWeight="600" fill="var(--accent-2-ink)">
             날짜변경선
           </text>
 
@@ -138,7 +140,7 @@ export default function DatelineDemo() {
               fill={fix === "off" ? "var(--accent)" : "var(--pa)"}
             />
           ))}
-          <text x={toX(FIXED[0][0])} y={toY(FIXED[0][1]) + 12} textAnchor="middle" fontSize="7" fill="rgb(255 255 255 / 0.78)">
+          <text x={toX(FIXED[0][0])} y={toY(FIXED[0][1]) + 12} textAnchor="middle" fontSize="7" fill="var(--fg)" fillOpacity="0.78">
             출발
           </text>
           <text
@@ -146,7 +148,8 @@ export default function DatelineDemo() {
             y={toY(FIXED[FIXED.length - 1][1]) - 7}
             textAnchor="middle"
             fontSize="7"
-            fill="rgb(255 255 255 / 0.78)"
+            fill="var(--fg)"
+            fillOpacity="0.78"
           >
             도착
           </text>
@@ -166,9 +169,9 @@ export default function DatelineDemo() {
                 className={`rounded px-1.5 py-1 tabular-nums ${
                   changed
                     ? fix === "off"
-                      ? "bg-accent/14 text-accent"
+                      ? "bg-accent/12 text-accent"
                       : "bg-(--pa)/14 text-(--pa)"
-                    : "bg-white/[0.085] text-fg/75"
+                    : "bg-fg/[0.06] text-fg/75"
                 }`}
               >
                 {longitude}

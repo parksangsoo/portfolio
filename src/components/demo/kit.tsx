@@ -19,7 +19,7 @@ export function DemoFrame({
   return (
     <section
       aria-label={`데모: ${title}`}
-      className="relative overflow-hidden rounded-2xl border border-(--pa)/30 bg-ink/60 shadow-[0_26px_60px_-42px_var(--pa)]"
+      className="relative overflow-hidden rounded-2xl border border-(--pa)/30 bg-page shadow-[0_26px_60px_-42px_var(--pa)]"
     >
       <div
         aria-hidden="true"
@@ -40,7 +40,7 @@ export function DemoFrame({
       </header>
       <div className="px-3.5 py-4 sm:px-5">{children}</div>
       {footer && (
-        <div className="border-t border-line bg-white/[0.04] px-3.5 py-3 sm:px-5">{footer}</div>
+        <div className="border-t border-line bg-fg/[0.03] px-3.5 py-3 sm:px-5">{footer}</div>
       )}
     </section>
   );
@@ -59,7 +59,7 @@ export function DemoStatus({ children, warn }: { children: ReactNode; warn?: boo
       className={`rounded-lg border px-3 py-2 text-xs leading-relaxed ${
         warn
           ? "border-accent/30 bg-accent/8 text-accent"
-          : "border-line bg-white/[0.055] text-fg/85"
+          : "border-line bg-surface text-fg/85"
       }`}
     >
       {children}
@@ -87,7 +87,7 @@ export function Segmented<T extends string>({
     <div
       role="group"
       aria-label={label}
-      className="inline-flex shrink-0 rounded-full border border-line bg-white/[0.07] p-0.5 text-xs"
+      className="inline-flex shrink-0 rounded-full border border-line bg-fg/[0.06] p-0.5 text-xs"
     >
       {options.map((option) => {
         const active = option.value === value;
@@ -101,8 +101,8 @@ export function Segmented<T extends string>({
             className={`rounded-full px-3 py-1.5 font-semibold transition disabled:opacity-50 ${
               active
                 ? option.tone === "warn"
-                  ? "bg-accent text-ink"
-                  : "bg-(--pa) text-ink"
+                  ? "bg-accent text-on-accent"
+                  : "bg-(--pa) text-on-accent"
                 : "text-fg/78 hover:text-fg"
             }`}
           >
@@ -156,7 +156,7 @@ export function DemoButton({
       ? "border-(--pa)/50 bg-(--pa)/14 text-fg hover:bg-(--pa)/22"
       : tone === "warn"
         ? "border-accent/45 bg-accent/12 text-fg hover:bg-accent/20"
-        : "border-line bg-white/[0.085] text-fg/91 hover:border-fg/40 hover:text-fg";
+        : "border-line bg-surface text-fg/91 hover:border-fg/40 hover:text-fg";
   return (
     <button
       type="button"
@@ -206,9 +206,11 @@ export function useTally() {
   return [el, add, reset] as const;
 }
 
+/** 다시 그려졌음을 알리는 주황색 깜빡임 */
 const FLASH = {
-  backgroundColor: "rgb(255 155 106 / 0.36)",
-  boxShadow: "0 0 0 1.5px rgb(255 155 106), 0 0 20px rgb(255 155 106 / 0.55)",
+  backgroundColor: "color-mix(in srgb, var(--grad-from) 24%, transparent)",
+  boxShadow:
+    "0 0 0 1.5px var(--grad-from), 0 0 18px color-mix(in srgb, var(--grad-from) 45%, transparent)",
 };
 
 /**

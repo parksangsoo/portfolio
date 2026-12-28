@@ -75,7 +75,7 @@ export default function StateSyncDemo() {
       </DemoHint>
 
       <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-        <div className="rounded-xl border border-line bg-white/[0.055] p-2.5">
+        <div className="rounded-xl border border-line bg-surface p-2.5">
           <p className="px-0.5 text-[11px] font-semibold text-fg/85">이벤트 목록</p>
           <ul className="mt-2 space-y-1.5">
             {list.map((item) => {
@@ -89,7 +89,7 @@ export default function StateSyncDemo() {
                     className={`flex w-full items-center gap-2 rounded-lg border px-2.5 py-2 text-left text-xs transition-colors ${
                       active
                         ? "border-(--pa)/55 bg-(--pa)/10"
-                        : "border-line bg-white/[0.04] hover:border-fg/34"
+                        : "border-line bg-fg/[0.02] hover:border-fg/34"
                     }`}
                   >
                     <span
@@ -101,7 +101,7 @@ export default function StateSyncDemo() {
                     <span className="text-fg/68">{item.area}</span>
                     <span
                       key={item.status}
-                      className="animate-feed-in ml-auto rounded bg-white/13 px-1.5 py-0.5 text-[10.5px] font-medium text-fg/91"
+                      className="animate-feed-in ml-auto rounded bg-fg/8 px-1.5 py-0.5 text-[10.5px] font-medium text-fg/91"
                     >
                       {item.status}
                     </span>
@@ -114,7 +114,7 @@ export default function StateSyncDemo() {
 
         <div
           className={`rounded-xl border p-2.5 transition-colors duration-300 ${
-            mismatch ? "border-accent/55 bg-accent/6" : "border-line bg-white/[0.055]"
+            mismatch ? "border-accent/55 bg-accent/6" : "border-line bg-surface"
           }`}
         >
           <p className="flex items-center justify-between gap-2 px-0.5 text-[11px] font-semibold text-fg/85">
@@ -124,7 +124,7 @@ export default function StateSyncDemo() {
             </span>
           </p>
           {detail && (
-            <dl className="mt-2 space-y-1.5 rounded-lg bg-white/[0.055] px-3 py-2.5 text-xs">
+            <dl className="mt-2 space-y-1.5 rounded-lg bg-fg/[0.04] px-3 py-2.5 text-xs">
               <div className="flex justify-between gap-3">
                 <dt className="text-fg/68">유형</dt>
                 <dd className="font-semibold text-fg/94">{detail.kind}</dd>

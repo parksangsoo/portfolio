@@ -12,17 +12,17 @@ export default function Contact() {
     <section id="contact" className="mx-auto w-full max-w-6xl px-5 py-24 sm:px-8 sm:py-28">
       <div
         data-reveal
-        className="glow-border relative rounded-[2rem] border border-line bg-ink-2/80 px-6 py-14 text-center sm:px-12 sm:py-20"
+        className="glow-border relative rounded-[2rem] border border-line bg-surface/85 px-6 py-14 text-center sm:px-12 sm:py-20"
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[radial-gradient(42rem_22rem_at_50%_0%,rgb(255_155_106/0.16),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[radial-gradient(42rem_22rem_at_50%_0%,color-mix(in_srgb,var(--grad-from)_13%,transparent),transparent_70%)]"
         />
         <div className="relative">
           <p className="flex items-center justify-center gap-3">
             <span className="eyebrow">Contact</span>
             <span className="h-px w-8 bg-accent/40" />
-            <span className="text-[13px] font-medium text-accent/90">연락처</span>
+            <span className="text-[13px] font-medium text-accent">연락처</span>
           </p>
           <h2 className="mt-4 text-3xl leading-tight font-bold tracking-[-0.02em] sm:text-5xl">
             편하게 <span className="text-grad">연락</span> 주세요
@@ -35,7 +35,7 @@ export default function Contact() {
           <div className="mt-9 flex flex-col items-center gap-3">
             <a
               href={`mailto:${site.email}`}
-              className="group inline-flex items-center gap-3 rounded-full bg-linear-to-r from-accent to-accent-2 px-6 py-3.5 text-[15px] font-semibold text-ink shadow-[0_18px_50px_-18px_var(--accent)] transition hover:-translate-y-0.5 hover:shadow-[0_22px_60px_-16px_var(--accent)]"
+              className="group inline-flex items-center gap-3 rounded-full bg-linear-to-r from-(--grad-from) to-accent-2 px-6 py-3.5 text-[15px] font-semibold text-fg shadow-[0_18px_44px_-18px_var(--grad-from)] transition hover:-translate-y-0.5 hover:shadow-[0_22px_52px_-16px_var(--grad-from)]"
             >
               <Mail className="size-[18px]" />
               {site.email}
@@ -50,7 +50,7 @@ export default function Contact() {
                   href={href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group inline-flex items-center gap-2.5 rounded-full border border-line bg-white/[0.055] px-4 py-2.5 text-sm text-fg/91 transition hover:border-fg/40 hover:text-fg"
+                  className="group inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-2.5 text-sm text-fg/91 transition hover:border-fg/40 hover:text-fg"
                 >
                   <Icon className="size-4" />
                   <span>{value}</span>

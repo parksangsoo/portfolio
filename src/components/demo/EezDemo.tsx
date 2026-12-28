@@ -11,10 +11,16 @@ const MODE_OPTIONS = [
   { value: "eez", label: "경제수역" },
 ] as const;
 
-const SEA: Record<MapMode, string> = { basic: "#1a2850", satellite: "#15384a", eez: "#1a2850" };
-const LAND: Record<MapMode, string> = { basic: "#40538f", satellite: "#3d7052", eez: "#40538f" };
-/** 해안선 */
-const COAST = "rgb(255 255 255 / 0.24)";
+const SEA: Record<MapMode, string> = {
+  basic: "var(--map-water)",
+  satellite: "var(--sat-water)",
+  eez: "var(--map-water)",
+};
+const LAND: Record<MapMode, string> = {
+  basic: "var(--surface)",
+  satellite: "var(--sat-land)",
+  eez: "var(--surface)",
+};
 
 /** 지구본 보기에서는 같은 지도를 줄여 원 안에 담는다 */
 const GLOBE_SCALE = 0.62;
@@ -64,7 +70,7 @@ export default function EezDemo() {
             보기 방식{" "}
             <span className="font-semibold text-fg/88">{globe ? "3D 지구본" : "평면 지도"}</span>
             {reverted && (
-              <span className="animate-feed-in ml-2 inline-block font-semibold text-accent-2">
+              <span className="animate-feed-in ml-2 inline-block font-semibold text-accent-2-ink">
                 모드를 바꾸면서 되돌림
               </span>
             )}
@@ -89,9 +95,9 @@ export default function EezDemo() {
               {globe ? <circle cx="160" cy="75" r="66" /> : <rect width="320" height="150" />}
             </clipPath>
             <radialGradient id={`${id}-shade`} cx="36%" cy="30%" r="78%">
-              <stop offset="0" stopColor="#fff" stopOpacity="0.12" />
-              <stop offset="0.55" stopColor="#fff" stopOpacity="0" />
-              <stop offset="1" stopColor="#000" stopOpacity="0.28" />
+              <stop offset="0" stopColor="var(--surface)" stopOpacity="0.35" />
+              <stop offset="0.55" stopColor="var(--surface)" stopOpacity="0" />
+              <stop offset="1" stopColor="var(--fg)" stopOpacity="0.16" />
             </radialGradient>
           </defs>
           <g key={`${mode}-${globe}`} className="animate-panel-in" clipPath={`url(#${id}-view)`}>
@@ -102,13 +108,14 @@ export default function EezDemo() {
                   key={d}
                   d={d}
                   fill={LAND[mode]}
-                  stroke={COAST}
+                  stroke="var(--fg)"
+                  strokeOpacity="0.24"
                   strokeWidth="0.8"
                   vectorEffect="non-scaling-stroke"
                 />
               ))}
             </g>
-            <g stroke="rgb(255 255 255 / 0.1)" strokeWidth="0.6" fill="none">
+            <g stroke="var(--fg)" strokeOpacity="0.1" strokeWidth="0.6" fill="none">
               {globe
                 ? [22, 44].map((rx) => <ellipse key={rx} cx="160" cy="75" rx={rx} ry="66" />)
                 : [64, 128, 192, 256].map((x) => <line key={x} x1={x} x2={x} y1="0" y2="150" />)}
@@ -119,7 +126,7 @@ export default function EezDemo() {
             {eez && (
               <g
                 fill="none"
-                stroke="var(--accent-2)"
+                stroke="var(--accent-2-ink)"
                 strokeWidth="1.3"
                 strokeDasharray="5 3.5"
                 strokeLinecap="round"
@@ -140,18 +147,18 @@ export default function EezDemo() {
             })}
             {globe && <circle cx="160" cy="75" r="66" fill={`url(#${id}-shade)`} />}
           </g>
-          {globe && <circle cx="160" cy="75" r="66" fill="none" stroke="rgb(255 255 255 / 0.3)" />}
+          {globe && <circle cx="160" cy="75" r="66" fill="none" stroke="var(--fg)" strokeOpacity="0.24" />}
         </svg>
         <p
           key={eez ? "eez" : "none"}
           className={`animate-feed-in flex items-center gap-2 border-t border-line px-3 py-2 text-[10.5px] ${
-            eez ? "font-semibold text-accent-2" : "text-fg/68"
+            eez ? "font-semibold text-accent-2-ink" : "text-fg/68"
           }`}
         >
           {eez && (
             <span
               aria-hidden="true"
-              className="w-5 shrink-0 border-t-[1.5px] border-dashed border-accent-2"
+              className="w-5 shrink-0 border-t-[1.5px] border-dashed border-accent-2-ink"
             />
           )}
           {eez ? "국가별 배타적 경제수역 경계" : "이 지도 모드에는 해상 경계가 없음"}

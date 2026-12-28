@@ -54,7 +54,7 @@ const LANES: Lane[] = [
 
 const format = (value: number) => value.toLocaleString("ko-KR");
 
-const track = "h-1.5 overflow-hidden rounded-full bg-white/13";
+const track = "h-1.5 overflow-hidden rounded-full bg-fg/10";
 
 /** 한 시간을 나타내는 띠. 요청이 일어난 시각에 색이 칠해진다 */
 function Strip({
@@ -149,10 +149,10 @@ export default function CadenceDemo() {
       </DemoHint>
 
       <ul className="mt-3 space-y-1.5">
-        <li className="rounded-lg border border-line bg-white/[0.055] px-3 py-2">
+        <li className="rounded-lg border border-line bg-surface px-3 py-2">
           <div className="flex items-center gap-3">
             <span className="relative flex size-2.5 shrink-0 items-center justify-center" aria-hidden="true">
-              <span className="size-2 rounded-full bg-white/21" />
+              <span className="size-2 rounded-full bg-fg/20" />
               {state.events.length > 0 && (
                 <span
                   key={state.events.length}
@@ -189,7 +189,7 @@ export default function CadenceDemo() {
           const color = wasteful ? "var(--accent)" : "var(--pa)";
           const constant = running && perHourOf(lane) >= EVERY_SECOND;
           return (
-            <li key={lane.name} className="rounded-lg border border-line bg-white/[0.055] px-3 py-2">
+            <li key={lane.name} className="rounded-lg border border-line bg-surface px-3 py-2">
               <div className="flex items-center gap-3">
                 <span
                   className="relative flex size-2.5 shrink-0 items-center justify-center"
@@ -197,7 +197,7 @@ export default function CadenceDemo() {
                 >
                   <span
                     className="size-2 rounded-full transition-colors"
-                    style={{ backgroundColor: constant ? color : "rgb(255 255 255 / 0.22)" }}
+                    style={{ backgroundColor: constant ? color : "color-mix(in srgb, var(--fg) 20%, transparent)" }}
                   />
                   {constant ? (
                     <span

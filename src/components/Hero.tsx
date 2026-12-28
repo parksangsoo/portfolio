@@ -7,7 +7,7 @@ export default function Hero() {
   return (
     <LiveHero>
       <p
-        className="inline-flex animate-rise items-center gap-2.5 rounded-full border border-line bg-ink-2/70 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.14em] text-fg/85 uppercase backdrop-blur"
+        className="inline-flex animate-rise items-center gap-2.5 rounded-full border border-line bg-surface/80 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.14em] text-fg/85 uppercase backdrop-blur"
         style={{ animationDelay: "60ms" }}
       >
         <span className="size-1.5 rounded-full bg-fresh shadow-[0_0_10px_var(--fresh)]" />
@@ -43,7 +43,7 @@ export default function Hero() {
           <li key={project.slug}>
             <a
               href={`#${project.slug}`}
-              className="group inline-flex items-center gap-2 rounded-full border border-line bg-ink-2/70 px-3.5 py-2 text-[13px] text-fg/91 backdrop-blur transition hover:border-(--pa)/60 hover:text-fg sm:text-sm"
+              className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-3.5 py-2 text-[13px] text-fg/91 backdrop-blur transition hover:border-(--pa)/60 hover:text-fg sm:text-sm"
               style={{ "--pa": project.accent } as CSSProperties}
             >
               <span className="size-2 rounded-full bg-(--pa) shadow-[0_0_12px_var(--pa)]" />

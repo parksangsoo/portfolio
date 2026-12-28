@@ -115,10 +115,10 @@ export default function PipelineDemo() {
               : state === "fail" || state === "flag"
                 ? "border-accent/60 bg-accent/12 text-accent"
                 : state === "running"
-                  ? "border-fg/50 bg-white/[0.11] text-fg"
+                  ? "border-fg/50 bg-surface text-fg"
                   : state === "skip"
-                    ? "border-line bg-transparent text-fg/55"
-                    : "border-line bg-white/[0.055] text-fg/72";
+                    ? "border-line bg-transparent text-fg/60"
+                    : "border-line bg-surface text-fg/72";
           return (
             <li
               key={stage}

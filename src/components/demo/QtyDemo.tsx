@@ -58,8 +58,8 @@ function TileView({ index, store, onRender }: TileProps) {
       aria-label={`상품 ${index + 1} 수량 올리기`}
       className={`flex aspect-square items-center justify-center rounded-[5px] border text-[10px] font-bold tabular-nums transition-colors ${
         quantity > 0
-          ? "border-(--pa)/60 bg-(--pa)/18 text-(--pa)"
-          : "border-line bg-white/[0.07] text-transparent hover:border-fg/40"
+          ? "border-(--pa)/60 bg-(--pa)/14 text-(--pa)"
+          : "border-line bg-surface text-transparent hover:border-fg/40"
       }`}
     >
       {quantity}

@@ -53,7 +53,7 @@ const EventCard = memo(function EventCard({
   return (
     <RenderBox
       onRender={onRender}
-      className="animate-feed-in flex items-center gap-2 rounded-lg border border-line bg-white/[0.055] px-3 py-2 text-xs"
+      className="animate-feed-in flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2 text-xs"
     >
       <span
         className={`size-1.5 shrink-0 rounded-full ${
@@ -62,7 +62,7 @@ const EventCard = memo(function EventCard({
       />
       <span className="font-semibold text-fg/94">{item.kind}</span>
       <span className="font-mono text-[10.5px] text-fg/65">{String(item.id).padStart(2, "0")}</span>
-      <span className="ml-auto rounded bg-white/10 px-1.5 py-0.5 text-[10.5px] text-fg/81">
+      <span className="ml-auto rounded bg-fg/[0.06] px-1.5 py-0.5 text-[10.5px] text-fg/81">
         {item.status}
       </span>
     </RenderBox>
