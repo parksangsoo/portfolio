@@ -269,6 +269,9 @@ export default function CaseExplorer({ highlights }: { highlights: Highlight[] }
               <span className="font-mono text-fg/65">
                 {String(index + 1).padStart(2, "0")} / {total}
               </span>
+              {item.afterProject && (
+                <span className="text-fg/75">프로젝트 종료 후 개선 · 운영 미반영</span>
+              )}
             </p>
             <h4 className="mt-3 text-xl leading-snug font-bold tracking-[-0.01em] sm:text-2xl">
               {item.title}
@@ -312,7 +315,9 @@ export default function CaseExplorer({ highlights }: { highlights: Highlight[] }
                   <p className="mt-4 flex gap-2 text-xs leading-relaxed text-fg/75">
                     <Gauge className="mt-0.5 size-3.5 shrink-0 text-fg/65" />
                     <span>
-                      <span className="mr-1.5 font-semibold text-fg/88">측정 조건</span>
+                      <span className="mr-1.5 font-semibold text-fg/88">
+                        {item.afterProject ? "확인 조건" : "측정 조건"}
+                      </span>
                       {item.conditions}
                     </span>
                   </p>
