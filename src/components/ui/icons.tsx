@@ -115,35 +115,6 @@ export function Gauge(props: IconProps) {
   );
 }
 
-export function Bus(props: IconProps) {
-  return (
-    <svg {...stroke} {...props}>
-      <rect x="4.5" y="4" width="15" height="13.5" rx="2.8" />
-      <path d="M4.5 11.5h15M8 17.5V20M16 17.5V20" />
-      <path d="M8.2 14.6h.1M15.7 14.6h.1" strokeWidth={2.4} />
-    </svg>
-  );
-}
-
-export function Box(props: IconProps) {
-  return (
-    <svg {...stroke} {...props}>
-      <path d="M3.8 8 12 3.6 20.2 8v8L12 20.4 3.8 16z" />
-      <path d="M3.8 8 12 12.4 20.2 8M12 12.4v8" />
-    </svg>
-  );
-}
-
-export function Ship(props: IconProps) {
-  return (
-    <svg {...stroke} {...props}>
-      <path d="M3 18.5c1.5 1.2 3 1.2 4.5 0s3-1.2 4.5 0 3 1.2 4.5 0 3-1.2 4.5 0" />
-      <path d="M5.2 15 4 11h16l-1.2 4" />
-      <path d="M8 11V7h8v4M12 7V4" />
-    </svg>
-  );
-}
-
 export function GitHub(props: IconProps) {
   return (
     <svg {...solid} {...props}>

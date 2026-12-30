@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Box, Bus, Ship } from "@/components/ui/icons";
 
 /**
  * 첫 화면 배경의 관제 지도.
  * - 차량·배송 차량·선박은 SVG 애니메이션(SMIL)으로 경로를 따라 움직인다
- * - 정해진 순서의 샘플 이벤트가 2.8초마다 하나씩 발생해 지도 위 말풍선과 아래 이벤트 띠에 표시된다
+ * - 정해진 순서의 샘플 이벤트가 2.8초마다 하나씩 발생해 지도 위 말풍선에 표시된다
  * - 화면 밖이거나 탭이 숨겨지면 애니메이션과 타이머를 멈춘다
  * 시각·난수를 쓰지 않고 순서가 고정돼 있어 서버 렌더링 결과와 항상 같다.
  */
@@ -112,24 +111,22 @@ const MARKERS: Marker[] = [
 
 type MapEvent = {
   marker: string;
-  kind: Kind;
   tone: Tone;
   title: string;
-  meta: string;
 };
 
 /** 샘플 이벤트. 같은 마커가 연달아 나오지 않게 배치함 */
 const EVENTS: MapEvent[] = [
-  { marker: "a1", kind: "bus", tone: "alert", title: "긴급 호출 접수", meta: "노선 A · 차량 1203" },
-  { marker: "s1", kind: "ship", tone: "info", title: "위치 수신", meta: "SEA ORION · 11.2 kn" },
-  { marker: "t2", kind: "truck", tone: "ok", title: "발주 접수", meta: "강남점 · 12개 품목" },
-  { marker: "c1", kind: "bus", tone: "warn", title: "노선 이탈 감지", meta: "노선 C · 차량 3107" },
-  { marker: "s3", kind: "ship", tone: "ok", title: "통신 재연결", meta: "BLUE HORIZON · 지연 38ms" },
-  { marker: "t1", kind: "truck", tone: "info", title: "납품 출발", meta: "물류 창고 → 역삼점" },
-  { marker: "b1", kind: "bus", tone: "warn", title: "지연 운행 안내", meta: "노선 B · 평균 +6분" },
-  { marker: "s2", kind: "ship", tone: "info", title: "항적 포인트 수신", meta: "ARIEL · 34.82°N 130.14°E" },
-  { marker: "a2", kind: "bus", tone: "ok", title: "이벤트 처리 완료", meta: "노선 A · 도로 공사 우회" },
-  { marker: "t2", kind: "truck", tone: "ok", title: "납품 완료", meta: "서초점 · 주문 8건" },
+  { marker: "a1", tone: "alert", title: "긴급 호출 접수" },
+  { marker: "s1", tone: "info", title: "위치 수신" },
+  { marker: "t2", tone: "ok", title: "발주 접수" },
+  { marker: "c1", tone: "warn", title: "노선 이탈 감지" },
+  { marker: "s3", tone: "ok", title: "통신 재연결" },
+  { marker: "t1", tone: "info", title: "납품 출발" },
+  { marker: "b1", tone: "warn", title: "지연 운행 안내" },
+  { marker: "s2", tone: "info", title: "항적 포인트 수신" },
+  { marker: "a2", tone: "ok", title: "이벤트 처리 완료" },
+  { marker: "t2", tone: "ok", title: "납품 완료" },
 ];
 
 const EVENT_COUNT = EVENTS.length;
@@ -279,14 +276,6 @@ function MarkerShape({ marker }: { marker: Marker }) {
     </>
   );
 }
-
-function KindIcon({ kind }: { kind: Kind }) {
-  if (kind === "ship") return <Ship className="size-4" />;
-  if (kind === "truck") return <Box className="size-4" />;
-  return <Bus className="size-4" />;
-}
-
-const AGE = ["방금", "3초 전", "6초 전"] as const;
 
 export default function LiveHero({ children }: { children: ReactNode }) {
   const rootRef = useRef<HTMLElement>(null);
@@ -534,52 +523,6 @@ export default function LiveHero({ children }: { children: ReactNode }) {
 
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-start px-5 pb-28 pt-28 sm:px-8 sm:pt-32 lg:justify-center lg:pb-32">
         <div className="max-w-2xl lg:max-w-[44rem]">{children}</div>
-      </div>
-
-      {/* 실시간 이벤트 띠 */}
-      <div
-        aria-hidden="true"
-        className="print-hidden absolute inset-x-0 bottom-0 border-t border-line bg-surface/75 backdrop-blur-md"
-      >
-        <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-5 sm:px-8">
-          <div className="flex shrink-0 items-center gap-2 text-xs font-medium text-fg/88">
-            <span className="size-1.5 animate-pulse-dot rounded-full bg-accent" />
-            실시간 이벤트
-            <span className="rounded-md border border-line px-1.5 py-0.5 text-[10px] font-normal text-fg/72">
-              데모
-            </span>
-          </div>
-          <div className="grid min-w-0 flex-1 grid-cols-1 gap-x-5 md:grid-cols-2 lg:grid-cols-3">
-            {AGE.map((age, slot) => {
-              const seq = tick - slot;
-              const event = EVENTS[wrap(seq)];
-              const color = TONE[event.tone];
-              return (
-                <div
-                  key={seq}
-                  className={`min-w-0 animate-feed-in items-center gap-2.5 ${
-                    slot === 0 ? "flex" : slot === 1 ? "hidden md:flex" : "hidden lg:flex"
-                  }`}
-                  style={{ animationDelay: `${slot * 70}ms` }}
-                >
-                  <span
-                    className="flex size-7 shrink-0 items-center justify-center rounded-lg"
-                    style={{ color, backgroundColor: `color-mix(in oklab, ${color} 14%, transparent)` }}
-                  >
-                    <KindIcon kind={event.kind} />
-                  </span>
-                  <p className="min-w-0 flex-1 truncate text-[13px]">
-                    <span className={slot === 0 ? "font-semibold text-fg" : "font-medium text-fg/88"}>
-                      {event.title}
-                    </span>
-                    <span className="ml-2 text-fg/68">{event.meta}</span>
-                  </p>
-                  <span className="shrink-0 text-[11px] text-fg/65 tabular-nums">{age}</span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
       </div>
     </section>
   );
